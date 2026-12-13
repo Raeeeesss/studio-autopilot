@@ -25,9 +25,9 @@ Part E lives in `c:\claude connector\studio-mcp` on branch `autopilot` (made fro
 - [x] S8  stages.py, run.py, testkit.py, dryrun.py, simulate.py written. DRY-RUN OK once (before the last fixes; re-run in S12). Simulate fixes: late-email policy (12 h / iPad back / missed-ETA padding), SHA scenario timing, colour range tv
 - [x] S9  iPad: studio-worker.js + probe.js, 16 Node tests PASS; SHORTCUTS_SETUP.md, extract_refs.md (no watermark cropping), capabilities.json placeholder
 - [x] S10 Data + docs: assets, brand.json, topics.json, voices, series; CLOUD_TASK_PROMPT.md, SETUP.md, cloud_setup.sh, requirements*.txt, README.md, DECISIONS.md (licence quotes re-checked), LICENSES.md
-- [ ] S11 Part E: studio-mcp autopilot_* tools + tests + gates (branch `autopilot`)
+- [x] S11 Part E: studio-mcp branch `autopilot`: 7 autopilot_* tools (src/studio_mcp/autopilot/, D-090), 16 tests; Google Flow: none found, nothing removed
 - [x] S11b pytest suite: 50 tests PASS; ruff check + format clean; likeness word list added (real people / franchises in prompts)
-- [ ] S12 Run everything (pytest, node tests, --simulate, --dry-run, studio-mcp gates), fix, final report
+- [x] S12 pytest 50 PASS, Node 16 PASS, --simulate 9/9, --dry-run OK, ruff clean; local commit 3362345 (not pushed); studio-mcp gates ALL PASS (2048 passed, 4 skipped, coverage 94.48%), studio-mcp commit 4c26ef2 on branch `autopilot`
 
 ## Design decisions so far (details go to DECISIONS.md)
 - Script `duration_s` = beats only; finishing adds the end card (story: "തുടരും" 2 s + wordmark 2 s; others: 2 s wordmark).
@@ -41,3 +41,4 @@ Part E lives in `c:\claude connector\studio-mcp` on branch `autopilot` (made fro
 - 2026-12-13 (after 'continue'): S2-S7 written; stages.py, run.py, media.py, prune.py written; assets built (fonts OFL instances, LUT, synthesized SFX + music).
 - 2026-12-13 (2nd 'continue'): dry-run debugged to ANALYTICS; iPad worker + probe + Node tests done; pause_new_jobs switch added.
 - 2026-12-13 (3rd 'continue'): docs done; simulate 7/9 -> fixes (late ETA padding, SHA scenario); pytest 50 PASS; ruff clean. Next: full simulate 9/9, dry-run, then Part E in studio-mcp, commit.
+- 2026-12-13: build complete. Waiting on the owner: SETUP.md steps, and the watermark decision (DECISIONS D-OPEN-1).
