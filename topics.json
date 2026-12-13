@@ -1,0 +1,70 @@
+{
+  "_help": "Your settings. Edit with the GitHub app/website or studio-mcp (autopilot_add_topic, autopilot_set_rotation). Keys starting with _ are notes.",
+  "repo": {
+    "slug": "Raeeeesss/studio-autopilot",
+    "branch": "main"
+  },
+  "_pause_help": "true = make no new daily jobs (jobs already started still finish). Use it for holidays.",
+  "pause_new_jobs": false,
+  "rotation": {
+    "_help": "Types per weekday (first one that is allowed wins). Never the same type two days in a row; a product line at most once in 7 days.",
+    "weekly_rhythm": {
+      "mon": ["skill"],
+      "tue": ["product"],
+      "wed": ["story"],
+      "thu": ["skill"],
+      "fri": ["brand", "product"],
+      "sat": ["story"],
+      "sun": ["skill"]
+    },
+    "product_order": [
+      "product_crm",
+      "product_app",
+      "product_website",
+      "product_ecommerce",
+      "product_ai",
+      "product_design",
+      "product_cloud"
+    ],
+    "product_gap_days": 7,
+    "active_series": "onnara-lakshathinte-swapnam"
+  },
+  "_queue_help": "Add topics here. type: skill | product_<line> | brand | story. Optional: date (YYYY-MM-DD) to pin a day, language (en), notes. 'used' is filled in automatically.",
+  "queue": [],
+  "_queue_example": {
+    "type": "skill",
+    "topic": "Use Git worktrees to work on two branches at once",
+    "notes": "for developers; show the exact commands",
+    "date": "2026-12-20"
+  },
+  "email": {
+    "_help": "owner: leave empty to use the address the Gmail connector is signed in to.",
+    "owner": "",
+    "reminder_hours_ist": [9, 18],
+    "subject_tag": "[Rocduert Autopilot]"
+  },
+  "publishing": {
+    "media_repo": "Raeeeesss/rocduert-media",
+    "reel_platforms": ["instagram", "facebook", "threads", "linkedin"],
+    "full_platforms": ["youtube"],
+    "tools": {
+      "instagram": "metricool",
+      "facebook": "metricool",
+      "threads": "metricool",
+      "youtube": "metricool",
+      "linkedin": "buffer"
+    },
+    "posting_time_ist": "19:00"
+  },
+  "voice": {
+    "_help": "English voices are Kokoro (free, Apache-2.0). Gemini voices are only tried if you set gemini_enabled true AND put GEMINI_API_KEY in the cloud task environment (free tier only).",
+    "gemini_enabled": false
+  },
+  "fallbacks": {
+    "modal": {
+      "_help": "Not built in this version: the deadline ladder goes from level 2 straight to the honest 'late' email.",
+      "enabled": false,
+      "credit_confirmed_until": null
+    }
+  }
+}

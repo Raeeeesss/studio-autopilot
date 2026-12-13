@@ -1,0 +1,20 @@
+{
+  "episode": 2,
+  "title": "മേഘത്തിലെ iPhone",
+  "status": "posted (made with Google Flow before this system)",
+  "imported_from": "ROCDUERT_CONTEXT.md section 4 (episode table). Only what the table says; no invented details.",
+  "plot_so_far": "Arjun, who has no Mac, finds he can run a real iPhone simulator in the cloud from his Windows laptop. The iPhone boots in his browser, but the checkout screen of the app has a bug: the keyboard hides the Pay button. Only 22 of his 60 simulator minutes are left.",
+  "open_threads": [
+    "The keyboard hides the Pay button on the checkout screen.",
+    "Only 22 of 60 cloud simulator minutes are left.",
+    "Arjun has not told his father what he is doing."
+  ],
+  "character_states": {
+    "Arjun": "has the cloud iPhone running; bug found; minutes running out",
+    "Raghavan": "still wants Arjun to write the PSC exam",
+    "Sreedevi": "the bridge between father and son",
+    "Fathima": "waiting for her bakery's ordering app"
+  },
+  "visual_look": "realistic Kerala film look; includes a terrace shot where Arjun's glasses are off (the only time)",
+  "ends_on": "The iPhone boots in the browser; checkout bug — the keyboard hides Pay; 22 of 60 minutes left"
+}

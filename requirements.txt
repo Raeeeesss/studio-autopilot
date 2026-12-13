@@ -1,0 +1,7 @@
+# Runtime packages (cloud task and the owner's PC). Same versions as tested on 2026-12-13.
+pillow==13.0.0
+numpy==2.4.6
+# voices (local, free): Piper with the IMaSC Malayalam model, Kokoro for English
+onnxruntime==1.32.0
+piper-tts==1.9.1
+kokoro-onnx==0.6.1

@@ -1,0 +1,75 @@
+{
+  "name": "onnara-lakshathinte-swapnam",
+  "title": "ഒന്നര ലക്ഷത്തിന്റെ സ്വപ്നം",
+  "title_en": "The ₹1.5 Lakh Dream",
+  "working_title": "Mac ഇല്ലാതെ",
+  "imported_from": "ROCDUERT_CONTEXT.md section 4 (summary). The full bible (Claude Doc) was not imported: details beyond section 4 are not here.",
+  "dialogue_language": "ml",
+  "setting": "Thrissur and Kochi, Kerala. Realistic film.",
+  "next_episode": 3,
+  "episodes_total": 4,
+  "topic": {
+    "taught": "Expo Simulators: a real iOS Simulator on Expo-hosted Macs, controlled from a Windows (WSL) or Linux laptop.",
+    "rule": "These allowed_claims are the only technical claims the series may make."
+  },
+  "allowed_claims": [
+    {"id": "C1", "text": "Expo Simulators became generally available on 12 Nov 2026.", "source": "Expo launch post"},
+    {"id": "C2", "text": "Expo Simulators run a real iOS Simulator on Expo-hosted Macs, controlled from a Windows (WSL) or Linux laptop.", "source": "Expo launch post; Expo docs 'Work without a Mac'"},
+    {"id": "C3", "text": "The command is: eas simulator --platform ios", "source": "Expo docs 'Work without a Mac'"},
+    {"id": "C4", "text": "The Starter plan is $19/month and includes 60 simulator minutes; extra minutes are $0.10/min; the free plan has no simulator minutes.", "source": "Expo launch post"},
+    {"id": "C5", "text": "Simulator builds are unsigned: no Apple credentials are needed to test, and they cannot be installed on a real iPhone.", "source": "Expo docs 'Work without a Mac'"},
+    {"id": "C6", "text": "Publishing to the App Store still needs an Apple Developer account ($99/year); EAS Submit uploads without a Mac.", "source": "Expo docs 'Work without a Mac'"},
+    {"id": "C7", "text": "React Native's KeyboardAvoidingView with behavior=\"padding\" moves content up so the on-screen keyboard does not hide it.", "source": "React Native docs: KeyboardAvoidingView"}
+  ],
+  "characters": [
+    {
+      "name": "Arjun",
+      "age": 24,
+      "role": "self-taught React Native freelancer, Thrissur",
+      "main": true,
+      "description": "a 24-year-old South Indian man from Kerala, lean build, medium-brown skin, short slightly messy black hair, light stubble, thin black rectangular glasses, wearing a faded grey cotton t-shirt and dark blue track pants, a black thread on his right wrist"
+    },
+    {
+      "name": "Raghavan",
+      "age": 56,
+      "role": "Arjun's father, tea-shop owner for 30 years, wants Arjun to write the PSC exam",
+      "main": true,
+      "description": "a 56-year-old Kerala man, medium-dark skin, short grey hair receding at the temples, thick grey moustache, reading glasses on a cord around his neck, wearing a white half-sleeve cotton shirt and a white mundu with a thin gold border, a steel watch"
+    },
+    {
+      "name": "Sreedevi",
+      "age": 51,
+      "role": "Arjun's mother, retired teacher, the bridge between father and son",
+      "main": true,
+      "description": "a 51-year-old Kerala woman, wheatish skin, black hair with grey streaks tied in a low bun, small red bindi, thin gold chain, wearing a pale green cotton churidar with a cream dupatta"
+    },
+    {
+      "name": "Fathima",
+      "age": 29,
+      "role": "client, runs the home bakery \"Fathima's Kitchen\" in Kochi",
+      "main": true,
+      "description": "a 29-year-old Kerala woman, light-brown skin, expressive eyes, wearing a dusty-rose headscarf and a white kurta with flour marks on the sleeve, a smartwatch"
+    }
+  ],
+  "sets": [
+    {"name": "Arjun's room", "description": "pale yellow lime-washed walls, barred wooden window, green curtain, narrow table, old black Windows laptop with a coconut-tree sticker, steel tumbler, jewellery-shop calendar; night = one tube light + laptop glow"},
+    {"name": "Dining area", "description": "red oxide floor, floral plastic tablecloth, steel plates, wall clock, ceiling fan; warm bulb, blue dusk"},
+    {"name": "Tea shop", "description": "wooden counter, glass jars, steel tea urn with steam, bench, tin roof dripping"},
+    {"name": "Fathima's Kitchen", "description": "steel counters, brownie trays, phone on a stand, big window, bright morning light"}
+  ],
+  "camera": "eye level, subtle handheld, 50 mm look (35 mm wide / 85 mm close), shallow depth of field; no drone, no slow motion, no lens flares",
+  "grade": "natural, slightly desaturated greens, warm skin, lifted blacks, fine grain",
+  "continuity": [
+    "Arjun's glasses are always on, except the Part 2 terrace shot.",
+    "Raghavan's reading glasses hang on the cord in every tea-shop scene."
+  ],
+  "rules": [
+    "Each part works as a complete standalone story; no 'Part N' label inside the video (only in the post caption).",
+    "Hook in the first 1-2 seconds.",
+    "End on a cliffhanger + comment CTA; end card 'തുടരും' then the Rocduert wordmark only, 2 s each.",
+    "No topic labels or sales pitch inside the video; promotion = at most one line, or only the closing wordmark.",
+    "Screens (laptop, phone, terminal, meter) are rendered UI overlays, never generated.",
+    "Faces must match Parts 1-2: keyframes are image-edited from the reference frames in refs/.",
+    "If no lip-sync model works on the iPad: re-block dialogue so lines play over reactions, over-the-shoulder, backs, hands, listeners and wide shots; never show moving lips that do not match the words."
+  ]
+}

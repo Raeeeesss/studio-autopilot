@@ -1,0 +1,20 @@
+{
+  "_help": "Placeholder until you run ipad/probe.js on the iPad (SHORTCUTS_SETUP.md step 6). Until then no shots are released and the autopilot emails you once.",
+  "probed_at": null,
+  "real_motion_path": {
+    "confirmed": false,
+    "via": null,
+    "why": "probe not run yet"
+  },
+  "image": {},
+  "edit": {},
+  "video": {
+    "models": {},
+    "tiers": {}
+  },
+  "speech_to_video": {
+    "ok": false,
+    "tested": false,
+    "why": "probe not run yet"
+  }
+}

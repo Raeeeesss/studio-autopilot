@@ -1,0 +1,61 @@
+{
+  "_help": "Voice model files live on the GitHub Release 'voices-v1' of this repo (scripts/fetch_voices.py --upload puts them there). Every file is checked against its SHA-256 before use.",
+  "release_tag": "voices-v1",
+  "models": {
+    "imasc-ml-multi-low": {
+      "backend": "piper",
+      "language": "ml",
+      "speakers": 8,
+      "sample_rate": 16000,
+      "licence": "Model: Apache-2.0. Training data IMaSC: CC BY-SA 4.0. Commercial use allowed (see DECISIONS.md D-VOICE-1).",
+      "source": "https://thennal.net/assets/models/ml-multi-low.tar.gz (tar sha256 37bd39dc5016c41cc26a49b0242a889e72b4b58038c3b4d27b6684b8845166c7)",
+      "files": {
+        "model": {
+          "name": "ml-multi-low.onnx",
+          "sha256": "6100a77821a518f45ff7db1a52982838a69812fc82ecd5d785c4996474d3152c",
+          "size": 77083719
+        },
+        "config": {
+          "name": "ml-multi-low.onnx.json",
+          "sha256": "7baf6bc9c437f6df9ca68c0ee0c12dd2bfd21f5eede48fafb0d0538c9ac99421",
+          "size": 7087
+        }
+      }
+    },
+    "kokoro-v1.0-int8": {
+      "backend": "kokoro",
+      "language": "en",
+      "sample_rate": 24000,
+      "licence": "Weights: Apache-2.0 (hexgrad/Kokoro-82M). kokoro-onnx package: MIT. Commercial use allowed (DECISIONS.md D-VOICE-2).",
+      "source": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0",
+      "files": {
+        "model": {
+          "name": "kokoro-v1.0.int8.onnx",
+          "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
+          "size": 92361271
+        },
+        "voices": {
+          "name": "voices-v1.0.bin",
+          "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "size": 28214398
+        }
+      }
+    }
+  },
+  "voice_test_candidates": {
+    "ml": [
+      {"id": "A1", "label": "IMaSC voice 1 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 0, "length_scale": 1.0},
+      {"id": "A2", "label": "IMaSC voice 2 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 1, "length_scale": 1.0},
+      {"id": "A3", "label": "IMaSC voice 3 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 2, "length_scale": 1.0},
+      {"id": "A4", "label": "IMaSC voice 4 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 3, "length_scale": 1.0},
+      {"id": "A5", "label": "IMaSC voice 5 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 4, "length_scale": 1.0},
+      {"id": "A6", "label": "IMaSC voice 6 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 5, "length_scale": 1.0},
+      {"id": "A7", "label": "IMaSC voice 7 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 6, "length_scale": 1.0},
+      {"id": "A8", "label": "IMaSC voice 8 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 7, "length_scale": 1.0},
+      {"id": "G1", "label": "Gemini TTS 'Kore' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Kore", "style": "natural Malayalam conversation, Kerala accent"},
+      {"id": "G2", "label": "Gemini TTS 'Charon' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Charon", "style": "natural Malayalam conversation, Kerala accent"},
+      {"id": "G3", "label": "Gemini TTS 'Aoede' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Aoede", "style": "natural Malayalam conversation, Kerala accent"},
+      {"id": "G4", "label": "Gemini TTS 'Puck' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Puck", "style": "natural Malayalam conversation, Kerala accent"}
+    ]
+  }
+}

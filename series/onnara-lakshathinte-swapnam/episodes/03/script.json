@@ -1,0 +1,65 @@
+{
+  "episode": 3,
+  "title": "60 മിനിറ്റ്",
+  "status": "next: the first episode of the new system",
+  "imported_from": "ROCDUERT_CONTEXT.md section 4 'Part 3 story (summary)'. Every dialogue line below is quoted from that summary. The full script and shot list (bible sections 12-13, a Claude Doc) were not imported; the cloud SCRIPT step expands this summary into the job's script.json.",
+  "ends_on": "Fathima: \"Launch നാളെ തന്നെ. Arjun, ready ആണോ?\"; Arjun still hasn't told his father.",
+  "allowed_claims_used": ["C4", "C5", "C7"],
+  "scenes": [
+    {
+      "id": "sc1",
+      "time": "2:30 a.m.",
+      "set": "Arjun's room",
+      "action": "Arjun sees 22 minutes left on the cloud simulator meter. To save minutes he fixes the checkout layout with KeyboardAvoidingView (behavior \"padding\") and checks it on Android first.",
+      "screens": ["simulator minutes meter: 22 of 60 left", "code editor: KeyboardAvoidingView behavior=\"padding\"", "Android phone: Pay button visible above the keyboard"],
+      "dialogue": [
+        {"character": "Arjun", "line": "ഓരോ മിനിറ്റും കാശാണ്. ആദ്യം Android-ൽ നോക്കാം.", "delivery": "quiet, tired, determined"}
+      ]
+    },
+    {
+      "id": "sc2",
+      "time": "dawn",
+      "set": "Arjun's room",
+      "action": "Arjun is asleep at the table. Sreedevi switches off the tube light and lays a thorthu on his shoulders.",
+      "dialogue": []
+    },
+    {
+      "id": "sc3",
+      "time": "morning",
+      "set": "Tea shop",
+      "action": "Raghavan asks about Arjun; Sreedevi defends him. A held silence.",
+      "dialogue": [
+        {"character": "Raghavan", "line": "അവൻ എഴുന്നേറ്റോ? ആ PSC പുസ്തകം തുറന്നോ?", "delivery": "gruff, not looking up"},
+        {"character": "Sreedevi", "line": "അവൻ ജോലി ചെയ്യുകയാണ്, കളിക്കുകയല്ല.", "delivery": "calm, firm"}
+      ]
+    },
+    {
+      "id": "sc4",
+      "time": "morning",
+      "set": "Arjun's room",
+      "action": "Arjun wakes and confirms the fix once on the cloud iPhone, with 14 of 60 minutes left.",
+      "screens": ["simulator minutes meter: 14 of 60 left", "cloud iPhone: Pay button above the keyboard"],
+      "dialogue": [
+        {"character": "Arjun", "line": "ഇപ്പോ കാണാം. Pay button മുകളിൽ.", "delivery": "relieved half-smile"}
+      ]
+    },
+    {
+      "id": "sc5",
+      "time": "late morning",
+      "set": "Fathima's Kitchen",
+      "action": "Demo of the ordering app on Arjun's laptop. An order comes in.",
+      "screens": ["ordering app: Brownie box -> Pay -> order received"],
+      "dialogue": [
+        {"character": "Fathima", "line": "Brownie box… Pay. ഓ, order വന്നു!", "delivery": "delighted"},
+        {"character": "Fathima", "line": "Launch നാളെ തന്നെ. Arjun, ready ആണോ?", "delivery": "excited, decisive"}
+      ]
+    },
+    {
+      "id": "sc6",
+      "time": "evening",
+      "set": "Dining area",
+      "action": "Arjun nearly speaks to his father, then doesn't. End card: തുടരും.",
+      "dialogue": []
+    }
+  ]
+}

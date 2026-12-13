@@ -1,0 +1,25 @@
+# local scratch: session id, downloads, renders before upload (never committed)
+.autopilot/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+
+# binaries travel as GitHub Release assets, never in git history
+*.mp4
+*.mov
+*.wav
+*.onnx
+*.bin
+jobs/*/renders/
+jobs/*/clips/
+
+# never commit secrets
+secrets.json
+.env
+*.token
+
+# small committed sound effects (synthesized by scripts/make_assets.py)
+!assets/audio/sfx/*.wav

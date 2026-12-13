@@ -1,0 +1,55 @@
+{
+  "note": "Only the colours in ROCDUERT_CONTEXT.md section 2. Any other colour in captions/graphics fails QA.",
+  "palette": {
+    "deep_forest_green": "#103427",
+    "dark_emerald": "#062018",
+    "rocduert_green": "#004020",
+    "deep_green_box_1": "#1B3920",
+    "deep_green_box_2": "#1C3D32",
+    "muted_sage": "#405C4F",
+    "lime_sage": "#B5D58A",
+    "soft_mint_1": "#D9F0DA",
+    "soft_mint_2": "#CAF0CE",
+    "pale_mint": "#C5E8D3",
+    "green_wave": "#A7C7B1",
+    "emerald_glow": "#477F69",
+    "warm_cream": "#F2EEE8",
+    "paper_ivory": "#EAE5DE",
+    "ink_black": "#111714",
+    "soft_white": "#F5F5F0"
+  },
+  "roles": {
+    "bg_dark": "#103427",
+    "edge": "#062018",
+    "headline_on_light": "#004020",
+    "box": "#1C3D32",
+    "muted": "#405C4F",
+    "accent": "#B5D58A",
+    "accent_word": "#CAF0CE",
+    "glow": "#477F69",
+    "pale_glow": "#C5E8D3",
+    "particles": "#A7C7B1",
+    "cream": "#F2EEE8",
+    "paper": "#EAE5DE",
+    "text_dark": "#111714",
+    "text_light": "#F5F5F0"
+  },
+  "fonts": {
+    "headline": "assets/fonts/Manrope-ExtraBold.ttf",
+    "body": "assets/fonts/Manrope-SemiBold.ttf",
+    "small": "assets/fonts/Manrope-Medium.ttf",
+    "malayalam": "assets/fonts/AnekMalayalam-Bold.ttf"
+  },
+  "font_families": {
+    "headline": "Manrope ExtraBold",
+    "body": "Manrope SemiBold",
+    "small": "Manrope Medium",
+    "malayalam": "Anek Malayalam Bold"
+  },
+  "website": "https://rocduert.com",
+  "work_portal": "https://work.rocduert.com",
+  "disclosure": "AI-generated visuals. All characters are fictional.",
+  "wordmark_text": "Rocduert",
+  "tagline": "Coded to Innovate",
+  "logo": null
+}

@@ -1,0 +1,19 @@
+{
+  "episode": 1,
+  "title": "Mac ഇല്ല",
+  "status": "posted (made with Google Flow before this system; about 30 views)",
+  "imported_from": "ROCDUERT_CONTEXT.md section 4 (episode table). Only what the table says; no invented details.",
+  "plot_so_far": "Arjun, a 24-year-old self-taught React Native freelancer in Thrissur, has no Mac, which he needs to test an iPhone app. His father Raghavan, a tea-shop owner, wants him to write the PSC exam instead. The part ends when Arjun sees the line \"You don't need a Mac…\".",
+  "open_threads": [
+    "Can Arjun test an iPhone app without a Mac?",
+    "Raghavan wants Arjun to write the PSC exam."
+  ],
+  "character_states": {
+    "Arjun": "stuck without a Mac; just found a hint that he may not need one",
+    "Raghavan": "wants his son to take the PSC exam",
+    "Sreedevi": "the bridge between father and son",
+    "Fathima": "the client (introduced in the series bible)"
+  },
+  "visual_look": "realistic Kerala film look (see bible grade/camera); vertical",
+  "ends_on": "Arjun sees \"You don't need a Mac…\" — \"ശരിക്കും?\""
+}

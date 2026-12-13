@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.cube text
+# One JSON per shot; when the cloud and the iPad both changed a shot, merge field by field.
+jobs/*/shots/*.json merge=shotmerge

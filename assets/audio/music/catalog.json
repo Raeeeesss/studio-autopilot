@@ -1,0 +1,31 @@
+{
+  "note": "Synthesized by scripts/make_assets.py: no third-party audio, no licence needed.",
+  "tracks": [
+    {
+      "file": "pulse.m4a",
+      "types": [
+        "skill",
+        "product"
+      ],
+      "bpm": 100,
+      "source": "synthesized"
+    },
+    {
+      "file": "warm.m4a",
+      "types": [
+        "brand",
+        "product"
+      ],
+      "bpm": 80,
+      "source": "synthesized"
+    },
+    {
+      "file": "story.m4a",
+      "types": [
+        "story"
+      ],
+      "bpm": 70,
+      "source": "synthesized"
+    }
+  ]
+}
