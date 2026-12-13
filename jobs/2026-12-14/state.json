@@ -33,23 +33,23 @@
   },
   "llm": {
     "pending": {
-      "id": "2026-12-14-email-1f7932",
-      "kind": "email",
-      "params": {
-        "purpose": "voice_needed",
-        "subject": "[Rocduert Autopilot] 2026-12-14 — story series waiting",
-        "body": "The story series is waiting: no owner-approved Malayalam voice for Arjun, Raghavan, Sreedevi, Fathima.\nA voice test email with samples is sent automatically; reply to it with VOICES ... to approve Malayalam voices. Skill, product and brand videos continue.",
-        "key": "series-waiting-2026-w51"
-      },
-      "issued_at": "2026-12-13T17:11:25Z",
+      "id": "2026-12-14-research-b50835",
+      "kind": "research",
+      "params": {},
+      "issued_at": "2026-12-13T17:11:43Z",
       "attempts": 0,
-      "output": "jobs/2026-12-14/llm/email.json"
+      "output": "jobs/2026-12-14/llm/research.json"
     },
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
         "kind": "playbook_ack",
         "at": "2026-12-13T17:11:25Z"
+      },
+      {
+        "id": "2026-12-14-email-1f7932",
+        "kind": "email",
+        "at": "2026-12-13T17:11:43Z"
       }
     ]
   },
@@ -118,6 +118,18 @@
       "event": "llm_task",
       "kind": "email",
       "id": "2026-12-14-email-1f7932"
+    },
+    {
+      "at": "2026-12-13T17:11:43Z",
+      "event": "llm_done",
+      "kind": "email",
+      "id": "2026-12-14-email-1f7932"
+    },
+    {
+      "at": "2026-12-13T17:11:43Z",
+      "event": "llm_task",
+      "kind": "research",
+      "id": "2026-12-14-research-b50835"
     }
   ],
   "learnings_applied": [
@@ -128,5 +140,17 @@
   "rotation": [
     "picked skill"
   ],
-  "outbox": []
+  "outbox": [],
+  "emails": [
+    {
+      "purpose": "voice_needed",
+      "subject": "[Rocduert Autopilot] 2026-12-14 — story series waiting",
+      "to": "raeeeesss0@gmail.com",
+      "at": "2026-12-13T17:11:43Z",
+      "thread_id": "1a270637f47bc4b3"
+    }
+  ],
+  "notices": {
+    "series-waiting-2026-w51": "2026-12-13T17:11:43Z"
+  }
 }
