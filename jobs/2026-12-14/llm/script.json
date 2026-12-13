@@ -1,5 +1,5 @@
 {
- "task_id": "TASKID",
+ "task_id": "2026-12-14-script-219f5c",
  "title": "Pop-ups with zero JavaScript",
  "language": "en",
  "duration_s": 58,
@@ -11,24 +11,144 @@
   "first_frame_motion": "A young South Indian developer at a desk in a bright Kozhikode office leans back and rubs his eyes as code scrolls on his laptop beside him; handheld camera drifts in."
  },
  "beats": [
-  {"id":"b01","start_s":0,"end_s":3,"purpose":"hook","visual":"Photorealistic live-action: tired developer in a bright Kerala office rubs his eyes, laptop glow beside him, slow handheld push-in. Natural daylight, shallow depth of field.","narration":"You wrote forty lines of JavaScript for a pop-up?","dialogue":[],"on_screen_text":"Pop-up. Zero JavaScript.","reel":true},
-  {"id":"b02","start_s":3,"end_s":10,"purpose":"problem","visual":"Close-up of his hands pausing over the keyboard, then he looks up at a colleague who walks over and points at the laptop; subtle handheld, laptop screen shown only as a real UI overlay added in finishing.","narration":"Click outside to close. Focus handling. You coded all of it by hand. HTML already does it.","dialogue":[],"on_screen_text":"HTML already does it","reel":true},
-  {"id":"b03","start_s":10,"end_s":18,"purpose":"step","visual":"Over-the-shoulder shot of the developer typing at a desk in warm daylight; camera slow dolly-in on his focused face. Code appears as a UI overlay in finishing.","narration":"Step one. Give any element a popover attribute and an id.","dialogue":[],"on_screen_text":"1. popover + id","reel":true},
-  {"id":"b04","start_s":18,"end_s":26,"purpose":"step","visual":"Side angle: the colleague leans in and taps the desk next to the laptop while the developer nods and types; slow tracking move left to right.","narration":"Step two. Point a button at it with popovertarget.","dialogue":[],"on_screen_text":"2. popovertarget","reel":true},
-  {"id":"b05","start_s":26,"end_s":33,"purpose":"rehook","visual":"Sharp cut to a tight close-up of his eyes widening as he glances at the screen, then a quick whip pan to the laptop glow; real motion throughout.","narration":"But step three is the one that deletes your script.","dialogue":[],"on_screen_text":"Step 3 deletes code","reel":true},
-  {"id":"b06","start_s":33,"end_s":45,"purpose":"step","visual":"Photorealistic montage of three short live shots: finger presses a trackpad, he clicks away from the screen and smiles, then leans back with relief; fast cuts every 1.5-2 s, UI result added as overlay in finishing.","narration":"Step three: nothing. Click the button, it opens. Click outside, it closes. Focus goes back. That's the default.","dialogue":[],"on_screen_text":"3. Nothing. It just works.","reel":true},
-  {"id":"b07","start_s":45,"end_s":52,"purpose":"proof","visual":"Medium shot: the developer explains to the colleague, hands gesturing, both laughing; subtle handheld, golden afternoon light through a window.","narration":"Need it to stay open? Set popover to manual. Then you close it yourself.","dialogue":[],"on_screen_text":"popover=\"manual\"","reel":true},
-  {"id":"b08","start_s":52,"end_s":58,"purpose":"cta","visual":"Wide shot of the bright office as the two walk away from the desk, laptop glowing behind them; camera slow crane-up. Calm, satisfied mood.","narration":"Less code. Fewer bugs. Follow for one new skill every day.","dialogue":[],"on_screen_text":"One new skill daily","reel":true}
+  {
+   "id": "b01",
+   "start_s": 0,
+   "end_s": 3,
+   "purpose": "hook",
+   "visual": "Photorealistic live-action: tired developer in a bright Kerala office rubs his eyes, laptop glow beside him, slow handheld push-in. Natural daylight, shallow depth of field.",
+   "narration": "You wrote forty lines of JavaScript for a pop-up?",
+   "dialogue": [],
+   "on_screen_text": "Pop-up. Zero JavaScript.",
+   "reel": true
+  },
+  {
+   "id": "b02",
+   "start_s": 3,
+   "end_s": 10,
+   "purpose": "problem",
+   "visual": "Close-up of his hands pausing over the keyboard, then he looks up at a colleague who walks over and points at the laptop; subtle handheld, laptop screen shown only as a real UI overlay added in finishing.",
+   "narration": "Click outside to close. Focus handling. You coded all of it by hand. HTML already does it.",
+   "dialogue": [],
+   "on_screen_text": "HTML already does it",
+   "reel": true
+  },
+  {
+   "id": "b03",
+   "start_s": 10,
+   "end_s": 18,
+   "purpose": "step",
+   "visual": "Over-the-shoulder shot of the developer typing at a desk in warm daylight; camera slow dolly-in on his focused face. Code appears as a UI overlay in finishing.",
+   "narration": "Step one. Give any element a popover attribute and an id.",
+   "dialogue": [],
+   "on_screen_text": "1. popover + id",
+   "reel": true
+  },
+  {
+   "id": "b04",
+   "start_s": 18,
+   "end_s": 26,
+   "purpose": "step",
+   "visual": "Side angle: the colleague leans in and taps the desk next to the laptop while the developer nods and types; slow tracking move left to right.",
+   "narration": "Step two. Point a button at it with popovertarget.",
+   "dialogue": [],
+   "on_screen_text": "2. popovertarget",
+   "reel": true
+  },
+  {
+   "id": "b05",
+   "start_s": 26,
+   "end_s": 33,
+   "purpose": "rehook",
+   "visual": "Sharp cut to a tight close-up of his eyes widening as he glances at the screen, then a quick whip pan to the laptop glow; real motion throughout.",
+   "narration": "But step three is the one that deletes your script.",
+   "dialogue": [],
+   "on_screen_text": "Step 3 deletes code",
+   "reel": true
+  },
+  {
+   "id": "b06",
+   "start_s": 33,
+   "end_s": 45,
+   "purpose": "step",
+   "visual": "Photorealistic montage of three short live shots: finger presses a trackpad, he clicks away from the screen and smiles, then leans back with relief; fast cuts every 1.5-2 s, UI result added as overlay in finishing.",
+   "narration": "Step three: nothing. Click the button, it opens. Click outside, it closes. Focus goes back. That's the default.",
+   "dialogue": [],
+   "on_screen_text": "3. Nothing. It just works.",
+   "reel": true
+  },
+  {
+   "id": "b07",
+   "start_s": 45,
+   "end_s": 52,
+   "purpose": "proof",
+   "visual": "Medium shot: the developer explains to the colleague, hands gesturing, both laughing; subtle handheld, golden afternoon light through a window.",
+   "narration": "Need it to stay open? Set popover to manual. Then you close it yourself.",
+   "dialogue": [],
+   "on_screen_text": "popover=\"manual\"",
+   "reel": true
+  },
+  {
+   "id": "b08",
+   "start_s": 52,
+   "end_s": 58,
+   "purpose": "cta",
+   "visual": "Wide shot of the bright office as the two walk away from the desk, laptop glowing behind them; camera slow crane-up. Calm, satisfied mood.",
+   "narration": "Less code. Fewer bugs. Follow for one new skill every day.",
+   "dialogue": [],
+   "on_screen_text": "One new skill daily",
+   "reel": true
+  }
  ],
- "rehook": {"at_s": 27, "line": "But step three is the one that deletes your script.", "interrupt": "Hard cut to eye close-up with whip pan and a soft sound hit"},
- "climax": {"at_s": 38, "description": "Click-outside closes the pop-up with no code added: the relief beat, fastest cuts of the video, music swell."},
- "ending": {"kind": "cta", "comment_cta": "Comment 'HTML' and I'll send the next HTML trick", "end_card": ["wordmark"]},
+ "rehook": {
+  "at_s": 27,
+  "line": "But step three is the one that deletes your script.",
+  "interrupt": "Hard cut to eye close-up with whip pan and a soft sound hit"
+ },
+ "climax": {
+  "at_s": 38,
+  "description": "Click-outside closes the pop-up with no code added: the relief beat, fastest cuts of the video, music swell."
+ },
+ "ending": {
+  "kind": "cta",
+  "comment_cta": "Comment 'HTML' and I'll send the next HTML trick",
+  "end_card": [
+   "wordmark"
+  ]
+ },
  "claims": [
-  {"text": "A basic popover needs a popover attribute and an id, and a button with popovertarget matching that id.", "source_url": "https://developer.chrome.com/blog/introducing-popover-api"},
-  {"text": "The default popover closes when you click outside it (light dismiss) and focus returns.", "source_url": "https://developer.chrome.com/blog/introducing-popover-api"},
-  {"text": "Manual popovers stay open until closed explicitly.", "source_url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover"}
+  {
+   "text": "A basic popover needs a popover attribute and an id, and a button with popovertarget matching that id.",
+   "source_url": "https://developer.chrome.com/blog/introducing-popover-api"
+  },
+  {
+   "text": "The default popover closes when you click outside it (light dismiss) and focus returns.",
+   "source_url": "https://developer.chrome.com/blog/introducing-popover-api"
+  },
+  {
+   "text": "Manual popovers stay open until closed explicitly.",
+   "source_url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover"
+  }
  ],
- "reel_cut": {"beat_ids": ["b01","b02","b03","b04","b05","b06","b07","b08"], "duration_s": 58},
+ "reel_cut": {
+  "beat_ids": [
+   "b01",
+   "b02",
+   "b03",
+   "b04",
+   "b05",
+   "b06",
+   "b07",
+   "b08"
+  ],
+  "duration_s": 58
+ },
  "caption_seed": "Still hand-coding pop-ups in JavaScript? Add the popover attribute and an id to an element, point a button at it with popovertarget, and the browser handles opening, click-outside closing and focus for you. Need it to stay open? Use manual mode. One new skill every day.",
- "hashtags": ["#HTML","#WebDevelopment","#CodingTips","#Frontend","#Rocduert"]
+ "hashtags": [
+  "#HTML",
+  "#WebDevelopment",
+  "#CodingTips",
+  "#Frontend",
+  "#Rocduert"
+ ]
 }
