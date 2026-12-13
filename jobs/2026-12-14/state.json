@@ -3,7 +3,7 @@
   "created_at": "2026-12-13T17:11:03Z",
   "window_start": "2026-12-13T16:30:00Z",
   "deadline": "2026-12-14T16:30:00Z",
-  "stage": "RESEARCH",
+  "stage": "SCRIPT",
   "type": "skill",
   "product": null,
   "topic": null,
@@ -29,16 +29,22 @@
       "text": "Today's type chosen by rotation, not same as yesterday",
       "evidence": "skill : picked skill",
       "at": "2026-12-13T17:11:25Z"
+    },
+    "research": {
+      "ticked": true,
+      "text": "Research file has ≥ 5 reliable sources + 3 reference/competitor video patterns for this type",
+      "evidence": "7 sources, 3 craft refs",
+      "at": "2026-12-13T17:12:37Z"
     }
   },
   "llm": {
     "pending": {
-      "id": "2026-12-14-research-b50835",
-      "kind": "research",
+      "id": "2026-12-14-script-219f5c",
+      "kind": "script",
       "params": {},
-      "issued_at": "2026-12-13T17:11:43Z",
+      "issued_at": "2026-12-13T17:12:37Z",
       "attempts": 0,
-      "output": "jobs/2026-12-14/llm/research.json"
+      "output": "jobs/2026-12-14/llm/script.json"
     },
     "done": [
       {
@@ -50,6 +56,11 @@
         "id": "2026-12-14-email-1f7932",
         "kind": "email",
         "at": "2026-12-13T17:11:43Z"
+      },
+      {
+        "id": "2026-12-14-research-b50835",
+        "kind": "research",
+        "at": "2026-12-13T17:12:37Z"
       }
     ]
   },
@@ -130,6 +141,25 @@
       "event": "llm_task",
       "kind": "research",
       "id": "2026-12-14-research-b50835"
+    },
+    {
+      "at": "2026-12-13T17:12:37Z",
+      "event": "llm_done",
+      "kind": "research",
+      "id": "2026-12-14-research-b50835"
+    },
+    {
+      "at": "2026-12-13T17:12:37Z",
+      "event": "stage",
+      "previous": "RESEARCH",
+      "stage": "SCRIPT",
+      "reason": "research done, playbook gate passed"
+    },
+    {
+      "at": "2026-12-13T17:12:37Z",
+      "event": "llm_task",
+      "kind": "script",
+      "id": "2026-12-14-script-219f5c"
     }
   ],
   "learnings_applied": [
@@ -152,5 +182,6 @@
   ],
   "notices": {
     "series-waiting-2026-w51": "2026-12-13T17:11:43Z"
-  }
+  },
+  "topic_text": "The HTML popover attribute: pop-ups, menus and tooltips with zero JavaScript"
 }

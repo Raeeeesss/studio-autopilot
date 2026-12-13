@@ -1,0 +1,146 @@
+{
+  "task_id": "2026-12-14-research-b50835",
+  "topic": "The HTML popover attribute: pop-ups, menus and tooltips with zero JavaScript",
+  "angle": "You've been writing JavaScript for a pop-up that HTML already does: add popover to an element and popovertarget to a button, and the browser handles open, close, click-outside dismissal and focus.",
+  "language": "en",
+  "sources": [
+    {
+      "title": "Introducing the popover API",
+      "url": "https://developer.chrome.com/blog/introducing-popover-api",
+      "publisher": "Chrome for Developers",
+      "key_facts": [
+        "A basic popover needs a popover attribute and an id on the element, and a button with a popovertarget attribute whose value matches that id.",
+        "Light-dismiss: clicking outside the popover closes it and returns focus."
+      ]
+    },
+    {
+      "title": "Pop-ups, they're making a resurgence",
+      "url": "https://developer.chrome.com/blog/pop-ups-theyre-making-a-resurgence",
+      "publisher": "Chrome for Developers",
+      "key_facts": [
+        "Companion Chrome article on the popover API and its built-in pop-up behaviour (listed in search results; not opened in full)."
+      ]
+    },
+    {
+      "title": "popover HTML global attribute",
+      "url": "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover",
+      "publisher": "MDN Web Docs",
+      "key_facts": [
+        "Default auto mode is light-dismissing; manual popovers stay open until closed explicitly.",
+        "Listed as Baseline: works across the latest browser versions."
+      ]
+    },
+    {
+      "title": "Popover API",
+      "url": "https://developer.mozilla.org/uk/docs/Web/API/Popover_API",
+      "publisher": "MDN Web Docs",
+      "key_facts": [
+        "Popovers are shown and closed with declarative show/hide/toggle buttons, or with JavaScript for manual control."
+      ]
+    },
+    {
+      "title": "Using the Popover API",
+      "url": "https://developer.mozilla.org/en-us/docs/Web/API/Popover_API/Using",
+      "publisher": "MDN Web Docs",
+      "key_facts": [
+        "Guide to building popovers with the popover and popovertarget attributes."
+      ]
+    },
+    {
+      "title": "HTML popover global attribute (reference)",
+      "url": "https://www.w3schools.com/tags/att_global_popover.asp",
+      "publisher": "W3Schools",
+      "key_facts": [
+        "Minimal example: a button with popovertarget pointing at a div with the popover attribute, no script needed."
+      ]
+    },
+    {
+      "title": "The HTML popover attribute: complete deep dive",
+      "url": "https://dev.to/anjab/the-html-popover-attribute-complete-deep-dive-l6d",
+      "publisher": "DEV Community",
+      "key_facts": [
+        "The attribute itself adds no semantics; a dialog element can be used for markup where appropriate."
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "claim": "A basic popover needs only markup: a popover attribute and an id on the element, plus a button whose popovertarget attribute matches that id.",
+      "source_urls": [
+        "https://developer.chrome.com/blog/introducing-popover-api",
+        "https://www.w3schools.com/tags/att_global_popover.asp"
+      ]
+    },
+    {
+      "claim": "The default (auto) popover is light-dismissing: clicking outside it closes it, and focus returns.",
+      "source_urls": [
+        "https://developer.chrome.com/blog/introducing-popover-api",
+        "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover"
+      ]
+    },
+    {
+      "claim": "Manual popovers stay open until closed explicitly, using declarative show/hide/toggle buttons or JavaScript.",
+      "source_urls": [
+        "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover",
+        "https://developer.mozilla.org/uk/docs/Web/API/Popover_API"
+      ]
+    },
+    {
+      "claim": "MDN lists the popover attribute as Baseline, working across the latest browser versions.",
+      "source_urls": [
+        "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover"
+      ]
+    },
+    {
+      "claim": "The popover attribute adds no semantics by itself; use a dialog element or proper roles where meaning is needed.",
+      "source_urls": [
+        "https://dev.to/anjab/the-html-popover-attribute-complete-deep-dive-l6d"
+      ]
+    }
+  ],
+  "craft": [
+    {
+      "title": "Hook pattern: bold claim then proof (CapCut short-form hook guide)",
+      "url": "https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns",
+      "hook_archetype": "bold_claim",
+      "pace": "Cut every 1.5-3 s; payoff promised in the first 3 s",
+      "shot_types": [
+        "close-up reaction",
+        "over-the-shoulder at screen",
+        "screen overlay"
+      ],
+      "structure": "Claim, proof, short steps, payoff",
+      "climax": "The 'it just works' moment with no code added",
+      "what_we_take": "Open mid-action on the pain, state the bold claim in under 12 words, then prove it. Pattern source only; no specific video was watched."
+    },
+    {
+      "title": "Hook pattern: formulas that drive 3-second holds (Opus Pro)",
+      "url": "https://www.opus.pro/blog/youtube-shorts-hook-formulas",
+      "hook_archetype": "curiosity_gap",
+      "pace": "Fast cuts, on-screen text in frame 1",
+      "shot_types": [
+        "tight face",
+        "hands on keyboard",
+        "device screen"
+      ],
+      "structure": "Hook, why it matters, 3 steps, follow CTA",
+      "climax": "Reveal of the one attribute that replaces the script",
+      "what_we_take": "Never answer the hook in the first sentence; skip greetings and logo intros. Pattern source only; no specific video was watched."
+    },
+    {
+      "title": "Hook pattern: stop-doing / pain hooks for tech tutorials (vidIQ)",
+      "url": "https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/",
+      "hook_archetype": "relatable_pain",
+      "pace": "Fast, visual change at least every 3 s",
+      "shot_types": [
+        "frustrated developer wide",
+        "close-up of face",
+        "laptop over-shoulder"
+      ],
+      "structure": "Pain, turn, solution in 3 visual moments, payoff",
+      "climax": "The relief beat when the pop-up closes by clicking outside, with no code",
+      "what_we_take": "Lead with the viewer's problem (you wrote JS for this), not the feature. Pattern source only; no specific video was watched."
+    }
+  ],
+  "notes": "developer.mozilla.org, web.dev and developer.chrome.com could not be fetched from this cloud session (host not allowed); facts come from web-search result summaries of those pages, not full-page reads. Craft entries are hook-pattern articles, not individual watched videos, because video pages were not reachable. Keep claims to the facts above; do not cite specific dates or version numbers for browser support (search results conflicted)."
+}
