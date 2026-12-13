@@ -548,7 +548,7 @@
     ]
    },
    "motion": {
-    "prompt": "she smiles widely and tilts her head, soft natural motion",
+    "prompt": "she smiles widely and turns her head slightly, soft natural motion",
     "camera": "fixed camera"
    },
    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
