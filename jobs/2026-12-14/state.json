@@ -43,8 +43,11 @@
       "kind": "script",
       "params": {},
       "issued_at": "2026-12-13T17:12:37Z",
-      "attempts": 0,
-      "output": "jobs/2026-12-14/llm/script.json"
+      "attempts": 1,
+      "output": "jobs/2026-12-14/llm/script.json",
+      "last_problems": [
+        "narration pace is 102 words/min; aim for 140-160"
+      ]
     },
     "done": [
       {
