@@ -1,0 +1,789 @@
+{
+ "task_id": "2026-12-14-shotlist-3a17b1",
+ "shots": [
+  {
+   "id": "s01",
+   "beat_id": "b01",
+   "duration_edit_s": 1.5,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil, a 26-year-old South Indian man from Kerala, medium-brown skin, short black hair, light stubble, thin black glasses, navy cotton shirt, leaning back in his chair rubbing his tired eyes at a desk in a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, laptop glow on his face, cinema lens, shallow depth of field, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "he rubs his eyes and exhales, small natural head movement, soft natural motion",
+    "camera": "slow push-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "Pop-up. Zero JavaScript.",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Simple face action, one person."
+  },
+  {
+   "id": "s02",
+   "beat_id": "b01",
+   "duration_edit_s": 1.5,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Close-up of Nikhil's eyes behind thin black glasses looking at a laptop screen to the side, soft daylight from the window, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight blurred behind, natural skin texture, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "his eyes flick across the screen and he blinks with a frown, soft natural motion",
+    "camera": "handheld subtle"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Close-up, no screen content visible; laptop screen kept out of frame."
+  },
+  {
+   "id": "s03",
+   "beat_id": "b02",
+   "duration_edit_s": 2.5,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Close-up of Nikhil's hands hovering over a laptop keyboard on a wooden desk, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, natural light, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "his fingers pause over the keys then lift away slowly, soft natural motion",
+    "camera": "slow dolly-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "Click outside to close",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Hands re-planned as simple pause, no typing detail."
+  },
+  {
+   "id": "s04",
+   "beat_id": "b02",
+   "duration_edit_s": 2.5,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Anjali, a 28-year-old Kerala woman, wheatish skin, long black hair in a loose braid, sage green cotton kurta, walking toward Nikhil's desk in a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, Nikhil seated in the foreground looking up, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "she walks up beside his desk and stops, he looks up at her, soft natural motion",
+    "camera": "tracking shot following"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Two people, simple walk."
+  },
+  {
+   "id": "s05",
+   "beat_id": "b02",
+   "duration_edit_s": 2.0,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Over-the-shoulder of Anjali standing beside Nikhil, she gestures with one hand toward his laptop (back of the screen toward camera), a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "she points toward the laptop and nods, soft natural motion",
+    "camera": "fixed camera"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "HTML already does it",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Screen faces away; one gesture."
+  },
+  {
+   "id": "s06",
+   "beat_id": "b03",
+   "duration_edit_s": 2.7,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Over-the-shoulder shot of Nikhil seated at a desk with a laptop, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, warm daylight on his hair and shoulder, screen not visible, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "he sits forward and settles into typing posture, soft natural motion",
+    "camera": "slow dolly-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "1. popover + id",
+   "overlay": {
+    "kind": "laptop_ui",
+    "lines": [
+     "<div popover id=\"menu\">",
+     "  Hello",
+     "</div>"
+    ],
+    "highlight": "popover",
+    "position": "lower"
+   },
+   "reel": true,
+   "risk_notes": "Code is an overlay only."
+  },
+  {
+   "id": "s07",
+   "beat_id": "b03",
+   "duration_edit_s": 2.7,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Close-up of Nikhil's focused face, thin black glasses, soft window light, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight blurred behind, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "his eyes move along the screen and he gives a small nod, soft natural motion",
+    "camera": "fixed camera"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Face close-up."
+  },
+  {
+   "id": "s08",
+   "beat_id": "b03",
+   "duration_edit_s": 2.6,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Medium shot of Nikhil at his desk, a steel water bottle and a small green plant beside the laptop, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "he leans toward the laptop and his shoulders relax, soft natural motion",
+    "camera": "slow pan"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Simple posture change."
+  },
+  {
+   "id": "s09",
+   "beat_id": "b04",
+   "duration_edit_s": 2.7,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Anjali, 28-year-old Kerala woman, wheatish skin, loose black braid, sage green kurta, leaning in beside the desk with a friendly expression, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "she leans in and taps the desk lightly with one finger, soft natural motion",
+    "camera": "slow pan"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "2. popovertarget",
+   "overlay": {
+    "kind": "laptop_ui",
+    "lines": [
+     "<button popovertarget=\"menu\">",
+     "  Open",
+     "</button>"
+    ],
+    "highlight": "popovertarget",
+    "position": "lower"
+   },
+   "reel": true,
+   "risk_notes": "Single tap gesture."
+  },
+  {
+   "id": "s10",
+   "beat_id": "b04",
+   "duration_edit_s": 2.7,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil seated at the desk looking at the laptop with growing interest, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, side light from the window, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "he nods slowly and lifts his eyebrows, soft natural motion",
+    "camera": "slow dolly-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Face reaction."
+  },
+  {
+   "id": "s11",
+   "beat_id": "b04",
+   "duration_edit_s": 2.6,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Side view of Nikhil and Anjali at the desk both looking at the laptop, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, soft natural light, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "both lean slightly closer to the screen, soft natural motion",
+    "camera": "tracking shot following"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Two figures, small motion."
+  },
+  {
+   "id": "s12",
+   "beat_id": "b05",
+   "duration_edit_s": 2.3,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Tight close-up of Nikhil's eyes widening behind thin black glasses, soft laptop glow reflected, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight blurred, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "his eyes widen suddenly, soft natural motion",
+    "camera": "slow push-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "Step 3 deletes code",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Eye close-up."
+  },
+  {
+   "id": "s13",
+   "beat_id": "b05",
+   "duration_edit_s": 2.4,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Laptop on a wooden desk glowing softly in a bright office, Nikhil's blurred shoulder in the foreground, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "the camera snaps toward the laptop as dust motes drift in the window light, soft natural motion",
+    "camera": "whip pan"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Whip pan to object; screen content added as overlay."
+  },
+  {
+   "id": "s14",
+   "beat_id": "b05",
+   "duration_edit_s": 2.3,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Anjali and Nikhil standing and sitting at the desk, both looking down at the laptop with anticipation, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "Anjali crosses her arms and smiles slightly, soft natural motion",
+    "camera": "fixed camera"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Simple reaction."
+  },
+  {
+   "id": "s15",
+   "beat_id": "b06",
+   "duration_edit_s": 2.0,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Close-up of a finger pressing a laptop trackpad on a wooden desk, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "a finger presses the trackpad and lifts, soft natural motion",
+    "camera": "handheld subtle"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "3. Nothing. It just works.",
+   "overlay": {
+    "kind": "laptop_ui",
+    "lines": [
+     "[ Open ]  ->  popover opens"
+    ],
+    "highlight": "opens",
+    "position": "center"
+   },
+   "reel": true,
+   "risk_notes": "Climax: simple reaction, no complex hands; UI as overlay only."
+  },
+  {
+   "id": "s16",
+   "beat_id": "b06",
+   "duration_edit_s": 2.0,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil's face lit softly by the screen, eyes bright with surprise, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "his eyes brighten and his eyebrows rise, soft natural motion",
+    "camera": "slow push-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Climax: simple reaction, no complex hands; UI as overlay only."
+  },
+  {
+   "id": "s17",
+   "beat_id": "b06",
+   "duration_edit_s": 2.0,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil clicking the trackpad away from the screen content, hand and wrist in focus, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "his hand clicks the trackpad and moves away, soft natural motion",
+    "camera": "handheld subtle"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": {
+    "kind": "laptop_ui",
+    "lines": [
+     "click outside -> closes"
+    ],
+    "highlight": "closes",
+    "position": "center"
+   },
+   "reel": true,
+   "risk_notes": "Climax: simple reaction, no complex hands; UI as overlay only."
+  },
+  {
+   "id": "s18",
+   "beat_id": "b06",
+   "duration_edit_s": 2.0,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Anjali watching beside Nikhil, delighted expression, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "she smiles widely and tilts her head, soft natural motion",
+    "camera": "fixed camera"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Climax: simple reaction, no complex hands; UI as overlay only."
+  },
+  {
+   "id": "s19",
+   "beat_id": "b06",
+   "duration_edit_s": 2.0,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil smiling in disbelief as he leans back, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, bright daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "he leans back in his chair and laughs silently with relief, soft natural motion",
+    "camera": "slow dolly-out"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Climax: simple reaction, no complex hands; UI as overlay only."
+  },
+  {
+   "id": "s20",
+   "beat_id": "b06",
+   "duration_edit_s": 2.0,
+   "gen_frames": 49,
+   "tier": "hero",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Wide shot of Nikhil and Anjali at the desk both smiling at the laptop, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, golden light, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "both lean back and smile, shoulders dropping with relief, soft natural motion",
+    "camera": "crane up"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "Focus goes back",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Climax: simple reaction, no complex hands; UI as overlay only."
+  },
+  {
+   "id": "s21",
+   "beat_id": "b07",
+   "duration_edit_s": 2.3,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil explaining to Anjali at the desk using open hand gestures, warm afternoon light through the window, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "Nikhil gestures with an open hand and Anjali nods, soft natural motion",
+    "camera": "handheld subtle"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "popover=\"manual\"",
+   "overlay": {
+    "kind": "text_card",
+    "lines": [
+     "popover=\"manual\""
+    ],
+    "highlight": "manual",
+    "position": "center"
+   },
+   "reel": true,
+   "risk_notes": "Simple single gesture."
+  },
+  {
+   "id": "s22",
+   "beat_id": "b07",
+   "duration_edit_s": 2.3,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Anjali listening and smiling, warm light on her face, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "she nods once and laughs softly, soft natural motion",
+    "camera": "slow dolly-in"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Face reaction."
+  },
+  {
+   "id": "s23",
+   "beat_id": "b07",
+   "duration_edit_s": 2.4,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Nikhil looking pleased and confident, golden afternoon light, a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, realistic live-action",
+    "refs": [
+     "Nikhil"
+    ]
+   },
+   "motion": {
+    "prompt": "he gives a small satisfied nod, soft natural motion",
+    "camera": "fixed camera"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Face reaction."
+  },
+  {
+   "id": "s24",
+   "beat_id": "b08",
+   "duration_edit_s": 3.0,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "edit",
+    "prompt": "Wide shot of the bright Kozhikode software office, Nikhil and Anjali walking away from the desk with laptop glowing behind them, golden hour light, realistic live-action",
+    "refs": [
+     "Nikhil",
+     "Anjali"
+    ]
+   },
+   "motion": {
+    "prompt": "they walk away side by side, soft natural motion",
+    "camera": "crane up"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [
+    "Nikhil",
+    "Anjali"
+   ],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "One new skill daily",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Wide, small figures."
+  },
+  {
+   "id": "s25",
+   "beat_id": "b08",
+   "duration_edit_s": 3.0,
+   "gen_frames": 81,
+   "tier": "standard",
+   "keyframe": {
+    "mode": "txt2img",
+    "prompt": "Empty desk with a glowing laptop, steel bottle and a small green plant in a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, warm evening light, realistic live-action",
+    "refs": []
+   },
+   "motion": {
+    "prompt": "soft light shifts across the desk as the camera eases back, soft natural motion",
+    "camera": "slow dolly-out"
+   },
+   "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+   "characters": [],
+   "speaking": null,
+   "speaker_visibility": "none",
+   "hold": false,
+   "on_screen_text": "",
+   "overlay": null,
+   "reel": true,
+   "risk_notes": "Object-only shot."
+  }
+ ],
+ "refs_needed": [
+  {
+   "character": "Nikhil",
+   "description": "Nikhil: a 26-year-old South Indian man from Kerala, medium-brown skin, short black hair, light stubble, thin black rectangular glasses, navy cotton half-sleeve shirt; front, 3/4 and side views, neutral light, photorealistic."
+  },
+  {
+   "character": "Anjali",
+   "description": "Anjali: a 28-year-old Kerala woman, wheatish skin, long black hair in a loose braid, small stud earrings, soft sage green cotton kurta; front, 3/4 and side views, neutral light, photorealistic."
+  }
+ ]
+}
