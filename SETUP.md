@@ -17,7 +17,7 @@ two free apps, one GitHub token, one free Gemini key, the Draw Things models, th
 | What | Where |
 |---|---|
 | Code pushed | `Raeeeesss/studio-autopilot`, branch `main` |
-| Voice model files (IMaSC Malayalam, Kokoro English), SHA-256 checked | Release `voices-v1` of the repo |
+| Voice model files (IMaSC Malayalam, Kokoro English), SHA-256 checked | hidden git ref `refs/voices/v1` of the repo (a normal clone does not download it; the pipeline fetches it when it needs a voice) |
 | Hourly cloud scheduled task "Rocduert Studio Autopilot (hourly)": this repo, environment **Default**, connectors Gmail, Metricool, Buffer, Windsor.ai, prompt = `CLOUD_TASK_PROMPT.md` | claude.ai/code/routines |
 | Old daily task "Rocduert daily story video (Malayalam)" (it used Google Flow) switched off, not deleted | claude.ai/code/routines |
 
@@ -41,8 +41,8 @@ Nothing is ever posted without your APPROVE, and only the exact files you approv
 
 ## Redo a PC step (only if something was lost)
 
-Voice files to the Release (a new PowerShell window; it asks for a token with Contents read/write on the repo and
-does not show it):
+Voice files to the `voices-v1` Release (optional: the hidden ref above is enough; a new PowerShell window; it asks
+for a token with Contents read/write on the repo and does not show it):
 
 ```powershell
 cd "C:\claude connector\studio-autopilot"

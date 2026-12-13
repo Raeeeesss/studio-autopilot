@@ -9,7 +9,8 @@ terms checked, with a short quote and the page it came from. "Checked" = read on
 
 **D-ARCH-1. GitHub is the only link between the cloud brain and the iPad.**
 JSON state (jobs, shots, queue, status) lives in git; pictures and clips travel as GitHub Release assets
-(draft release `clips-<date>`, final release `job-<date>`, voices in `voices-v1`). Git history stays small and
+(draft release `clips-<date>`, final release `job-<date>`; voice model files in `voices-v1` or, since 2026-12-13, the
+hidden git ref `refs/voices/v1`, which a normal clone does not download). Git history stays small and
 clips older than 14 days are pruned (`pipeline/prune.py`).
 
 **D-ARCH-2. One JSON file per shot, merged field by field.**

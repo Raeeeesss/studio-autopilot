@@ -136,3 +136,44 @@ def test_tab_setup_carries_the_current_installer() -> None:
     # the installer talks to GitHub only, and keeps the token in the Keychain
     assert "127.0.0.1" not in code and 'Keychain.set("autopilot_github_token"' in code
     assert all(u.startswith("https://api.github.com/") for u in __import__("re").findall(r"https://[^`\"' ]+", code))
+
+
+def test_voice_files_come_from_the_hidden_git_ref(tmp_path: Path) -> None:
+    import hashlib
+    import shutil
+    import subprocess
+
+    from pipeline.voice.models import VOICE_REF, from_git_ref
+
+    git = shutil.which("git")
+    if git is None:
+        pytest.skip("git not installed")
+
+    def run(cwd: Path, *args: str) -> str:
+        env_args = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+        return subprocess.run([git, *env_args, *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+    origin = tmp_path / "origin.git"
+    run(tmp_path, "init", "--bare", "-q", str(origin))
+    pc = tmp_path / "pc"
+    run(tmp_path, "init", "-q", str(pc))
+    data = b"voice model bytes" * 100
+    (pc / "model.onnx").write_bytes(data)
+    blob = run(pc, "hash-object", "-w", "model.onnx").strip()
+    tree = (
+        subprocess.run(
+            [git, "mktree"], cwd=pc, input=f"100644 blob {blob}\tmodel.onnx\n".encode(), check=True, capture_output=True
+        )
+        .stdout.decode()
+        .strip()
+    )
+    commit = run(pc, "commit-tree", tree, "-m", "voices").strip()
+    run(pc, "push", "-q", str(origin), f"{commit}:{VOICE_REF}")
+    cloud = tmp_path / "cloud"
+    run(tmp_path, "init", "-q", str(cloud))
+    run(cloud, "remote", "add", "origin", str(origin))
+    sha = hashlib.sha256(data).hexdigest()
+    got = from_git_ref(Paths(cloud), "model.onnx", sha)
+    assert got is not None and got.read_bytes() == data
+    assert from_git_ref(Paths(cloud), "model.onnx", "0" * 64) is None  # a wrong SHA-256 is never used
+    assert from_git_ref(Paths(cloud), "missing.onnx", sha) is None
