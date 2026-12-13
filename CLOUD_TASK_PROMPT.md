@@ -23,7 +23,10 @@ and do not open pull requests.
 
 Steps:
 
-0. **Tools.** If `command -v ffmpeg` finds nothing, or `python3 -c "import numpy, PIL, piper, kokoro_onnx"` fails,
+0. **Folder and tools.** Two repositories are checked out: `studio-autopilot` (the work) and `rocduert-media` (only
+   used by the pipeline for temporary media hosting; never edit it by hand). Run every command below from the
+   `studio-autopilot` folder (the one that contains `pipeline/` and `topics.json`; `cd` into it first).
+   If `command -v ffmpeg` finds nothing, or `python3 -c "import numpy, PIL, piper, kokoro_onnx"` fails,
    run `bash scripts/cloud_setup.sh` once (2-5 minutes; free Ubuntu and PyPI packages only).
    In the steps below, `python` means `python3` when there is no `python` command.
 
