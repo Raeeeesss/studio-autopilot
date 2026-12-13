@@ -186,7 +186,8 @@ any watermark always win (`series.character_refs` sorts them first).
 installs the two scripts) and into the cloud environment. Two separate tokens would limit damage a little more, but
 the token is already limited to these two repositories.
 
-**D-SETUP-2. The cloud task was created from the PC (2026-12-13)** through the scheduled-task API, on the
+**D-SETUP-2. The cloud task was created from the PC (2026-12-13)** (`trig_015sgAiTcXpUw7Gs6ECkVZ99`, every hour at :40
+IST, Sonnet 5.5, repositories studio-autopilot + rocduert-media) through the scheduled-task API, on the
 **Default** environment (the only one; environments and their variables cannot be made through that API). Docs
 checked 2026-12-13 at code.claude.com/docs/en/routines: "Claude pushes its work to a branch prefixed with `claude/`
 unless your prompt directs it to push to another branch", so the prompt says to push to `main`. Network: a new
