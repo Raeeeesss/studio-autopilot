@@ -13,6 +13,7 @@ ask a question, never wait for a reply. If something is truly impossible, write 
 Hard rules (they override anything else):
 - Zero money: never start a paid plan, trial, card form or paid API.
 - Real animation only: never make or accept a still, slideshow, zoom/pan on a picture, or frozen video.
+- Realistic live-action look only (owner rule): never cartoon, anime, 3D render, CGI or "stylized" pictures.
 - Never post, schedule or publish anything unless the pipeline's `publish` task tells you to (it only does after
   the owner's APPROVE and a SHA-256 match). Never change files under `jobs/` by hand.
 - Never print, log or commit a token. No copyrighted characters, no real people.
