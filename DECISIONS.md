@@ -193,8 +193,20 @@ checked 2026-12-13 at code.claude.com/docs/en/routines: "Claude pushes its work 
 unless your prompt directs it to push to another branch", so the prompt says to push to `main`. Network: a new
 environment is "Limited" with package managers; the default list has github.com, api.github.com,
 objects.githubusercontent.com, release-assets.githubusercontent.com, pypi.org, archive.ubuntu.com and
-`*.googleapis.com` (so Gemini works), but not `uploads.github.com` (TAB_SETUP step 5 adds it). The setup script is
-run by the task itself when ffmpeg or a package is missing, so the environment needs no setup script.
+`*.googleapis.com` (so Gemini works), but not `uploads.github.com`. The first real run (2026-12-13 22:40 IST) also
+could not open developer.mozilla.org, web.dev or developer.chrome.com for research, so TAB_SETUP step 5 sets the
+network to **Full** (the tokens in that environment are limited to two repositories and the free Gemini key). The
+setup script is run by the task itself when ffmpeg or a package is missing, so the environment needs no setup
+script.
+
+**D-SETUP-3. Fixes from the first real cloud run (2026-12-13 22:40 IST).** That run cloned both repositories,
+installed the packages, sent two Gmail notices, wrote research, script and a 24-shot list for 2026-12-14 and pushed
+to `main` (4.5 minutes). It showed three problems, now fixed: (1) the checkout starts on a detached HEAD, so
+`Git.configure` checks out `main`; (2) `--validate` pulls first, and a pull that could not rebase reset the tree and
+threw away the LLM's uncommitted fix of its answer file, so `pull` now uses `--autostash` and puts uncommitted work
+back after a reset (`tests/test_gitsync.py`); (3) the setup script's libass check gave a false warning (`pipefail`
+with `grep -q`). The first four hourly runs (18:40-21:40 IST) did nothing: the account's 5-hour usage limit was
+used up by the build session.
 
 ## Studio-mcp (Part E)
 

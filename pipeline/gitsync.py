@@ -65,17 +65,26 @@ class Git:
         if not self.run("config", "user.email", check=False).stdout.strip():
             self.run("config", "user.email", "autopilot@users.noreply.github.com")
             self.run("config", "user.name", "Studio Autopilot")
+        if self.run("symbolic-ref", "-q", "HEAD", check=False).returncode != 0:
+            # cloud checkouts can start on a detached HEAD: work on the real branch (the iPad reads it)
+            self.run("checkout", self.branch, check=False)
 
     def pull(self) -> bool:
-        """Pull with rebase. False (and the local branch reset to the remote) if it could not rebase."""
+        """Pull with rebase, keeping uncommitted work (an LLM answer being fixed) through ``--autostash``.
+        False (and the local branch reset to the remote) if it could not rebase; uncommitted work is put back
+        after the reset when possible, and always kept in ``git stash`` otherwise."""
         if not self.has_remote():
             return True
-        proc = self.run("pull", "--rebase", self.remote, self.branch, check=False)
+        proc = self.run("pull", "--rebase", "--autostash", self.remote, self.branch, check=False)
         if proc.returncode == 0:
             return True
         self.run("rebase", "--abort", check=False)
+        kept = self.run("stash", "push", "--include-untracked", "-m", "autopilot: kept before reset", check=False)
+        stashed = kept.returncode == 0 and "No local changes" not in kept.stdout
         self.run("fetch", self.remote, self.branch, check=False)
         self.run("reset", "--hard", f"{self.remote}/{self.branch}", check=False)
+        if stashed and self.run("stash", "pop", check=False).returncode != 0:
+            self.run("reset", "--hard", f"{self.remote}/{self.branch}", check=False)  # the copy stays in the stash
         return False
 
     def commit(self, message: str) -> bool:

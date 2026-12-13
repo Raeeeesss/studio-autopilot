@@ -44,6 +44,11 @@ install_python() {
 
 install_ffmpeg || log "WARNING: ffmpeg could not be installed; renders will wait (the pipeline says so)"
 install_python || log "WARNING: pip install failed; the run will report the missing package"
-command -v ffmpeg >/dev/null 2>&1 && ffmpeg -hide_banner -filters 2>/dev/null | grep -q " ass " \
-  && log "ffmpeg has the subtitles (libass) filter" || log "WARNING: ffmpeg without libass: captions cannot render"
+# read the filter list into a variable first: with pipefail, "ffmpeg | grep -q" reports a false failure (SIGPIPE)
+FILTERS="$(ffmpeg -hide_banner -filters 2>/dev/null || true)"
+if printf '%s\n' "$FILTERS" | grep -E '^ *[A-Z.|]* +(ass|subtitles) ' >/dev/null; then
+  log "ffmpeg has the subtitles (libass) filter"
+else
+  log "WARNING: ffmpeg without libass: captions cannot render"
+fi
 python3 -c "import PIL, numpy; print('[autopilot-setup] python packages OK')"

@@ -31,7 +31,8 @@ Steps:
    run `bash scripts/cloud_setup.sh` once (2-5 minutes; free Ubuntu and PyPI packages only).
    In the steps below, `python` means `python3` when there is no `python` command.
 
-1. **Update and start.** Run `git pull --rebase` (if it fails: `git fetch` then `git reset --hard origin/main`).
+1. **Update and start.** Run `git checkout main` (the checkout may start on a detached HEAD), then
+   `git pull --rebase --autostash` (if it fails: `git fetch` then `git reset --hard origin/main`).
    Then run `python -m pipeline.run --begin` **in the background** and wait until it ends (it prints
    `pass done in N s` and a status table; it can take up to 40 minutes when it edits a video). It pulls, creates
    and starts jobs, checks the iPad's clips, makes voice, edits, runs QA, and pushes.

@@ -63,11 +63,9 @@ From the App Store: **Draw Things** and **Scriptable**. (Shortcuts is already on
 
        AUTOPILOT_GITHUB_TOKEN=paste-the-token-here
 
-4. **Network access**: keep **Limited** with **Allow package managers** ticked, and add this allowed domain:
-
-       uploads.github.com
-
-   (If there is no place to add a domain, choose **Full** instead.)
+4. **Network access**: choose **Full**. (The cloud needs it to read documentation websites for research and to
+   upload the finished videos to GitHub. The first test run on 2026-12-13 could not open MDN or web.dev with the
+   default "Limited" setting.)
 5. **Save changes**.
 
 ## Step 6. The free Gemini key for natural Malayalam voices (5 min, in Safari)
