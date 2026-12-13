@@ -3,7 +3,7 @@
   "created_at": "2026-12-13T17:11:03Z",
   "window_start": "2026-12-13T16:30:00Z",
   "deadline": "2026-12-14T16:30:00Z",
-  "stage": "SHOTLIST",
+  "stage": "REFS",
   "type": "skill",
   "product": null,
   "topic": null,
@@ -47,19 +47,27 @@
       "text": "Script follows the type's framework; re-hook placed at 25–35 s",
       "evidence": "skill framework, re-hook placed",
       "at": "2026-12-13T17:13:48Z"
+    },
+    "shotlist": {
+      "ticked": true,
+      "text": "Shot list: every shot is real motion, one motion + one camera move each, risky actions re-planned",
+      "evidence": "25 real-motion shots",
+      "at": "2026-12-13T17:14:34Z"
     }
   },
   "llm": {
     "pending": {
-      "id": "2026-12-14-shotlist-3a17b1",
-      "kind": "shotlist",
-      "params": {},
-      "issued_at": "2026-12-13T17:13:48Z",
-      "attempts": 1,
-      "output": "jobs/2026-12-14/llm/shotlist.json",
-      "last_problems": [
-        "s18: motion prompt adds camera moves ['tilt']; one camera move per shot"
-      ]
+      "id": "2026-12-14-email-b5da91",
+      "kind": "email",
+      "params": {
+        "purpose": "notice",
+        "subject": "[Rocduert Autopilot] 2026-12-14 — iPad probe needed",
+        "body": "No video can be generated yet: ipad/capabilities.json does not confirm a real-motion path yet: run ipad/probe.js.\nOn the iPad: open Draw Things, start the API server, then run probe.js in Scriptable (see ipad/SHORTCUTS_SETUP.md).",
+        "key": "probe-needed"
+      },
+      "issued_at": "2026-12-13T17:14:34Z",
+      "attempts": 0,
+      "output": "jobs/2026-12-14/llm/email.json"
     },
     "done": [
       {
@@ -81,6 +89,11 @@
         "id": "2026-12-14-script-219f5c",
         "kind": "script",
         "at": "2026-12-13T17:13:48Z"
+      },
+      {
+        "id": "2026-12-14-shotlist-3a17b1",
+        "kind": "shotlist",
+        "at": "2026-12-13T17:14:34Z"
       }
     ]
   },
@@ -104,7 +117,7 @@
   "approval": {},
   "publish": {},
   "analytics": {},
-  "blocked": null,
+  "blocked": "ipad/capabilities.json does not confirm a real-motion path yet: run ipad/probe.js",
   "errors": [],
   "history": [
     {
@@ -199,6 +212,25 @@
       "event": "llm_task",
       "kind": "shotlist",
       "id": "2026-12-14-shotlist-3a17b1"
+    },
+    {
+      "at": "2026-12-13T17:14:34Z",
+      "event": "stage",
+      "previous": "SHOTLIST",
+      "stage": "REFS",
+      "reason": "shot list accepted"
+    },
+    {
+      "at": "2026-12-13T17:14:34Z",
+      "event": "llm_done",
+      "kind": "shotlist",
+      "id": "2026-12-14-shotlist-3a17b1"
+    },
+    {
+      "at": "2026-12-13T17:14:34Z",
+      "event": "llm_task",
+      "kind": "email",
+      "id": "2026-12-14-email-b5da91"
     }
   ],
   "learnings_applied": [
