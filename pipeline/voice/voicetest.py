@@ -3,8 +3,11 @@ usable candidate voice and email the owner the samples before the first dialogue
 
 The owner replies (to the same email) with one line, e.g.::
 
-    VOICES Arjun=A3 Raghavan=A5 Sreedevi=A2 Fathima=A8
+    VOICES Arjun=G3 Raghavan=G6 Sreedevi=G2 Fathima=G7 Narrator=G1
     VOICES NONE        (no voice is good enough: dialogue episodes wait; other video types continue)
+
+G* samples are the Gemini free voices (most natural; need GEMINI_API_KEY), A* the offline IMaSC voices.
+"Narrator" is the voice for Malayalam narration in skill/product/brand videos.
 
 The reply is parsed into ``voices/approved.json``. State lives in ``voices/voice_test.json``.
 """
@@ -22,8 +25,9 @@ from pipeline.config import Paths
 from pipeline.github import Releases
 from pipeline.jsonio import read_json, write_json
 from pipeline.series import episode_dir, load_bible
-from pipeline.voice.backends import VoiceError, write_wav
+from pipeline.voice.backends import VoiceError, VoiceRateLimited, write_wav
 from pipeline.voice.models import VoiceBank, catalog
+from pipeline.voice.render import LineCache, synth_line
 from pipeline.voice.timing import trim
 
 VOICES_LINE = re.compile(r"^\s*VOICES\b[:\s]*(.*)$", re.I)
@@ -58,20 +62,28 @@ def candidates(paths: Paths, *, gemini: bool) -> list[dict[str, Any]]:
     return [c for c in cands if gemini or c.get("backend") != "gemini"]
 
 
-def render_samples(paths: Paths, bank: VoiceBank, series: str, work: Path, *, gemini: bool) -> list[dict[str, Any]]:
+def render_samples(
+    paths: Paths, bank: VoiceBank, series: str, work: Path, *, gemini: bool, cache: LineCache | None = None
+) -> list[dict[str, Any]]:
+    """One sample per candidate. An online voice reads all lines in ONE request (kept in ``cache``), so the
+    whole test costs one free-tier request per Gemini voice. A free-tier 429 stops the test for this hour."""
     lines = sample_lines(paths, series)
     if not lines:
         raise VoiceError("episode 3 script has no dialogue lines")
+    work.mkdir(parents=True, exist_ok=True)
     out: list[dict[str, Any]] = []
     for cand in candidates(paths, gemini=gemini):
         try:
             backend = bank.backend(cand)
             parts: list[np.ndarray] = []
             rate = 0
-            for text in lines:
-                audio, rate = backend.synth(text, cand)
+            texts = ["\n".join(lines)] if backend.name == "gemini" else lines
+            for text in texts:
+                audio, rate = synth_line(backend, text, cand, cache, work)
                 audio, _ = trim(np.asarray(audio, dtype=np.float32), rate)
                 parts += [audio, np.zeros(int(0.5 * rate), dtype=np.float32)]
+        except VoiceRateLimited:
+            raise
         except VoiceError as exc:
             out.append({**cand, "ok": False, "error": str(exc)[:200]})
             continue
@@ -103,13 +115,17 @@ def email_body(samples: list[dict[str, Any]], release_url: str, characters: list
             *(["", "Not available:", *skipped] if skipped else []),
             "",
             "Reply with ONE line giving a sample id per character, for example:",
-            "  VOICES " + " ".join(f"{c}=A{i + 1}" for i, c in enumerate(characters)),
+            "  VOICES " + " ".join(f"{c}={_example_id(ok, i)}" for i, c in enumerate(characters)),
             "or, if none is good enough:",
             "  VOICES NONE",
             "",
             "Until you approve voices, dialogue (story) episodes wait; skill, product and brand videos continue.",
         ]
     )
+
+
+def _example_id(ok: list[dict[str, Any]], i: int) -> str:
+    return str(ok[i % len(ok)]["id"]) if ok else f"A{i + 1}"
 
 
 def parse_voices(body: str, characters: list[str]) -> dict[str, str] | str | None:

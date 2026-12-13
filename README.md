@@ -9,7 +9,8 @@ Makes one short Rocduert video every day, by itself, for free. You only read one
   A Scriptable script, started every hour by Shortcuts, picks up work and uploads the results.
 - They talk only through this GitHub repo: small JSON files in git, pictures and clips as Release files.
 
-Setup: **[SETUP.md](SETUP.md)**. iPad setup: **[ipad/SHORTCUTS_SETUP.md](ipad/SHORTCUTS_SETUP.md)**.
+Owner setup (iPad, give it to Claude there): **[TAB_SETUP.md](TAB_SETUP.md)**. Everything else: **[SETUP.md](SETUP.md)**.
+Look: realistic live-action video only; voice: Gemini's free Malayalam voices (DECISIONS D-LOOK-1, D-VOICE-4).
 
 ## A normal day
 1. After 21:30 IST a new job is made for the next day (type from the weekly rhythm in `topics.json`).

@@ -4,8 +4,9 @@
   IMaSC corpus, CC BY-SA 4.0). Runtime ``piper-tts`` (GPL-3.0) is run as a tool; its licence does not cover
   the audio it makes.
 - ``kokoro``: Kokoro-82M ONNX on CPU (weights Apache-2.0) via ``kokoro-onnx`` (MIT). English.
-- ``gemini``: Gemini API speech, free tier, online; optional second Malayalam candidate for the voice test
-  (needs GEMINI_API_KEY; on the free tier Google may use the text to improve its products).
+- ``gemini``: Gemini API speech (gemini-3.8-flash-tts), free tier, online; the most natural Malayalam voices
+  (needs GEMINI_API_KEY; on the free tier Google may use the text to improve its products; DECISIONS D-VOICE-4).
+  A free-tier limit (HTTP 429) raises ``VoiceRateLimited``: the job simply continues in a later hour.
 - ``tone``: NOT a voice. Syllable-like test tones for --dry-run, --simulate and tests only.
 """
 
@@ -32,6 +33,11 @@ GEMINI_KEY_ENV = "GEMINI_API_KEY"
 
 class VoiceError(RuntimeError):
     pass
+
+
+class VoiceRateLimited(VoiceError):
+    """The free tier said 'not now' (HTTP 429). Not a failure: try again in a later hour, never pay, never switch
+    accounts."""
 
 
 class Backend(Protocol):
@@ -134,6 +140,10 @@ class GeminiBackend:
             with urllib.request.urlopen(req, timeout=120) as resp:  # noqa: S310 # nosec B310 - fixed https Google host
                 reply = json.loads(resp.read())
         except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                raise VoiceRateLimited(
+                    "Gemini free-tier limit reached (HTTP 429); continuing in a later hour"
+                ) from None
             raise VoiceError(f"Gemini refused the request (HTTP {exc.code}); not retried, never paid for") from None
         except (urllib.error.URLError, OSError, ValueError) as exc:
             raise VoiceError(f"Gemini could not be reached: {str(exc).replace(self._key, '***')[:200]}") from None

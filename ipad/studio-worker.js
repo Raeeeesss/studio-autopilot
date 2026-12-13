@@ -489,7 +489,7 @@ class Worker {
 async function main(io) {
   const kc = io.Keychain;
   if (!kc.contains("autopilot_github_token") || !kc.contains("autopilot_repo")) {
-    io.log("Missing Keychain entries: run the setup lines in ipad/SHORTCUTS_SETUP.md step 3 first.");
+    io.log("Missing Keychain entries: run autopilot-setup first (TAB_SETUP.md step 4).");
     return "setup_needed";
   }
   const branch = kc.contains("autopilot_branch") ? kc.get("autopilot_branch") : "main";

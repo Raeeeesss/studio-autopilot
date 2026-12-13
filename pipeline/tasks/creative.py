@@ -344,6 +344,12 @@ def _check_research(ctx: Ctx, job: Job, out: dict[str, Any], params: dict[str, A
                 problems.append(f"fact '{fact['claim'][:40]}' cites {url}, which is not in sources")
     if len({c["url"] for c in out["craft"]}) < 3:
         problems.append("craft research needs 3 different videos")
+    if job.state["type"] != "story" and out["language"] == "ml":
+        ml = series.approved_voices(ctx.paths).get("ml", {})
+        if not (ml.get("narrator") or ml.get("characters", {}).get("Narrator")):
+            problems.append(
+                "Malayalam narration needs an owner-approved Narrator voice (voice test); use language 'en' for now"
+            )
     text = " ".join([out["topic"], out["angle"], *(f["claim"] for f in out["facts"])])
     if textcheck.INVENTED_PRODUCT.search(text):
         problems.append("names an invented Rocduert product (Rocduert has no named software product)")
@@ -838,7 +844,9 @@ def _build_shotlist(ctx: Ctx, job: Job, params: dict[str, Any]) -> dict[str, Any
             "UI, timers and labels are overlays (overlay field) rendered in finishing. Avoid complex hands, fights, "
             "crowds, mirrors, reading text: re-plan them as reactions, close-ups, silhouettes or objects and say so "
             f"in risk_notes. hold=true only for a planned still beat of at most 1.0 s. {lip_rule} reel=true for "
-            "shots of beats in the Reel cut. negative_prompt: start from the playbook baseline."
+            "shots of beats in the Reel cut. negative_prompt: start from the playbook baseline. Look: realistic "
+            "live-action film only (owner rule): describe real people, places, light and lens; never cartoon, anime, "
+            "3D render, CGI, illustration or 'stylized'. The pipeline adds the photorealistic look words itself."
             + (f" Also confirm these extra checklist items in checklist_extra: {extra}" if extra else "")
         ),
         "context": {"lip_sync_available": lips, "camera_moves": list(textcheck.CAMERA_MOVES)},
@@ -1050,13 +1058,20 @@ def _check_reangle(ctx: Ctx, job: Job, out: dict[str, Any], params: dict[str, An
 
 
 def _likeness_problems(sid: str, *prompts: str) -> list[str]:
+    problems: list[str] = []
     hits = textcheck.contains_any(" ".join(prompts), textcheck.LIKENESS_WORDS)
-    if not hits:
-        return []
-    return [
-        f"{sid}: prompt names a real person or someone else's character/brand {hits}; "
-        "use original characters and places only"
-    ]
+    if hits:
+        problems.append(
+            f"{sid}: prompt names a real person or someone else's character/brand {hits}; "
+            "use original characters and places only"
+        )
+    looks = textcheck.stylized_words(*prompts)
+    if looks:
+        problems.append(
+            f"{sid}: prompt asks for a drawn/animated/rendered look {looks}; the owner wants realistic "
+            "live-action video only (photorealistic film look)"
+        )
+    return problems
 
 
 def _apply_reangle(ctx: Ctx, job: Job, out: dict[str, Any], params: dict[str, Any]) -> None:

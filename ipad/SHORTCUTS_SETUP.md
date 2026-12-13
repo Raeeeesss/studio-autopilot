@@ -38,45 +38,14 @@ Draw Things > Settings > look for **API Server**. Turn it on with:
 
 The worker talks to `127.0.0.1:7860` only.
 
-## 3. Make the GitHub token and save it in Scriptable's Keychain
+## 3. GitHub token and the two scripts: `install.js`
 
-On GitHub (website): your photo > **Settings > Developer settings > Personal access tokens > Fine-grained tokens >
-Generate new token**.
+`TAB_SETUP.md` steps 2-4: paste `ipad/install.js` into a new Scriptable script named `autopilot-setup` and run it.
+It asks for the GitHub token once (fine-grained, Contents read/write on `studio-autopilot` and `rocduert-media`),
+keeps it only in the Scriptable Keychain (`autopilot_github_token`, `autopilot_repo`), and installs the scripts
+`studio-worker` and `probe` from the repo. Run it again (token box empty) whenever the scripts change.
 
-- Name: `ipad-autopilot`
-- Expiration: 1 year (put a reminder in your calendar)
-- Repository access: **Only select repositories** > `studio-autopilot`
-- Permissions > Repository permissions > **Contents: Read and write** (Metadata read-only is added automatically)
-- Generate, then copy the token (it starts with `github_pat_`).
-
-Never paste the token into a file, a chat or an email.
-
-In Scriptable, tap **+** to make a new script, name it `autopilot-keychain`, paste this, and run it once:
-
-```js
-const a = new Alert();
-a.title = "Studio Autopilot setup";
-a.message = "The token is stored only in this iPad's Keychain.";
-a.addSecureTextField("GitHub token (github_pat_...)", "");
-a.addTextField("repo (owner/name)", "Raeeeesss/studio-autopilot");
-a.addAction("Save");
-a.addCancelAction("Cancel");
-if (await a.present() === 0) {
-  Keychain.set("autopilot_github_token", a.textFieldValue(0).trim());
-  Keychain.set("autopilot_repo", a.textFieldValue(1).trim());
-  const done = new Alert(); done.title = "Saved"; done.addAction("OK"); await done.present();
-}
-Script.complete();
-```
-
-After it says Saved, delete this little script (the token stays in the Keychain).
-
-## 4. Put the two scripts into Scriptable
-
-In the GitHub app or website, open `ipad/studio-worker.js` in the repo > **Raw** > select all > copy.
-In Scriptable tap **+**, paste, name it exactly `studio-worker`. Do the same for `ipad/probe.js` > name it `probe`.
-
-When the repo gets a new version of a script, copy it again the same way.
+## 4. (merged into step 3)
 
 ## 5. Split View (important)
 

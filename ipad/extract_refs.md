@@ -1,8 +1,10 @@
 # Character reference frames for the story series (one time, about 20 minutes)
 
-Part 3 onwards must show the same four faces as Parts 1 and 2. The iPad's image-edit model (Qwen Image Edit)
-makes every story keyframe from reference pictures of each character, so the autopilot needs clean face frames.
-Story videos wait (and the autopilot emails you once) until each main character has at least one file.
+**Optional.** Without frames, the first story episode makes a photorealistic reference sheet of each character on
+the iPad from the locked description in `bible.json`, and keeps it in `refs/` so every later episode shows the same
+face (2026-12-13: the Part 1/2 frames carry the Google Flow watermark, which is never cropped or covered).
+Frames you add here win over the generated sheets. The iPad's image-edit model (Qwen Image Edit) makes every
+story keyframe from these reference pictures.
 
 Characters: **Arjun, Raghavan, Sreedevi, Fathima** (all fictional, from your own Parts 1-2).
 

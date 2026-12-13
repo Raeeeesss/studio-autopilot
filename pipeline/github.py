@@ -60,7 +60,7 @@ class GitHub:
     def from_env(cls, repo: str) -> GitHub:
         token = read_secret(TOKEN_ENV)
         if not token:
-            raise GitHubError(f"{TOKEN_ENV} is not set (SETUP.md step 'cloud token')")
+            raise GitHubError(f"{TOKEN_ENV} is not set (TAB_SETUP.md step 5: cloud environment variable)")
         if not repo or "/" not in repo:
             raise GitHubError("topics.json repo.slug must be 'owner/name'")
         return cls(repo, token)

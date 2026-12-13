@@ -1,7 +1,10 @@
 """Story series: ``series/<name>/bible.json``, ``refs/``, ``episodes/<n>/recap.json`` (+ script/outline).
 
 A story episode may only start when:
-- every main character has at least one reference image in ``refs/`` (faces must match earlier parts);
+- every main character has a reference image in ``refs/`` OR a locked description in the bible. Without an image
+  the first episode makes a photorealistic reference sheet from the description on the iPad, and the cloud keeps
+  it in ``refs/<name>-generated-<date>.<ext>`` so every later episode uses the same face. Frames the owner puts in
+  ``refs/`` (without any watermark) always win over generated ones;
 - the episode has dialogue in Malayalam -> an owner-approved Malayalam voice exists (``voices/approved.json``).
 """
 
@@ -49,11 +52,22 @@ def character_refs(paths: Paths, name: str, character: str) -> list[str]:
     if not folder.is_dir():
         return []
     key = character.lower()
-    return sorted(
+    files = [
         f.relative_to(paths.root).as_posix()
         for f in folder.iterdir()
         if f.suffix.lower() in IMAGE_SUFFIXES and f.name.lower().startswith(key)
-    )
+    ]
+    # the owner's own frames first, generated reference sheets after them
+    return sorted(files, key=lambda f: ("-generated-" in f.lower(), f))
+
+
+def character_descriptions(paths: Paths, name: str) -> dict[str, str]:
+    bible = load_bible(paths, name)
+    return {
+        str(c["name"]): str(c.get("description", "")).strip()
+        for c in bible.get("characters", [])
+        if str(c.get("description", "")).strip()
+    }
 
 
 def approved_voices(paths: Paths) -> dict[str, Any]:
@@ -78,11 +92,10 @@ def story_readiness(paths: Paths, name: str | None) -> tuple[bool, str]:
     except (OSError, ValueError) as exc:
         return False, str(exc)
     characters = [str(c["name"]) for c in bible.get("characters", []) if c.get("main", True)]
-    missing_refs = [c for c in characters if not character_refs(paths, name, c)]
+    described = character_descriptions(paths, name)
+    missing_refs = [c for c in characters if not character_refs(paths, name, c) and c not in described]
     if missing_refs:
-        return False, "reference face frames missing in refs/ for " + ", ".join(
-            missing_refs
-        ) + " (ipad/extract_refs.md)"
+        return False, "no reference image and no description in the bible for " + ", ".join(missing_refs)
     if bible.get("dialogue_language") == "ml":
         ok, why = malayalam_voice_ready(paths, characters)
         if not ok:

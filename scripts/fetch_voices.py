@@ -3,7 +3,7 @@
     python -I scripts/fetch_voices.py                 # download + verify into .autopilot/cache/voices
     python -I scripts/fetch_voices.py --upload        # ... and upload to the voices-v1 Release (needs the token)
 
-Run once from the laptop during setup (SETUP.md step 6). The cloud task then downloads the files from the
+Run once from the laptop during setup (SETUP.md, done 2026-12-13). The cloud task then downloads the files from the
 Release (GitHub is reachable from cloud tasks; the original hosts may not be).
 """
 

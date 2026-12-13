@@ -44,18 +44,134 @@
   },
   "voice_test_candidates": {
     "ml": [
-      {"id": "A1", "label": "IMaSC voice 1 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 0, "length_scale": 1.0},
-      {"id": "A2", "label": "IMaSC voice 2 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 1, "length_scale": 1.0},
-      {"id": "A3", "label": "IMaSC voice 3 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 2, "length_scale": 1.0},
-      {"id": "A4", "label": "IMaSC voice 4 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 3, "length_scale": 1.0},
-      {"id": "A5", "label": "IMaSC voice 5 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 4, "length_scale": 1.0},
-      {"id": "A6", "label": "IMaSC voice 6 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 5, "length_scale": 1.0},
-      {"id": "A7", "label": "IMaSC voice 7 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 6, "length_scale": 1.0},
-      {"id": "A8", "label": "IMaSC voice 8 (natural speed)", "backend": "piper", "model": "imasc-ml-multi-low", "speaker": 7, "length_scale": 1.0},
-      {"id": "G1", "label": "Gemini TTS 'Kore' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Kore", "style": "natural Malayalam conversation, Kerala accent"},
-      {"id": "G2", "label": "Gemini TTS 'Charon' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Charon", "style": "natural Malayalam conversation, Kerala accent"},
-      {"id": "G3", "label": "Gemini TTS 'Aoede' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Aoede", "style": "natural Malayalam conversation, Kerala accent"},
-      {"id": "G4", "label": "Gemini TTS 'Puck' (only if gemini_enabled)", "backend": "gemini", "model": "gemini-3.8-flash-tts", "voice": "Puck", "style": "natural Malayalam conversation, Kerala accent"}
+      {
+        "id": "G1",
+        "label": "Gemini voice 'Kore' (firm) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G2",
+        "label": "Gemini voice 'Charon' (informative) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G3",
+        "label": "Gemini voice 'Aoede' (breezy) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Aoede",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G4",
+        "label": "Gemini voice 'Puck' (upbeat) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Puck",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G5",
+        "label": "Gemini voice 'Sulafat' (warm) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Sulafat",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G6",
+        "label": "Gemini voice 'Orus' (firm) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Orus",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G7",
+        "label": "Gemini voice 'Gacrux' (mature) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Gacrux",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "G8",
+        "label": "Gemini voice 'Algenib' (gravelly) — most natural, online",
+        "backend": "gemini",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Algenib",
+        "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader"
+      },
+      {
+        "id": "A1",
+        "label": "IMaSC voice 1 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 0,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A2",
+        "label": "IMaSC voice 2 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 1,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A3",
+        "label": "IMaSC voice 3 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 2,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A4",
+        "label": "IMaSC voice 4 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 3,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A5",
+        "label": "IMaSC voice 5 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 4,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A6",
+        "label": "IMaSC voice 6 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 5,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A7",
+        "label": "IMaSC voice 7 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 6,
+        "length_scale": 1.0
+      },
+      {
+        "id": "A8",
+        "label": "IMaSC voice 8 (natural speed)",
+        "backend": "piper",
+        "model": "imasc-ml-multi-low",
+        "speaker": 7,
+        "length_scale": 1.0
+      }
     ]
   }
 }

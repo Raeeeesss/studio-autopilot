@@ -20,6 +20,7 @@ The OFL allows use in videos, including business use. The font files may be shar
 | Voice | Licence | Credit |
 |---|---|---|
 | IMaSC Malayalam Piper voice `ml-multi-low` | Model: Apache 2.0. Training data: IMaSC, CC BY-SA 4.0 | "Malayalam voice: IMaSC model by Thennal D K (Apache 2.0), trained on the IMaSC corpus (ICFOSS, CC BY-SA 4.0)." |
+| Gemini 3.8 Flash TTS (online, free tier, `GEMINI_API_KEY`) | Gemini API Terms: "for developers building with Google AI models for professional or business purposes"; "Google won't claim ownership over that content" | none required (DECISIONS D-VOICE-4) |
 | Kokoro v1.0 (int8 ONNX) | Weights: Apache 2.0 (hexgrad/Kokoro-82M) | not required; kept here |
 
 ## Picture and video models (run on the iPad by Draw Things; not stored in this repo)

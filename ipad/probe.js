@@ -311,7 +311,7 @@ async function saveToRepo(io, caps) {
 
 async function main(io) {
   if (!io.Keychain.contains("autopilot_github_token") || !io.Keychain.contains("autopilot_repo")) {
-    io.log("Missing Keychain entries: do ipad/SHORTCUTS_SETUP.md step 3 first.");
+    io.log("Missing Keychain entries: run autopilot-setup first (TAB_SETUP.md step 4).");
     return null;
   }
   await askModelNames(io);

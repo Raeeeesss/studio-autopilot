@@ -98,8 +98,38 @@ later, or the promised ETA has passed. A job blocked on the owner gets one late 
 It is installed from PyPI and run as a tool; this repo does not copy or ship its code. The GPL covers the program,
 not the audio it makes. If this repo is ever made public or shipped to others, keep piper-tts as a separate install.
 
-**D-VOICE-4. Gemini TTS is off** (`gemini_enabled: false`). Its free-tier terms were NOT checked in this build;
-read Google's Gemini API terms (free tier) before switching it on. No paid tier, ever.
+**D-VOICE-4. Gemini TTS is ON for Malayalam (owner, 2026-12-13: "realistic voice").** The most natural free
+Malayalam voice found (studio-mcp D-082 compared IMaSC, svara-TTS, IndicF5, Sarvam, MMS). Checked 2026-12-13 on
+aistudio.google.com/docs (the ai.google.dev pages redirect there):
+- Speech page, supported-languages table for `gemini-3.8-flash-tts`: "| Malayalam | ✔ | ✔ |"; 30 prebuilt voices;
+  the REST call is `POST https://generativelanguage.googleapis.com/v1beta/interactions` (the shape in
+  `pipeline/voice/backends.py`), answer "complete WAV (audio/wav) audio with a RIFF header (24 kHz, mono, 16-bit
+  signed little-endian PCM)".
+- Pricing page: `gemini-3.8-flash-tts` Standard input and output "Free of charge" on the Free tier (this part of the
+  page was read through a summary, not word for word).
+- Terms (effective March 23, 2026): "for developers building with Google AI models for professional or business
+  purposes, not for consumer use"; "Google won't claim ownership over that content"; on unpaid use "Google uses the
+  content you submit to the Services and any generated responses" and "human reviewers may read, annotate, and
+  process your API input and output". Only script lines (fictional) are sent, never personal data.
+- Business use of the audio: allowed. No AI-disclosure or watermark rule found on these pages; every caption says
+  "AI-generated visuals" anyway.
+- Free-tier rate limits for TTS are not published. So: the voice test reads all its lines in ONE request per voice;
+  every line is kept as `voice-<key>.wav` on the job's draft Release and never requested twice; an HTTP 429 is
+  `VoiceRateLimited` = "continue in a later hour" (no crash count, never a paid tier, never another account).
+- Needs `GEMINI_API_KEY` in the cloud environment (TAB_SETUP step 6). Without it the G voices are listed as
+  skipped and the offline IMaSC voices (A1-A8) still work. `voice.gemini_enabled: false` turns it off.
+- The script's `delivery` note of each line ("worried, low voice") is passed as the speaking style.
+- A "Narrator" voice is picked in the same voice test, for Malayalam narration in skill/product/brand videos.
+  Until it exists, research for those videos must use English (`en`).
+
+## Look
+
+**D-LOOK-1. Realistic live-action video only (owner, 2026-12-13).** VIDEO_PLAYBOOK "Style per type" now says
+photorealistic for every type. Code enforces it: every keyframe prompt sent to the iPad ends with
+`textcheck.REALISM_KEYFRAME` ("photorealistic live-action film still, lifelike original fictional people, natural
+skin texture ...") and every motion prompt with `REALISM_MOTION`; the negative baseline adds "cartoon, anime, 3d
+render, cgi, illustration, painting, plastic skin, doll face, oversaturated"; prompts asking for a drawn, animated
+or rendered look (`textcheck.STYLIZED_WORDS`) are sent back to the LLM (shot list, re-plan, new angle).
 
 ## Video and picture models (run on the iPad by Draw Things)
 
@@ -139,11 +169,30 @@ the job is marked `needs_manual_upload` and the owner gets an email; nothing is 
 
 ## Open question for the owner
 
-**D-OPEN-1. Watermark on the series reference frames.** ROCDUERT_CONTEXT section 4 says to "crop away the corner
-watermark" of the generator that made the old series frames. This build does not do that and the docs do not ask
-for it: the standing rule is never to remove, crop, blur or cover a watermark that a provider adds or requires.
-`ipad/extract_refs.md` asks for frames where no watermark is visible. If none exist, the story days stay skipped
-until the owner decides (for example: re-create the character refs fresh with FLUX.1 schnell on the iPad).
+**D-OPEN-1 (decided 2026-12-13). Series faces without the watermarked frames.** ROCDUERT_CONTEXT section 4 says to
+"crop away the corner watermark" of the generator that made Parts 1-2 (Google Flow). That is not done: the standing
+rule is never to remove, crop, blur or cover a watermark. Instead, when a series character has no clean frame in
+`refs/`, the first story episode makes a photorealistic reference sheet on the iPad from the character's locked
+description in `bible.json` (FLUX.1 schnell), and the cloud keeps it as `refs/<name>-generated-<date>.<ext>`, so
+every later episode uses the same face. The faces will not be identical to Parts 1-2. Frames the owner adds without
+any watermark always win (`series.character_refs` sorts them first).
+
+## Setup
+
+**D-SETUP-1. One fine-grained token, set up from the iPad.** The owner is not a developer, so the setup is one file
+(`TAB_SETUP.md`, meant to be given to Claude on the iPad). One fine-grained token (Contents read/write on
+`studio-autopilot` and `rocduert-media`) goes into the Scriptable Keychain (by `ipad/install.js`, which also
+installs the two scripts) and into the cloud environment. Two separate tokens would limit damage a little more, but
+the token is already limited to these two repositories.
+
+**D-SETUP-2. The cloud task was created from the PC (2026-12-13)** through the scheduled-task API, on the
+**Default** environment (the only one; environments and their variables cannot be made through that API). Docs
+checked 2026-12-13 at code.claude.com/docs/en/routines: "Claude pushes its work to a branch prefixed with `claude/`
+unless your prompt directs it to push to another branch", so the prompt says to push to `main`. Network: a new
+environment is "Limited" with package managers; the default list has github.com, api.github.com,
+objects.githubusercontent.com, release-assets.githubusercontent.com, pypi.org, archive.ubuntu.com and
+`*.googleapis.com` (so Gemini works), but not `uploads.github.com` (TAB_SETUP step 5 adds it). The setup script is
+run by the task itself when ffmpeg or a package is missing, so the environment needs no setup script.
 
 ## Studio-mcp (Part E)
 
@@ -151,6 +200,11 @@ until the owner decides (for example: re-create the character refs fresh with FL
 (studio-mcp D-090). `autopilot_approve` asks for the reel's SHA-256 from the approval email (at least 12
 characters), refuses if it does not match what is waiting, and writes `approval.json` with every file's exact
 SHA-256; the pipeline accepts it only with an exact match, like an email APPROVE.
-**D-MCP-2. Google Flow.** The v3 prompt asks to remove Google Flow integrations from studio-mcp. A full search
-found none (searched for "google flow", "labs.google", "veo"); the only related line is a planning note in
-`REALISM_PLAN.md` (line 68) that names Google's Veo as a closed system. Nothing was removed.
+**D-MCP-2. Google Flow.** The v3 prompt asks to remove every Google Flow integration. studio-mcp has none (searched
+"google flow", "labs.google", "veo"; only a planning note in `REALISM_PLAN.md` line 68 names Google's Veo). The
+integrations were the owner's claude.ai scheduled tasks that drive Google Flow in Chrome:
+- "Rocduert daily story video (Malayalam)" (daily 10:47 IST, was ON): switched OFF on 2026-12-13 (not deleted; the
+  autopilot replaces it; deleting is only possible on claude.ai/code/routines);
+- "Mac ഇല്ലാതെ Part 3 (after Flow credit reset)" (one-time, already off);
+- "Rocduert daily image post" (already off).
+Nothing in this repo calls Google Flow.

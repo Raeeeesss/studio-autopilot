@@ -1,6 +1,7 @@
 # Prompt for the hourly Claude scheduled task
 
-Copy everything between the two lines into the scheduled task's prompt (SETUP.md step 9).
+This is the prompt of the hourly cloud scheduled task "Rocduert Studio Autopilot (hourly)" (already created for
+the owner on 2026-12-13). If it ever has to be made again: copy everything between the two lines.
 
 ---
 
@@ -17,13 +18,22 @@ Hard rules (they override anything else):
 - Never print, log or commit a token. No copyrighted characters, no real people.
 - `ROCDUERT_CONTEXT.md` wins over `VIDEO_PLAYBOOK.md` when they disagree.
 
+Branch: work on `main` and push to `main` directly (the iPad reads `main`). Do not create `claude/...` branches
+and do not open pull requests.
+
 Steps:
+
+0. **Tools.** If `command -v ffmpeg` finds nothing, or `python3 -c "import numpy, PIL, piper, kokoro_onnx"` fails,
+   run `bash scripts/cloud_setup.sh` once (2-5 minutes; free Ubuntu and PyPI packages only).
+   In the steps below, `python` means `python3` when there is no `python` command.
 
 1. **Update and start.** Run `git pull --rebase` (if it fails: `git fetch` then `git reset --hard origin/main`).
    Then run `python -m pipeline.run --begin` **in the background** and wait until it ends (it prints
    `pass done in N s` and a status table; it can take up to 40 minutes when it edits a video). It pulls, creates
    and starts jobs, checks the iPad's clips, makes voice, edits, runs QA, and pushes.
    If it prints `BUSY`, wait 2 minutes and run it again once. If it prints `SETUP PROBLEM`, go to step 8.
+   If `AUTOPILOT_GITHUB_TOKEN` is not set, the pipeline says so and waits; the owner adds it to the cloud
+   environment (TAB_SETUP.md). Never ask for a token, never look for one elsewhere.
 
 2. **Read the rulebooks.** Read `VIDEO_PLAYBOOK.md`, `playbook/learnings.md` and `ROCDUERT_CONTEXT.md`
    completely, every line, before any creative work. The pipeline checks this (task `playbook_ack` asks for exact

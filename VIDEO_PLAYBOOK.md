@@ -78,7 +78,7 @@ Cold open at the most intense moment → "Earlier…" → setup with one clear w
 ## 5. Visual design system
 
 - **Format:** 1080×1920 vertical for Reels/Shorts-style, 1920×1080 for YouTube long; generate at the model's native res, upscale in finishing.
-- **Style per type:** skill = clean 3D motion / stylized realism, bright; product = modern tech, glass UI, soft gradients, brand colour accents; brand = cinematic, golden hour, shallow depth of field; story = cinematic film look matching the series bible.
+- **Style per type (owner, 2026-12-13: realistic videos only):** every type is photorealistic live-action film: lifelike original fictional people, real Kerala places, natural light, real skin texture, cinema lens, shallow depth of field. Never cartoon, anime, 3D render, CGI, illustration or "stylized". skill = real people doing the task in real offices/homes, bright daylight; product = real businesses and people using real devices (UI only as overlays), brand colour accents in set dressing; brand = cinematic, golden hour; story = cinematic film look matching the series bible.
 - **Brand colours / fonts:** from `playbook/brand.json` (fill: primary, secondary, accent, font). Use the same subtitle style every video.
 - **Composition:** subject in the centre-safe area (avoid top 15% and bottom 20% on vertical — UI overlays). One focal point per shot.
 - **Text on screen:** max 6 words, appears with motion, stays ≥ 1.2 s, high contrast.
@@ -90,7 +90,7 @@ Cold open at the most intense moment → "Earlier…" → setup with one clear w
 - **Video prompt = motion + camera (+ speed).** Describe how things move, not what appears. One main motion per shot. Example: "she turns toward the window and smiles slowly, hair moving in a light breeze, camera slow dolly-in, soft natural motion".
 - **Camera vocabulary:** slow dolly-in / dolly-out, tracking shot following, orbit around subject, crane up, handheld subtle, whip pan (for transitions), fixed camera (for dialogue/UI moments). Don't combine conflicting moves.
 - **Shot length:** generate 3–5 s (frames must be 4n+1: 49, 81, 121). Cut most shots to 1.5–3 s in the edit; keep the best part.
-- **Negative prompt baseline:** "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen".
+- **Negative prompt baseline:** "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated".
 - **Avoid what breaks:** complex hand actions, fast fights, many people, reading text, mirrors. Re-plan those beats as reaction shots, silhouettes, close-ups, objects.
 - **Model choice on iPad M4 16 GB:** hero shots (hook, climax) → Wan 2.2 A14B I2V at 480p with a speed LoRA if installed; normal shots → Wan 2.2 TI2V-5B (faster, but twitchier — keep motion simple). Measure and record speed per model in `ipad/capabilities.json`.
 - **Seeds:** record every seed. On a failed shot, change seed first, then simplify motion, then change angle.

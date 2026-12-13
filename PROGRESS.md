@@ -3,7 +3,7 @@
 If the session stops: read this file, then continue from the first unticked item. Say "continue" to resume.
 
 Task: `studio-autopilot-prompt-v3.md` (below its `---` line). Rulebooks: `VIDEO_PLAYBOOK.md`, `ROCDUERT_CONTEXT.md` (wins on conflict).
-Repo: `c:\claude connector\studio-autopilot` (git, branch `main`, not pushed: the owner creates the private GitHub repo, SETUP.md step 1).
+Repo: `c:\claude connector\studio-autopilot` (git, branch `main`), pushed to `Raeeeesss/studio-autopilot` on 2026-12-13.
 Part E lives in `c:\claude connector\studio-mcp` on branch `autopilot` (made from `realistic-video`).
 
 ## Fixed rules while building
@@ -42,3 +42,4 @@ Part E lives in `c:\claude connector\studio-mcp` on branch `autopilot` (made fro
 - 2026-12-13 (2nd 'continue'): dry-run debugged to ANALYTICS; iPad worker + probe + Node tests done; pause_new_jobs switch added.
 - 2026-12-13 (3rd 'continue'): docs done; simulate 7/9 -> fixes (late ETA padding, SHA scenario); pytest 50 PASS; ruff clean. Next: full simulate 9/9, dry-run, then Part E in studio-mcp, commit.
 - 2026-12-13: build complete. Waiting on the owner: SETUP.md steps, and the watermark decision (DECISIONS D-OPEN-1).
+- 2026-12-13 (owner: "realistic videos and realistic voice; push; give me one MD for the tab; do everything yourself"): realistic look enforced in code (D-LOOK-1); Gemini free Malayalam voices on, with line cache and 429 = later (D-VOICE-4); series faces generated from the bible when no clean frames (D-OPEN-1 decided); `ipad/install.js` + `TAB_SETUP.md` (the owner's only list); pytest 57 PASS, Node 16 PASS, ruff clean. Pushed, voices uploaded, hourly cloud task created, old Google Flow task switched off (see DECISIONS D-SETUP-2, D-MCP-2).

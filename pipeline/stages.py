@@ -36,10 +36,11 @@ from pipeline.qa import contact, motion, technical
 from pipeline.state import PRODUCTION, Job, load_all, previous_jobs
 from pipeline.tasks import Ctx, issue, pending
 from pipeline.tasks.creative import endcard_seconds, lengths, reel_range
-from pipeline.textcheck import ensure_negative
+from pipeline.textcheck import ensure_negative, ensure_realism
 from pipeline.voice import voicetest
-from pipeline.voice.backends import VoiceError
+from pipeline.voice.backends import VoiceError, VoiceRateLimited
 from pipeline.voice.models import VoiceBank
+from pipeline.voice.render import ReleaseLineCache
 from pipeline.voice.render import render as render_voice
 
 HOOK_S = 3.0
@@ -313,7 +314,7 @@ def do_refs(p: Pass, job: Job) -> None:
             job.state["blocked"] = "pre-generation checklist: " + "; ".join(problems)
         return
     if p.svc.releases is None:
-        job.state["blocked"] = "AUTOPILOT_GITHUB_TOKEN is not set for the cloud task (SETUP.md step 4)"
+        job.state["blocked"] = "AUTOPILOT_GITHUB_TOKEN is not set in the cloud environment (TAB_SETUP.md step 5)"
         return
     job.state["blocked"] = None
     rel = p.svc.releases.ensure_release(
@@ -335,6 +336,17 @@ def do_refs(p: Pass, job: Job) -> None:
     p.note(job, "shots released to the iPad")
 
 
+def _with_look(spec: dict[str, Any]) -> dict[str, Any]:
+    """Owner rule (2026-12-13): realistic live-action video only. Adds the look words to what goes to the iPad."""
+    spec = dict(spec)
+    spec["negative_prompt"] = ensure_negative(str(spec.get("negative_prompt", "")))
+    if isinstance(spec.get("keyframe"), dict):
+        spec["keyframe"] = {**spec["keyframe"], "prompt": ensure_realism(str(spec["keyframe"].get("prompt", "")))}
+    if isinstance(spec.get("motion"), dict) and spec["motion"].get("prompt"):
+        spec["motion"] = {**spec["motion"], "prompt": ensure_realism(str(spec["motion"]["prompt"]), motion=True)}
+    return spec
+
+
 def _ref_sources(ctx: Ctx, job: Job, characters: list[str]) -> list[dict[str, Any]]:
     name = job.state.get("series")
     out: list[dict[str, Any]] = []
@@ -350,6 +362,14 @@ def _ref_sources(ctx: Ctx, job: Job, characters: list[str]) -> list[dict[str, An
 def _refs_plan(ctx: Ctx, job: Job, shotlist: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
     name = job.state.get("series")
     sheets = {r["character"]: r for r in shotlist.get("refs_needed", [])}
+    if name:
+        # series characters without a reference image: a sheet from the bible's locked description
+        sheets = {
+            **sheets,
+            **{
+                c: {"character": c, "description": d} for c, d in series.character_descriptions(ctx.paths, name).items()
+            },
+        }
     specs: list[dict[str, Any]] = []
     missing: list[str] = []
     seen: set[str] = set()
@@ -360,10 +380,7 @@ def _refs_plan(ctx: Ctx, job: Job, shotlist: dict[str, Any]) -> tuple[list[dict[
             seen.add(character)
             if name and series.character_refs(ctx.paths, name, character):
                 continue
-            if name:
-                # series characters must look like Parts 1-2: only the owner's extracted frames will do
-                missing.append(character)
-            elif character in sheets:
+            if character in sheets:
                 specs.append(
                     {
                         "id": f"ref-{_slug(character)}",
@@ -371,9 +388,9 @@ def _refs_plan(ctx: Ctx, job: Job, shotlist: dict[str, Any]) -> tuple[list[dict[
                         "keyframe": {
                             "mode": "txt2img",
                             "prompt": (
-                                "character reference sheet of one original fictional person, front view, "
-                                "three-quarter view and side view side by side, soft even light, plain light "
-                                f"background: {sheets[character]['description']}"
+                                "photorealistic character reference photo sheet of one original fictional person, "
+                                "front view, three-quarter view and side view side by side, soft even light, plain "
+                                f"light background: {sheets[character]['description']}"
                             ),
                             "refs": [],
                         },
@@ -394,15 +411,14 @@ def _create_shots(p: Pass, job: Job, shotlist: dict[str, Any], ref_specs: list[d
     purposes = {b["id"]: b["purpose"] for b in script["beats"]}
     order = 0
     for spec in ref_specs:
-        spec = {**spec, "keyframe_gen": capabilities.keyframe_settings(caps, "txt2img")}
+        spec = {**_with_look(spec), "keyframe_gen": capabilities.keyframe_settings(caps, "txt2img")}
         shot = shotlib.new_shot(job.date, spec, order, kind="ref", seed=shotlib.new_seed(p.svc.rng))
         shot["priority"] = 0
         shotlib.save_shot(job.dir, shot, ctx.clock)
         order += 1
     t = 0.0
     for spec in shotlist["shots"]:
-        spec = dict(spec)
-        spec["negative_prompt"] = ensure_negative(spec["negative_prompt"])
+        spec = _with_look(spec)
         spec["ref_sources"] = _ref_sources(ctx, job, spec["characters"])
         spec["depends_on"] = [s["shot"] for s in spec["ref_sources"] if s["type"] == "shot"]
         spec["keyframe_gen"] = capabilities.keyframe_settings(caps, spec["keyframe"]["mode"])
@@ -442,11 +458,34 @@ def do_wait_ipad(p: Pass, job: Job) -> None:
     if p.can_do_heavy(120) and p.svc.releases is not None:
         _ingest(p, job, shots)
         shots = shotlib.load_shots(job.dir)
+        _keep_series_refs(p, job, shots)
     live = [s for s in shots.values() if s["kind"] == "clip" and s["status"] != "cancelled"]
     if live and all(s["status"] == "done" and s.get("motion_ok") for s in live):
         job.set_stage(ctx.clock, "VOICE", "every clip is in and passed the real-motion check")
         return
     _ladder(p, job, shots)
+
+
+def _keep_series_refs(p: Pass, job: Job, shots: dict[str, dict[str, Any]]) -> None:
+    """A reference sheet made for a series character is kept in the series' refs/ folder, so every later
+    episode starts from the same face."""
+    name = job.state.get("series")
+    if not name or p.svc.releases is None:
+        return
+    folder = series.series_dir(p.ctx.paths, name) / "refs"
+    for shot in shots.values():
+        key = (shot.get("result") or {}).get("keyframe") or {}
+        if shot.get("kind") != "ref" or shot.get("status") != "done" or not key.get("asset_id"):
+            continue
+        for character in shot.get("plan", {}).get("characters", []):
+            if series.character_refs(p.ctx.paths, name, character):
+                continue
+            suffix = Path(str(key.get("name", ""))).suffix.lower()
+            suffix = suffix if suffix in series.IMAGE_SUFFIXES else ".png"
+            folder.mkdir(parents=True, exist_ok=True)
+            dest = folder / f"{_slug(character)}-generated-{job.date}{suffix}"
+            p.svc.releases.download(key["asset_id"], dest)
+            p.note(job, f"kept the reference sheet of {character} for later episodes ({dest.name})")
 
 
 def _apply_reangles(p: Pass, job: Job) -> None:
@@ -460,7 +499,7 @@ def _apply_reangles(p: Pass, job: Job) -> None:
         plan = dict(shot["plan"])
         plan["keyframe"] = {**plan["keyframe"], **change["keyframe"]}
         plan["motion"] = change["motion"]
-        shot["plan"] = plan
+        shot["plan"] = _with_look(plan)
         shot["escalation"] = "reangled"
         shot["status"] = "pending"
         shot["result"] = None
@@ -486,8 +525,7 @@ def _apply_replans(p: Pass, job: Job) -> None:
             shotlib.save_shot(job.dir, old, ctx.clock)
         _rewrite_shotlist(job, replan)
         for spec in replan["shots"]:
-            spec = dict(spec)
-            spec["negative_prompt"] = ensure_negative(spec["negative_prompt"])
+            spec = _with_look(spec)
             spec["ref_sources"] = _ref_sources(ctx, job, spec["characters"])
             spec["depends_on"] = [s["shot"] for s in spec["ref_sources"] if s["type"] == "shot"]
             spec["keyframe_gen"] = capabilities.keyframe_settings(ctx.caps, spec["keyframe"]["mode"])
@@ -749,6 +787,12 @@ def do_render(p: Pass, job: Job) -> None:
         return
     try:
         _render(p, job)
+    except VoiceRateLimited as exc:
+        # the free voice said "not now": the lines made so far are cached; carry on in a later hour (no crash count)
+        if job.stage != "EDIT":
+            job.set_stage(p.ctx.clock, "EDIT", "voice free-tier limit; retry next pass")
+        p.note(job, str(exc))
+        return
     except HEAVY_ERRORS as exc:
         edit = job.state["edit"]
         edit["render_crashes"] = int(edit.get("render_crashes", 0)) + 1
@@ -787,7 +831,8 @@ def _render(p: Pass, job: Job) -> None:
 
     job.set_stage(ctx.clock, "VOICE", "rendering voice")
     tempo = float(opts.get("voice_tempo", 1.0))
-    manifest = render_voice(ctx.paths, ctx.settings, p.svc.voice_bank(), script, kind, work, tempo=tempo)
+    cache = ReleaseLineCache(p.svc.releases, f"clips-{job.date}")
+    manifest = render_voice(ctx.paths, ctx.settings, p.svc.voice_bank(), script, kind, work, tempo=tempo, cache=cache)
     write_json(job.dir / "voice.json", manifest)
     job.state["voice"] = {"lines": len(manifest["lines"]), "voices": manifest["voices"]}
     job.set_stage(ctx.clock, "EDIT", "voice ready")
@@ -1498,7 +1543,14 @@ def send_voice_test(p: Pass, job: Job, name: str, characters: list[str]) -> None
     assert p.svc.releases is not None
     gemini = bool(ctx.settings.get("voice", "gemini_enabled", default=False))
     work = ctx.paths.local / "voicetest"
-    samples = voicetest.render_samples(ctx.paths, p.svc.voice_bank(), name, work, gemini=gemini)
+    cache = ReleaseLineCache(p.svc.releases, "voice-cache")
+    try:
+        samples = voicetest.render_samples(ctx.paths, p.svc.voice_bank(), name, work, gemini=gemini, cache=cache)
+    except VoiceRateLimited as exc:
+        p.note(job, f"voice test waits: {exc}")
+        return
+    if "Narrator" not in characters:
+        characters = [*characters, "Narrator"]  # the voice for Malayalam narration in other video types
     url = voicetest.upload(p.svc.releases, samples, f"voice-test-{job.date}")
     lines = voicetest.sample_lines(ctx.paths, name)
     body = voicetest.email_body(samples, url, characters, lines)

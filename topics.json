@@ -57,8 +57,8 @@
     "posting_time_ist": "19:00"
   },
   "voice": {
-    "_help": "English voices are Kokoro (free, Apache-2.0). Gemini voices are only tried if you set gemini_enabled true AND put GEMINI_API_KEY in the cloud task environment (free tier only).",
-    "gemini_enabled": false
+    "_help": "Malayalam: the voice test offers Gemini's free voices (G1-G8, the most natural; need GEMINI_API_KEY in the cloud environment, free tier only, never paid) and the offline IMaSC voices (A1-A8). English voices are Kokoro (free, Apache-2.0). Set gemini_enabled false to use offline voices only.",
+    "gemini_enabled": true
   },
   "fallbacks": {
     "modal": {

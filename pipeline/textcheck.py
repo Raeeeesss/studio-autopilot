@@ -164,7 +164,54 @@ CAMERA_MOVES = (
 _CAMERA_WORDS = ("dolly", "orbit", "crane", "tracking", "whip pan", "pan left", "pan right", "tilt", "zoom")
 NEGATIVE_BASELINE = (
     "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, "
-    "watermark, logo, low quality, static image, frozen"
+    "watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, "
+    "plastic skin, doll face, oversaturated"
+)
+# Owner, 2026-12-13: "realistic videos only". Every picture and motion prompt gets this look (live-action film,
+# original fictional people), and prompts asking for a drawn / animated / rendered look are sent back.
+REALISM_KEYFRAME = (
+    "photorealistic live-action film still, lifelike original fictional people, natural skin texture with pores, "
+    "real Kerala location, natural light, 35mm cinema lens, shallow depth of field, subtle film grain"
+)
+REALISM_MOTION = "realistic live-action footage, natural real-world motion and physics"
+STYLIZED_WORDS = (
+    "cartoon*",
+    "anime",
+    "manga",
+    "3d render*",
+    "3d animat*",
+    "3d style",
+    "3d character",
+    "cgi",
+    "pixar*",
+    "claymation",
+    "clay animation",
+    "stop motion",
+    "illustration",
+    "illustrated",
+    "digital art",
+    "concept art",
+    "digital painting",
+    "oil painting",
+    "watercolor",
+    "watercolour",
+    "pencil sketch",
+    "line art",
+    "comic book",
+    "comic style",
+    "toon",
+    "toon shading",
+    "vector art",
+    "low poly",
+    "stylized",
+    "stylised",
+    "chibi",
+    "video game",
+    "unreal engine",
+    "octane render",
+    "isometric",
+    "flat design",
+    "motion graphics",
 )
 DISCLOSURE = "AI-generated visuals. All characters are fictional."
 MALAYALAM = re.compile(r"[ഀ-ൿ]")
@@ -209,6 +256,20 @@ def ensure_negative(negative: str) -> str:
     present = negative.lower()
     missing = [t.strip() for t in NEGATIVE_BASELINE.split(",") if t.strip() not in present]
     return ", ".join(x for x in [negative.strip(), *missing] if x)
+
+
+def ensure_realism(prompt: str, *, motion: bool = False) -> str:
+    """Append the live-action look once (keyframe or motion prompt)."""
+    look = REALISM_MOTION if motion else REALISM_KEYFRAME
+    text = prompt.strip().rstrip(".,; ")
+    if look.lower() in text.lower():
+        return text
+    return f"{text}, {look}" if text else look
+
+
+def stylized_words(*prompts: str) -> list[str]:
+    """Words that ask for a drawn, animated or rendered look (the owner wants realistic video only)."""
+    return contains_any(" ".join(prompts), STYLIZED_WORDS)
 
 
 def hashtags(text: str) -> list[str]:
