@@ -3,25 +3,55 @@
   "created_at": "2026-12-13T17:11:03Z",
   "window_start": "2026-12-13T16:30:00Z",
   "deadline": "2026-12-14T16:30:00Z",
-  "stage": "PLAYBOOK",
-  "type": null,
+  "stage": "RESEARCH",
+  "type": "skill",
   "product": null,
   "topic": null,
   "series": null,
   "episode": null,
   "language": "en",
-  "playbook_read": null,
-  "checklist": {},
+  "playbook_read": {
+    "VIDEO_PLAYBOOK.md": "033f24cfa26f64ec9c7df4005d4a3b8983eb5c9425257425f58b443b545c4196",
+    "playbook/learnings.md": "ddeb3d524f31081bad7ccc22246373c5bd5092981a1ea45e968c714db8ffcdf6",
+    "ROCDUERT_CONTEXT.md": "c08058b95c7f941d3fd894a82c0b7e921b481fbd0b6c300741b84ed81bf59b61",
+    "session": "0512829e19e8d7e9",
+    "at": "2026-12-13T17:11:25Z"
+  },
+  "checklist": {
+    "read": {
+      "ticked": true,
+      "text": "Read VIDEO_PLAYBOOK.md + learnings.md (sha256 recorded)",
+      "evidence": "sha256 recorded in session 0512829e19e8d7e9",
+      "at": "2026-12-13T17:11:25Z"
+    },
+    "type": {
+      "ticked": true,
+      "text": "Today's type chosen by rotation, not same as yesterday",
+      "evidence": "skill : picked skill",
+      "at": "2026-12-13T17:11:25Z"
+    }
+  },
   "llm": {
     "pending": {
-      "id": "2026-12-14-playbook_ack-c680bd",
-      "kind": "playbook_ack",
-      "params": {},
-      "issued_at": "2026-12-13T17:11:03Z",
+      "id": "2026-12-14-email-1f7932",
+      "kind": "email",
+      "params": {
+        "purpose": "voice_needed",
+        "subject": "[Rocduert Autopilot] 2026-12-14 — story series waiting",
+        "body": "The story series is waiting: no owner-approved Malayalam voice for Arjun, Raghavan, Sreedevi, Fathima.\nA voice test email with samples is sent automatically; reply to it with VOICES ... to approve Malayalam voices. Skill, product and brand videos continue.",
+        "key": "series-waiting-2026-w51"
+      },
+      "issued_at": "2026-12-13T17:11:25Z",
       "attempts": 0,
-      "output": "jobs/2026-12-14/llm/playbook_ack.json"
+      "output": "jobs/2026-12-14/llm/email.json"
     },
-    "done": []
+    "done": [
+      {
+        "id": "2026-12-14-playbook_ack-c680bd",
+        "kind": "playbook_ack",
+        "at": "2026-12-13T17:11:25Z"
+      }
+    ]
   },
   "ladder": {
     "level": 1,
@@ -62,6 +92,41 @@
       "event": "llm_task",
       "kind": "playbook_ack",
       "id": "2026-12-14-playbook_ack-c680bd"
+    },
+    {
+      "at": "2026-12-13T17:11:25Z",
+      "event": "stage",
+      "previous": "PLAYBOOK",
+      "stage": "TYPE_PICK",
+      "reason": "playbook read"
+    },
+    {
+      "at": "2026-12-13T17:11:25Z",
+      "event": "llm_done",
+      "kind": "playbook_ack",
+      "id": "2026-12-14-playbook_ack-c680bd"
+    },
+    {
+      "at": "2026-12-13T17:11:25Z",
+      "event": "stage",
+      "previous": "TYPE_PICK",
+      "stage": "RESEARCH",
+      "reason": "type skill"
+    },
+    {
+      "at": "2026-12-13T17:11:25Z",
+      "event": "llm_task",
+      "kind": "email",
+      "id": "2026-12-14-email-1f7932"
     }
-  ]
+  ],
+  "learnings_applied": [
+    "L1 Reel cut 45-60 s, hook inside the first 1-2 s, no Part N framing inside the video, vertical 9:16 only.",
+    "L2 The first 30 seconds must keep one clear promise and fast pace (cuts every 1.5-3 s).",
+    "L3 Never make kinetic-typography-only reels, sales-pitch reels, blue end screens, still-image photo stories, or generic AI-looking designs."
+  ],
+  "rotation": [
+    "picked skill"
+  ],
+  "outbox": []
 }

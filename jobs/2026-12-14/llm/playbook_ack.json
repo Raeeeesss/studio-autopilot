@@ -1,0 +1,19 @@
+{
+ "task_id": "2026-12-14-playbook_ack-c680bd",
+ "files": [
+  {"path":"VIDEO_PLAYBOOK.md","sha256":"033f24cfa26f64ec9c7df4005d4a3b8983eb5c9425257425f58b443b545c4196"},
+  {"path":"playbook/learnings.md","sha256":"ddeb3d524f31081bad7ccc22246373c5bd5092981a1ea45e968c714db8ffcdf6"},
+  {"path":"ROCDUERT_CONTEXT.md","sha256":"c08058b95c7f941d3fd894a82c0b7e921b481fbd0b6c300741b84ed81bf59b61"}
+ ],
+ "quotes": [
+  {"heading":"5. Visual design system","quote":"Text on screen: max 6 words, appears with motion, stays ≥ 1.2 s, high contrast."},
+  {"heading":"7. Character & world consistency","quote":"Same palette, lens look and time-of-day logic within a scene."},
+  {"heading":"2. Brand look (ONLY these colours)","quote":"The captions/graphics colour check runs before every render: any colour outside this table fails QA."}
+ ],
+ "learnings_applied": [
+  "L1 Reel cut 45-60 s, hook inside the first 1-2 s, no Part N framing inside the video, vertical 9:16 only.",
+  "L2 The first 30 seconds must keep one clear promise and fast pace (cuts every 1.5-3 s).",
+  "L3 Never make kinetic-typography-only reels, sales-pitch reels, blue end screens, still-image photo stories, or generic AI-looking designs."
+ ],
+ "confirm": {"real_animation_only":true,"approval_before_publish":true,"rocduert_context_wins":true}
+}
