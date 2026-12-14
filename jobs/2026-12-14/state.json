@@ -56,7 +56,20 @@
     }
   },
   "llm": {
-    "pending": null,
+    "pending": {
+      "id": "2026-12-14-email-d72676",
+      "kind": "email",
+      "params": {
+        "purpose": "late",
+        "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
+        "body": "Video will be late: ipad/capabilities.json does not confirm a real-motion path yet: run ipad/probe.js.\nETA: about 3 hours after the problem is fixed and you reply (see the earlier email for what is needed).\n\nNothing is faked and nothing is posted without your APPROVE. Tomorrow's job waits until this one is delivered or rejected.\nJob: 2026-12-14",
+        "key": "late-blocked-afb741c100",
+        "reason": "ipad/capabilities.json does not confirm a real-motion path yet: run ipad/probe.js"
+      },
+      "issued_at": "2026-12-14T13:11:00Z",
+      "attempts": 0,
+      "output": "jobs/2026-12-14/llm/email.json"
+    },
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
@@ -230,6 +243,12 @@
       "event": "llm_done",
       "kind": "email",
       "id": "2026-12-14-email-b5da91"
+    },
+    {
+      "at": "2026-12-14T13:11:00Z",
+      "event": "llm_task",
+      "kind": "email",
+      "id": "2026-12-14-email-d72676"
     }
   ],
   "learnings_applied": [
