@@ -1,0 +1,47 @@
+{
+  "job": "2026-12-16",
+  "created_at": "2026-12-15T16:10:53Z",
+  "window_start": "2026-12-15T16:30:00Z",
+  "deadline": "2026-12-16T16:30:00Z",
+  "stage": "QUEUED",
+  "type": null,
+  "product": null,
+  "topic": null,
+  "series": null,
+  "episode": null,
+  "language": "en",
+  "playbook_read": null,
+  "checklist": {},
+  "llm": {
+    "pending": null,
+    "done": []
+  },
+  "ladder": {
+    "level": 1,
+    "log": []
+  },
+  "late": {
+    "emailed_at": null,
+    "eta": null,
+    "reason": null,
+    "pending_email": null,
+    "missed": 0
+  },
+  "voice": {},
+  "edit": {},
+  "qa": {
+    "rounds": 0,
+    "history": []
+  },
+  "approval": {},
+  "publish": {},
+  "analytics": {},
+  "blocked": null,
+  "errors": [],
+  "history": [
+    {
+      "at": "2026-12-15T16:10:53Z",
+      "event": "created"
+    }
+  ]
+}
