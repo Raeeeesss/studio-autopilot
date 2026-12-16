@@ -58,13 +58,13 @@
       "ticked": true,
       "text": "Brand colours/fonts loaded",
       "evidence": "16 palette colours; fonts present",
-      "at": "2026-12-16T18:10:39Z"
+      "at": "2026-12-16T19:10:53Z"
     },
     "refs": {
       "ticked": true,
       "text": "Characters use reference sheets (story/product people)",
       "evidence": "2 reference sheets to generate first",
-      "at": "2026-12-16T18:10:39Z"
+      "at": "2026-12-16T19:10:53Z"
     }
   },
   "llm": {
@@ -134,7 +134,7 @@
   "approval": {},
   "publish": {},
   "analytics": {},
-  "blocked": "ipad/capabilities.json does not confirm a real-motion path yet: run ipad/probe.js",
+  "blocked": null,
   "errors": [],
   "history": [
     {
@@ -282,7 +282,16 @@
   "rotation": [
     "picked skill"
   ],
-  "outbox": [],
+  "outbox": [
+    {
+      "purpose": "late",
+      "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
+      "body": "Video will be late: still at the REFS step.\nETA: 2026-12-17 04:30 IST (earliest, if the iPad works from now on).\n\nNothing is faked: every shot stays a real generated motion clip. Work continues automatically and\ntomorrow's job waits until this one is delivered.\n\nCheck: iPad on charger + Wi-Fi, Draw Things open with the API Server started, Scriptable automation on.\nJob: 2026-12-14",
+      "key": "late-2026-12-16T23",
+      "eta": "2026-12-16T23:00:00Z",
+      "reason": "still at the REFS step"
+    }
+  ],
   "emails": [
     {
       "purpose": "voice_needed",
