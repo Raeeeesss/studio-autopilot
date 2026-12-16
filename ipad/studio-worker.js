@@ -14,7 +14,7 @@ const CFG = {
   drawThings: "http://127.0.0.1:7860", // localhost only, never a remote address
   api: "https://api.github.com",
   uploads: "https://uploads.github.com",
-  budgetMs: 25 * 60 * 1000,
+  budgetMs: 50 * 60 * 1000, // one hourly wake: start nothing whose estimate would run past ~50 min (probe: ~26 s/frame)
   heartbeatMs: 10 * 60 * 1000,
   worker: "ipad-drawthings",
   minFrames: 5,

@@ -141,13 +141,13 @@ test("a conflicting push from the cloud is re-read and merged, not overwritten",
   assert.equal(shot.cloud_touch, 1, "the cloud's change survived");
 });
 
-test("the 25-minute budget stops claiming new shots", async () => {
+test("the 50-minute budget stops claiming new shots", async () => {
   const shots = ["s01", "s02", "s03", "s04"].map((id) => clipShot(id, { gen: Object.assign({}, clipShot(id).gen, { params: { steps: 20, num_frames: 81, width: 448, height: 832 } }) }));
   const env = setup(shots);
   env.dt.secondsPerFrame = 12; // 81 frames = ~16 min per clip
   await worker.main(env.io);
   const done = shots.map((s) => env.gh.json(`jobs/${JOB}/shots/${s.id}.json`).status);
-  assert.deepEqual(done, ["done", "pending", "pending", "pending"]);
+  assert.deepEqual(done, ["done", "done", "pending", "pending"]); // 2 x ~16 min fit, a third would pass 50 min
 });
 
 test("missing Keychain entries stop the worker before any network call", async () => {
