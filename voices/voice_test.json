@@ -1,0 +1,196 @@
+{
+  "status": "emailing",
+  "tag": "2026-12-14",
+  "release": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14",
+  "characters": [
+    "Arjun",
+    "Raghavan",
+    "Sreedevi",
+    "Fathima",
+    "Narrator"
+  ],
+  "lines": [
+    "ഓരോ മിനിറ്റും കാശാണ്. ആദ്യം Android-ൽ നോക്കാം.",
+    "അവൻ എഴുന്നേറ്റോ? ആ PSC പുസ്തകം തുറന്നോ?",
+    "അവൻ ജോലി ചെയ്യുകയാണ്, കളിക്കുകയല്ല.",
+    "ഇപ്പോ കാണാം. Pay button മുകളിൽ."
+  ],
+  "samples": [
+    {
+      "id": "G1",
+      "label": "Gemini voice 'Kore' (firm) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G1.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G1.m4a"
+    },
+    {
+      "id": "G2",
+      "label": "Gemini voice 'Charon' (informative) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Charon",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G2.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G2.m4a"
+    },
+    {
+      "id": "G3",
+      "label": "Gemini voice 'Aoede' (breezy) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Aoede",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G3.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G3.m4a"
+    },
+    {
+      "id": "G4",
+      "label": "Gemini voice 'Puck' (upbeat) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G4.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G4.m4a"
+    },
+    {
+      "id": "G5",
+      "label": "Gemini voice 'Sulafat' (warm) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G5.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G5.m4a"
+    },
+    {
+      "id": "G6",
+      "label": "Gemini voice 'Orus' (firm) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Orus",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G6.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G6.m4a"
+    },
+    {
+      "id": "G7",
+      "label": "Gemini voice 'Gacrux' (mature) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Gacrux",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G7.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G7.m4a"
+    },
+    {
+      "id": "G8",
+      "label": "Gemini voice 'Algenib' (gravelly) — most natural, online",
+      "backend": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Algenib",
+      "style": "natural, warm Malayalam conversation with a Kerala accent, like a real person in a film, not a news reader",
+      "ok": true,
+      "file": "voice-G8.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-G8.m4a"
+    },
+    {
+      "id": "A1",
+      "label": "IMaSC voice 1 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 0,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A1.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A1.m4a"
+    },
+    {
+      "id": "A2",
+      "label": "IMaSC voice 2 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 1,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A2.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A2.m4a"
+    },
+    {
+      "id": "A3",
+      "label": "IMaSC voice 3 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 2,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A3.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A3.m4a"
+    },
+    {
+      "id": "A4",
+      "label": "IMaSC voice 4 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 3,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A4.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A4.m4a"
+    },
+    {
+      "id": "A5",
+      "label": "IMaSC voice 5 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 4,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A5.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A5.m4a"
+    },
+    {
+      "id": "A6",
+      "label": "IMaSC voice 6 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 5,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A6.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A6.m4a"
+    },
+    {
+      "id": "A7",
+      "label": "IMaSC voice 7 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 6,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A7.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A7.m4a"
+    },
+    {
+      "id": "A8",
+      "label": "IMaSC voice 8 (natural speed)",
+      "backend": "piper",
+      "model": "imasc-ml-multi-low",
+      "speaker": 7,
+      "length_scale": 1.0,
+      "ok": true,
+      "file": "voice-A8.m4a",
+      "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A8.m4a"
+    }
+  ]
+}
