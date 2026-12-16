@@ -1,0 +1,105 @@
+{
+  "id": "s04",
+  "job": "2026-12-14",
+  "kind": "clip",
+  "order": 5,
+  "owner": "ipad",
+  "status": "pending",
+  "attempts": 0,
+  "qa_fails": 0,
+  "seed": 1333573525,
+  "seed_history": [],
+  "tier": "standard",
+  "plan": {
+    "id": "s04",
+    "beat_id": "b02",
+    "duration_edit_s": 2.5,
+    "gen_frames": 81,
+    "tier": "standard",
+    "keyframe": {
+      "mode": "edit",
+      "prompt": "Anjali, a 28-year-old Kerala woman, wheatish skin, long black hair in a loose braid, sage green cotton kurta, walking toward Nikhil's desk in a bright modern software office in Kozhikode, Kerala, white walls, wooden desks, green plants, large window with soft daylight, Nikhil seated in the foreground looking up, realistic live-action, photorealistic live-action film still, lifelike original fictional people, natural skin texture with pores, real Kerala location, natural light, 35mm cinema lens, shallow depth of field, subtle film grain",
+      "refs": [
+        "Nikhil",
+        "Anjali"
+      ]
+    },
+    "motion": {
+      "prompt": "she walks up beside his desk and stops, he looks up at her, soft natural motion, realistic live-action footage, natural real-world motion and physics",
+      "camera": "tracking shot following"
+    },
+    "negative_prompt": "blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, text, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+    "characters": [
+      "Nikhil",
+      "Anjali"
+    ],
+    "speaking": null,
+    "speaker_visibility": "none",
+    "hold": false,
+    "on_screen_text": "",
+    "overlay": null,
+    "reel": true,
+    "risk_notes": "Two people, simple walk.",
+    "ref_sources": [
+      {
+        "type": "shot",
+        "shot": "ref-nikhil",
+        "character": "Nikhil"
+      },
+      {
+        "type": "shot",
+        "shot": "ref-anjali",
+        "character": "Anjali"
+      }
+    ],
+    "depends_on": [
+      "ref-nikhil",
+      "ref-anjali"
+    ],
+    "keyframe_gen": {
+      "mode": "edit",
+      "model": "qwen_image_edit_2509_q6p.ckpt",
+      "endpoint": "/sdapi/v1/img2img",
+      "params": {
+        "steps": 8,
+        "strength": 0.6,
+        "width": 448,
+        "height": 832
+      }
+    }
+  },
+  "gen": {
+    "tier": "standard",
+    "model": "wan_v2.2_5b_ti2v_q8p.ckpt",
+    "endpoint": "/sdapi/v1/img2img",
+    "params": {
+      "steps": 20,
+      "width": 448,
+      "height": 832,
+      "fps": 24,
+      "shift": 5,
+      "tea_cache": true,
+      "num_frames": 81
+    },
+    "fps": 24,
+    "output": "frames",
+    "seconds_per_frame": 26.3
+  },
+  "escalation": "normal",
+  "depends_on": [
+    "ref-nikhil",
+    "ref-anjali"
+  ],
+  "result": null,
+  "model_used": null,
+  "seconds_taken": null,
+  "running_since": null,
+  "heartbeat_at": null,
+  "worker": null,
+  "qa_notes": [],
+  "history": [],
+  "rev": 1,
+  "updated_by": "cloud",
+  "updated_at": "2026-12-16T21:27:22Z",
+  "priority": 3
+}

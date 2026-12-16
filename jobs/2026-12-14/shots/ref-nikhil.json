@@ -1,0 +1,52 @@
+{
+  "id": "ref-nikhil",
+  "job": "2026-12-14",
+  "kind": "ref",
+  "order": 0,
+  "owner": "ipad",
+  "status": "pending",
+  "attempts": 0,
+  "qa_fails": 0,
+  "seed": 1145379284,
+  "seed_history": [],
+  "tier": "ref",
+  "plan": {
+    "id": "ref-nikhil",
+    "character": "Nikhil",
+    "keyframe": {
+      "mode": "txt2img",
+      "prompt": "photorealistic character reference photo sheet of one original fictional person, front view, three-quarter view and side view side by side, soft even light, plain light background: Nikhil: a 26-year-old South Indian man from Kerala, medium-brown skin, short black hair, light stubble, thin black rectangular glasses, navy cotton half-sleeve shirt; front, 3/4 and side views, neutral light, photorealistic, photorealistic live-action film still, lifelike original fictional people, natural skin texture with pores, real Kerala location, natural light, 35mm cinema lens, shallow depth of field, subtle film grain",
+      "refs": []
+    },
+    "negative_prompt": "real celebrity, famous person, text, blurry, distorted face, extra fingers, deformed hands, warped body, flicker, jitter, morphing, watermark, logo, low quality, static image, frozen, cartoon, anime, 3d render, cgi, illustration, painting, plastic skin, doll face, oversaturated",
+    "tier": "ref",
+    "characters": [
+      "Nikhil"
+    ],
+    "keyframe_gen": {
+      "mode": "txt2img",
+      "model": "flux_1_schnell_q8p.ckpt",
+      "endpoint": "/sdapi/v1/txt2img",
+      "params": {
+        "steps": 8,
+        "width": 448,
+        "height": 832
+      }
+    }
+  },
+  "gen": {},
+  "escalation": "normal",
+  "depends_on": [],
+  "result": null,
+  "model_used": null,
+  "seconds_taken": null,
+  "running_since": null,
+  "heartbeat_at": null,
+  "worker": null,
+  "qa_notes": [],
+  "history": [],
+  "rev": 1,
+  "updated_by": "cloud",
+  "updated_at": "2026-12-16T21:27:22Z",
+  "priority": 0
+}

@@ -3,7 +3,7 @@
   "created_at": "2026-12-13T17:11:03Z",
   "window_start": "2026-12-13T16:30:00Z",
   "deadline": "2026-12-14T16:30:00Z",
-  "stage": "REFS",
+  "stage": "WAIT_IPAD",
   "type": "skill",
   "product": null,
   "topic": null,
@@ -14,15 +14,15 @@
     "VIDEO_PLAYBOOK.md": "033f24cfa26f64ec9c7df4005d4a3b8983eb5c9425257425f58b443b545c4196",
     "playbook/learnings.md": "ddeb3d524f31081bad7ccc22246373c5bd5092981a1ea45e968c714db8ffcdf6",
     "ROCDUERT_CONTEXT.md": "c08058b95c7f941d3fd894a82c0b7e921b481fbd0b6c300741b84ed81bf59b61",
-    "session": "0512829e19e8d7e9",
-    "at": "2026-12-13T17:11:25Z"
+    "session": "031b83fba92deac7",
+    "at": "2026-12-16T21:27:21Z"
   },
   "checklist": {
     "read": {
       "ticked": true,
       "text": "Read VIDEO_PLAYBOOK.md + learnings.md (sha256 recorded)",
-      "evidence": "sha256 recorded in session 0512829e19e8d7e9",
-      "at": "2026-12-13T17:11:25Z"
+      "evidence": "sha256 recorded in session 031b83fba92deac7",
+      "at": "2026-12-16T21:27:21Z"
     },
     "type": {
       "ticked": true,
@@ -58,23 +58,30 @@
       "ticked": true,
       "text": "Brand colours/fonts loaded",
       "evidence": "16 palette colours; fonts present",
-      "at": "2026-12-16T21:27:09Z"
+      "at": "2026-12-16T21:27:21Z"
     },
     "refs": {
       "ticked": true,
       "text": "Characters use reference sheets (story/product people)",
       "evidence": "2 reference sheets to generate first",
-      "at": "2026-12-16T21:27:09Z"
+      "at": "2026-12-16T21:27:21Z"
     }
   },
   "llm": {
     "pending": {
-      "id": "2026-12-14-playbook_ack-dbc92c",
-      "kind": "playbook_ack",
-      "params": {},
-      "issued_at": "2026-12-16T18:10:39Z",
+      "id": "2026-12-14-email-ecbe53",
+      "kind": "email",
+      "params": {
+        "purpose": "late",
+        "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
+        "body": "Video will be late: still at the REFS step.\nETA: 2026-12-17 04:30 IST (earliest, if the iPad works from now on).\n\nNothing is faked: every shot stays a real generated motion clip. Work continues automatically and\ntomorrow's job waits until this one is delivered.\n\nCheck: iPad on charger + Wi-Fi, Draw Things open with the API Server started, Scriptable automation on.\nJob: 2026-12-14",
+        "key": "late-2026-12-16T23",
+        "eta": "2026-12-16T23:00:00Z",
+        "reason": "still at the REFS step"
+      },
+      "issued_at": "2026-12-16T21:27:22Z",
       "attempts": 0,
-      "output": "jobs/2026-12-14/llm/playbook_ack.json"
+      "output": "jobs/2026-12-14/llm/email.json"
     },
     "done": [
       {
@@ -111,12 +118,29 @@
         "id": "2026-12-14-email-d72676",
         "kind": "email",
         "at": "2026-12-14T16:12:28Z"
+      },
+      {
+        "id": "2026-12-14-playbook_ack-dbc92c",
+        "kind": "playbook_ack",
+        "at": "2026-12-16T21:27:21Z"
       }
     ]
   },
   "ladder": {
-    "level": 1,
-    "log": []
+    "level": 4,
+    "log": [
+      {
+        "at": "2026-12-16T21:27:22Z",
+        "level": 4,
+        "actions": [
+          "wait_for_ipad",
+          "late_email"
+        ],
+        "reason": "iPad/Draw Things not working for 0.9 h, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed)",
+        "predicted_finish": "2026-12-18T10:19:46Z",
+        "unreachable_h": 0.87
+      }
+    ]
   },
   "late": {
     "emailed_at": "2026-12-14T16:12:28Z",
@@ -272,26 +296,36 @@
       "event": "llm_task",
       "kind": "playbook_ack",
       "id": "2026-12-14-playbook_ack-dbc92c"
+    },
+    {
+      "at": "2026-12-16T21:27:21Z",
+      "event": "llm_done",
+      "kind": "playbook_ack",
+      "id": "2026-12-14-playbook_ack-dbc92c"
+    },
+    {
+      "at": "2026-12-16T21:27:22Z",
+      "event": "stage",
+      "previous": "REFS",
+      "stage": "WAIT_IPAD",
+      "reason": "shots released to the iPad"
+    },
+    {
+      "at": "2026-12-16T21:27:22Z",
+      "event": "llm_task",
+      "kind": "email",
+      "id": "2026-12-14-email-ecbe53"
     }
   ],
   "learnings_applied": [
-    "L1 Reel cut 45-60 s, hook inside the first 1-2 s, no Part N framing inside the video, vertical 9:16 only.",
-    "L2 The first 30 seconds must keep one clear promise and fast pace (cuts every 1.5-3 s).",
-    "L3 Never make kinetic-typography-only reels, sales-pitch reels, blue end screens, still-image photo stories, or generic AI-looking designs."
+    "L1",
+    "L2",
+    "L3"
   ],
   "rotation": [
     "picked skill"
   ],
-  "outbox": [
-    {
-      "purpose": "late",
-      "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
-      "body": "Video will be late: still at the REFS step.\nETA: 2026-12-17 04:30 IST (earliest, if the iPad works from now on).\n\nNothing is faked: every shot stays a real generated motion clip. Work continues automatically and\ntomorrow's job waits until this one is delivered.\n\nCheck: iPad on charger + Wi-Fi, Draw Things open with the API Server started, Scriptable automation on.\nJob: 2026-12-14",
-      "key": "late-2026-12-16T23",
-      "eta": "2026-12-16T23:00:00Z",
-      "reason": "still at the REFS step"
-    }
-  ],
+  "outbox": [],
   "emails": [
     {
       "purpose": "voice_needed",
