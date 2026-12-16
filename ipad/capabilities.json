@@ -1,20 +1,160 @@
 {
-  "_help": "Placeholder until you run ipad/probe.js on the iPad (SHORTCUTS_SETUP.md step 6). Until then no shots are released and the autopilot emails you once.",
-  "probed_at": null,
-  "real_motion_path": {
-    "confirmed": false,
-    "via": null,
-    "why": "probe not run yet"
+  "_help": "written by ipad/probe.js; the cloud reads it before releasing shots",
+  "probed_at": "2026-12-16T16:57:09Z",
+  "server": {
+    "ok": true,
+    "status": 200,
+    "config_keys": [
+      "image_guidance",
+      "t5_text_encoder_decoding",
+      "tea_cache_end",
+      "separate_clip_l",
+      "sol_attention_tau",
+      "strength",
+      "tea_cache_max_skip_steps",
+      "seed",
+      "hires_fix_height",
+      "model",
+      "decoding_tile_overlap",
+      "crop_left",
+      "decoding_tile_height",
+      "diffusion_tile_width",
+      "hires_fix_strength",
+      "uses_sol_attention",
+      "refiner_start",
+      "tea_cache",
+      "shift",
+      "sol_attention_start",
+      "target_height",
+      "diffusion_tile_height",
+      "refiner_model",
+      "fps",
+      "sharpness",
+      "causal_inference_pad",
+      "compression_artifacts_quality",
+      "resolution_dependent_shift",
+      "color_calibration",
+      "causal_inference",
+      "stochastic_sampling_gamma",
+      "hires_fix",
+      "guiding_frame_noise",
+      "original_height",
+      "shift_for_audio",
+      "speed_up_with_guidance_embed",
+      "cfg_zero_star",
+      "cfg_zero_init_steps",
+      "upscaler",
+      "hires_fix_width",
+      "aesthetic_score",
+      "preserve_original_after_inpaint",
+      "separate_t5",
+      "steps",
+      "negative_prompt_for_image_prior",
+      "diffusion_tile_overlap",
+      "clip_weight",
+      "expand_prompt_to_json",
+      "separate_open_clip_g",
+      "target_width",
+      "tea_cache_start",
+      "batch_count",
+      "guidance_scale",
+      "num_frames",
+      "upscaler_scale",
+      "t5_text",
+      "batch_size",
+      "seed_mode",
+      "start_frame_guidance",
+      "sampler",
+      "mask_blur",
+      "width",
+      "controls",
+      "loras",
+      "clip_l_text",
+      "tiled_decoding",
+      "negative_original_width",
+      "stage_2_guidance",
+      "negative_original_height",
+      "compression_artifacts",
+      "mask_blur_outset",
+      "guidance_embed",
+      "tiled_diffusion",
+      "decoding_tile_width",
+      "height",
+      "open_clip_g_text",
+      "tea_cache_threshold",
+      "prompt",
+      "zero_negative_prompt",
+      "negative_prompt"
+    ],
+    "current_model": "qwen_image_edit_2509_q6p.ckpt"
   },
-  "image": {},
-  "edit": {},
+  "image": {
+    "ok": true,
+    "model": "flux_1_schnell_q8p.ckpt",
+    "endpoint": "/sdapi/v1/txt2img",
+    "params": {
+      "steps": 8,
+      "width": 480,
+      "height": 832
+    },
+    "seconds": 681.152
+  },
+  "edit": {
+    "ok": false,
+    "status": 422,
+    "error": ""
+  },
   "video": {
-    "models": {},
+    "models": {
+      "wan_a14b": {
+        "ok": false,
+        "model": "wan_v2.2_5b_ti2v_q8p.ckpt",
+        "status": 422,
+        "error": "",
+        "dropped_keys": [
+          "shift",
+          "tea_cache",
+          "fps"
+        ]
+      },
+      "wan_5b": {
+        "ok": false,
+        "model": "wan_v2.2_5b_ti2v_q8p.ckpt",
+        "status": 422,
+        "error": "",
+        "dropped_keys": [
+          "shift",
+          "tea_cache",
+          "fps"
+        ]
+      }
+    },
     "tiers": {}
   },
   "speech_to_video": {
     "ok": false,
     "tested": false,
-    "why": "probe not run yet"
+    "why": "no speech-to-video model named; dialogue stays re-blocked (no lip-sync)"
+  },
+  "alternatives": {
+    "grpc": {
+      "port": 7859,
+      "port_answers": false,
+      "usable_from_scriptable": false,
+      "note": "gRPC needs HTTP/2 + protobuf, which Scriptable cannot speak; only useful from a Mac/PC client"
+    },
+    "js_scripting": {
+      "usable_from_scriptable": false,
+      "note": "Draw Things' own JavaScript scripts run inside Draw Things; they cannot be started from Scriptable"
+    },
+    "shortcuts": {
+      "probed": false,
+      "note": "open the Shortcuts app, search actions for 'Draw Things'; if image/video actions exist they are a manual fallback"
+    }
+  },
+  "real_motion_path": {
+    "confirmed": false,
+    "via": null,
+    "why": "no model returned a real motion clip over the HTTP API; see video.models"
   }
 }
