@@ -53,10 +53,29 @@
       "text": "Shot list: every shot is real motion, one motion + one camera move each, risky actions re-planned",
       "evidence": "25 real-motion shots",
       "at": "2026-12-13T17:14:34Z"
+    },
+    "brand": {
+      "ticked": true,
+      "text": "Brand colours/fonts loaded",
+      "evidence": "16 palette colours; fonts present",
+      "at": "2026-12-16T18:10:39Z"
+    },
+    "refs": {
+      "ticked": true,
+      "text": "Characters use reference sheets (story/product people)",
+      "evidence": "2 reference sheets to generate first",
+      "at": "2026-12-16T18:10:39Z"
     }
   },
   "llm": {
-    "pending": null,
+    "pending": {
+      "id": "2026-12-14-playbook_ack-dbc92c",
+      "kind": "playbook_ack",
+      "params": {},
+      "issued_at": "2026-12-16T18:10:39Z",
+      "attempts": 0,
+      "output": "jobs/2026-12-14/llm/playbook_ack.json"
+    },
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
@@ -247,6 +266,12 @@
       "event": "llm_done",
       "kind": "email",
       "id": "2026-12-14-email-d72676"
+    },
+    {
+      "at": "2026-12-16T18:10:39Z",
+      "event": "llm_task",
+      "kind": "playbook_ack",
+      "id": "2026-12-14-playbook_ack-dbc92c"
     }
   ],
   "learnings_applied": [
