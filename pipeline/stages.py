@@ -257,6 +257,7 @@ def do_research(p: Pass, job: Job) -> None:
     problems = gate.gate_problems(job, p.ctx.paths, p.ctx.session, "research")
     if problems:
         if needs_ack(p.ctx, job):
+            job.state["blocked"] = None  # not blocked: the playbook_ack task below unblocks it this run
             ask(p, job, "playbook_ack", creative=False)
         else:
             job.state["blocked"] = "playbook gate: " + "; ".join(problems)
@@ -309,6 +310,9 @@ def do_refs(p: Pass, job: Job) -> None:
     problems = gate.gate_problems(job, ctx.paths, ctx.session, "generation")
     if problems:
         if needs_ack(ctx, job):
+            # Clear the stale reason (e.g. the old "run probe.js" one): the run must not read the job as blocked
+            # and stop; answering the playbook_ack task below is what lets the shots go to the iPad.
+            job.state["blocked"] = None
             ask(p, job, "playbook_ack", creative=False)
         else:
             job.state["blocked"] = "pre-generation checklist: " + "; ".join(problems)
