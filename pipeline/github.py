@@ -264,3 +264,113 @@ class LocalReleases:
             for meta in sorted(self.folder.glob("*/_release.json")):
                 out.append(json.loads(meta.read_text(encoding="utf-8")))
         return out
+
+
+# --------------------------------------------------------------------------- cloud-safe release store
+def _creation_refused(exc: GitHubError) -> bool:
+    return exc.status in (401, 403, 404, 405, 415, 422)
+
+
+@dataclass
+class RepoBackedReleases:
+    """Releases for the cloud runs, whose GitHub access may READ releases but not create/edit/delete them.
+
+    Found on 2026-12-17: the Claude Code cloud session's GitHub proxy answers 403 "Creating, editing, or deleting
+    releases is not permitted for this session type". So:
+      * reading uses real GitHub releases (the iPad, which talks to GitHub directly, creates ``clips-<date>`` and
+        uploads keyframes/clips into it);
+      * everything the cloud itself must store (renders, thumbnails) goes into the repository under
+        ``media/<tag>/`` and is committed and pushed by the normal git sync (git pushes are allowed).
+    Asset ids of repo files are the string ``repo:<tag>/<name>``; GitHub asset ids stay integers.
+    """
+
+    github: GitHub
+    root: Path  # repository root
+    branch: str = "main"
+
+    def _dir(self, tag: str) -> Path:
+        return self.root / "media" / tag
+
+    def _web_url(self, rel_path: str) -> str:
+        return f"https://github.com/{self.github.repo}/blob/{self.branch}/{rel_path}"
+
+    def ensure_release(self, tag: str, *, draft: bool, body: str = "") -> dict[str, Any]:
+        found: dict[str, Any] | None = None
+        try:
+            found = self.github.release_by_tag(tag)
+        except GitHubError:
+            found = None
+        if found:
+            return found
+        try:
+            return self.github.ensure_release(tag, draft=draft, body=body)
+        except GitHubError as exc:
+            if not _creation_refused(exc):
+                raise
+        folder = self._dir(tag)
+        return {"id": None, "tag_name": tag, "draft": draft, "html_url": self._web_url(f"media/{tag}"), "repo": True,
+                "folder": str(folder)}
+
+    def list_assets(self, release: dict[str, Any]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        if release.get("id") is not None:
+            try:
+                out.extend(self.github.list_assets(release))
+            except GitHubError:
+                pass
+        folder = self._dir(str(release["tag_name"]))
+        if folder.is_dir():
+            for file in sorted(folder.iterdir()):
+                if file.is_file() and not file.name.startswith("."):
+                    rel_path = f"media/{release['tag_name']}/{file.name}"
+                    out.append({"id": f"repo:{release['tag_name']}/{file.name}", "name": file.name,
+                                "size": file.stat().st_size, "browser_download_url": self._web_url(rel_path)})
+        return out
+
+    def upload(self, release: dict[str, Any], path: Path, name: str | None = None) -> dict[str, Any]:
+        name = name or path.name
+        tag = str(release["tag_name"])
+        dest = self._dir(tag) / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if path.resolve() != dest.resolve():
+            shutil.copyfile(path, dest)
+        if dest.stat().st_size > 95 * 1024 * 1024:
+            dest.unlink()
+            raise GitHubError(f"{name} is over 95 MB: too big to keep in the repository")
+        rel_path = f"media/{tag}/{name}"
+        return {"id": f"repo:{tag}/{name}", "name": name, "size": dest.stat().st_size,
+                "browser_download_url": self._web_url(rel_path)}
+
+    def download(self, asset_id: Any, dest: Path) -> Path:
+        if isinstance(asset_id, str) and asset_id.startswith("repo:"):
+            src = self.root / "media" / asset_id[len("repo:"):]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+            return dest
+        return self.github.download(int(asset_id), dest)
+
+    def delete_release(self, tag: str) -> bool:
+        removed = False
+        folder = self._dir(tag)
+        if folder.is_dir():
+            shutil.rmtree(folder)
+            removed = True
+        try:
+            removed = self.github.delete_release(tag) or removed
+        except GitHubError:
+            pass  # the cloud may not delete releases; the iPad-created clips release just stays
+        return removed
+
+    def list_releases(self) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        try:
+            out.extend(self.github.list_releases())
+        except GitHubError:
+            pass
+        media = self.root / "media"
+        seen = {r.get("tag_name") for r in out}
+        if media.is_dir():
+            for folder in sorted(media.iterdir()):
+                if folder.is_dir() and folder.name not in seen:
+                    out.append({"id": None, "tag_name": folder.name, "repo": True})
+        return out

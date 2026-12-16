@@ -144,6 +144,21 @@ class GitHub {
     return data;
   }
 
+  // The cloud may not create releases (its GitHub proxy refuses), so the iPad creates the job's clips
+  // release (a draft) the first time it needs one, and reuses it after that.
+  async releaseIdFor(tag) {
+    for (let page = 1; page <= 10; page++) {
+      const list = await this.json("GET", `/repos/${this.repo}/releases?per_page=100&page=${page}`);
+      if (!Array.isArray(list) || list.length === 0) break;
+      const hit = list.find((r) => r.tag_name === tag);
+      if (hit) return hit.id;
+    }
+    const made = await this.json("POST", `/repos/${this.repo}/releases`, {
+      tag_name: tag, name: tag, body: "iPad keyframes and clips (pruned after 14 days)", draft: true, prerelease: true,
+    });
+    return made.id;
+  }
+
   async uploadAsset(releaseId, name, data, contentType) {
     for (let attempt = 0; attempt < 3; attempt++) {
       const label = attempt === 0 ? name : name.replace(/(\.[a-z0-9]+)$/i, `-${Date.now() % 100000}$1`);
@@ -273,6 +288,13 @@ class Worker {
     this.reachedDrawThings = false;
   }
 
+  async clipsRelease(entry) {
+    if (entry.clips_release_id) return entry.clips_release_id;
+    const tag = entry.clips_tag || `clips-${entry.job}`;
+    entry.clips_release_id = await this.gh.releaseIdFor(tag);
+    return entry.clips_release_id;
+  }
+
   elapsed() {
     return this.io.now().getTime() - this.started;
   }
@@ -366,7 +388,7 @@ class Worker {
     const images = await this.dt.call(endpoint, body);
     this.reachedDrawThings = true;
     const png = this.io.Data.fromBase64String(images[0]);
-    const asset = await this.gh.uploadAsset(entry.clips_release_id, `${shot.id}-${shot.seed}-a${shot.attempts || 0}-key.png`, png, "image/png");
+    const asset = await this.gh.uploadAsset(await this.clipsRelease(entry), `${shot.id}-${shot.seed}-a${shot.attempts || 0}-key.png`, png, "image/png");
     await this.setShot(job, shot.id, (s) => {
       s.result = { seed: shot.seed, keyframe: asset };
       s.heartbeat_at = iso(this.io.now());
@@ -397,14 +419,14 @@ class Worker {
       if (!isVideo(this.io, data)) {
         throw new Error("Draw Things returned one still image instead of a clip: no motion, not uploaded");
       }
-      const asset = await this.gh.uploadAsset(entry.clips_release_id, `${base}.mp4`, data, "video/mp4");
+      const asset = await this.gh.uploadAsset(await this.clipsRelease(entry), `${base}.mp4`, data, "video/mp4");
       return Object.assign(asset, { frames: Number(body.num_frames || 0), fps });
     }
     if (images.length < CFG.minFrames) throw new Error(`only ${images.length} frames came back: not a motion clip`);
     const frames = images.map((b64) => toJpegBase64(this.io, b64));
     const pack = { fps, width: size.width, height: size.height, format: "jpeg", frames };
     const data = this.io.Data.fromString(JSON.stringify(pack));
-    const asset = await this.gh.uploadAsset(entry.clips_release_id, `${base}.json`, data, "application/json");
+    const asset = await this.gh.uploadAsset(await this.clipsRelease(entry), `${base}.json`, data, "application/json");
     return Object.assign(asset, { frames: frames.length, fps });
   }
 

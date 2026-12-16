@@ -1479,6 +1479,7 @@ def ipad_queue(jobs: list[Job]) -> dict[str, Any]:
                     "job": job.date,
                     "deadline": job.state["deadline"],
                     "clips_release_id": meta.get("clips_release_id"),
+                    "clips_tag": meta.get("clips_tag") or f"clips-{job.date}",
                     "shots": [s["id"] for s in todo],
                 }
             )

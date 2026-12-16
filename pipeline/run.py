@@ -29,7 +29,7 @@ from pipeline import capabilities, prune
 from pipeline.clock import Clock, SystemClock, iso, parse_iso
 from pipeline.config import TOKEN_ENV, Paths, Settings, paths_from_env, read_secret
 from pipeline.edit.render import FULL_HD, PREVIEW
-from pipeline.github import GitHub, GitHubError, LocalReleases, Releases
+from pipeline.github import GitHub, GitHubError, LocalReleases, Releases, RepoBackedReleases
 from pipeline.gitsync import Git, GitError
 from pipeline.jsonio import JsonError, dumps, read_json, write_json
 from pipeline.media import GitMediaHost, LocalMediaHost
@@ -103,7 +103,8 @@ def build_services(paths: Paths, settings: Settings, *, offline: bool, test_mode
         media = LocalMediaHost(paths.local / "media")
     elif read_secret(TOKEN_ENV):
         github = GitHub.from_env(repo_slug(paths, settings))
-        releases = github
+        # cloud sessions may read but not create releases: the cloud's own files go into the repo (media/)
+        releases = RepoBackedReleases(github, paths.root)
         media_repo = str(settings.get("publishing", "media_repo", default=""))
         media = GitMediaHost(media_repo, github.token, GitHub(media_repo, github.token)) if media_repo else None
     return Services(
