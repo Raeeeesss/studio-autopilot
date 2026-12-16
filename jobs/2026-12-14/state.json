@@ -58,13 +58,13 @@
       "ticked": true,
       "text": "Brand colours/fonts loaded",
       "evidence": "16 palette colours; fonts present",
-      "at": "2026-12-16T20:10:43Z"
+      "at": "2026-12-16T21:10:49Z"
     },
     "refs": {
       "ticked": true,
       "text": "Characters use reference sheets (story/product people)",
       "evidence": "2 reference sheets to generate first",
-      "at": "2026-12-16T20:10:43Z"
+      "at": "2026-12-16T21:10:49Z"
     }
   },
   "llm": {
