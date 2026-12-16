@@ -68,21 +68,7 @@
     }
   },
   "llm": {
-    "pending": {
-      "id": "2026-12-14-email-ecbe53",
-      "kind": "email",
-      "params": {
-        "purpose": "late",
-        "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
-        "body": "Video will be late: still at the REFS step.\nETA: 2026-12-17 04:30 IST (earliest, if the iPad works from now on).\n\nNothing is faked: every shot stays a real generated motion clip. Work continues automatically and\ntomorrow's job waits until this one is delivered.\n\nCheck: iPad on charger + Wi-Fi, Draw Things open with the API Server started, Scriptable automation on.\nJob: 2026-12-14",
-        "key": "late-2026-12-16T23",
-        "eta": "2026-12-16T23:00:00Z",
-        "reason": "still at the REFS step"
-      },
-      "issued_at": "2026-12-16T21:27:22Z",
-      "attempts": 0,
-      "output": "jobs/2026-12-14/llm/email.json"
-    },
+    "pending": null,
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
@@ -123,6 +109,11 @@
         "id": "2026-12-14-playbook_ack-dbc92c",
         "kind": "playbook_ack",
         "at": "2026-12-16T21:27:21Z"
+      },
+      {
+        "id": "2026-12-14-email-ecbe53",
+        "kind": "email",
+        "at": "2026-12-16T21:27:42Z"
       }
     ]
   },
@@ -143,9 +134,9 @@
     ]
   },
   "late": {
-    "emailed_at": "2026-12-14T16:12:28Z",
-    "eta": null,
-    "reason": "ipad/capabilities.json does not confirm a real-motion path yet: run ipad/probe.js",
+    "emailed_at": "2026-12-16T21:27:42Z",
+    "eta": "2026-12-16T23:00:00Z",
+    "reason": "still at the REFS step",
     "pending_email": null,
     "missed": 0
   },
@@ -315,6 +306,12 @@
       "event": "llm_task",
       "kind": "email",
       "id": "2026-12-14-email-ecbe53"
+    },
+    {
+      "at": "2026-12-16T21:27:42Z",
+      "event": "llm_done",
+      "kind": "email",
+      "id": "2026-12-14-email-ecbe53"
     }
   ],
   "learnings_applied": [
@@ -347,12 +344,20 @@
       "to": "raeeeesss0@gmail.com",
       "at": "2026-12-14T16:12:28Z",
       "thread_id": "1a275539b81a06dd"
+    },
+    {
+      "purpose": "late",
+      "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
+      "to": "raeeeesss0@gmail.com",
+      "at": "2026-12-16T21:27:42Z",
+      "thread_id": "1a280c0e6a598e9d"
     }
   ],
   "notices": {
     "series-waiting-2026-w51": "2026-12-13T17:11:43Z",
     "probe-needed": "2026-12-13T17:14:46Z",
-    "late-blocked-afb741c100": "2026-12-14T16:12:28Z"
+    "late-blocked-afb741c100": "2026-12-14T16:12:28Z",
+    "late-2026-12-16T23": "2026-12-16T21:27:42Z"
   },
   "topic_text": "The HTML popover attribute: pop-ups, menus and tooltips with zero JavaScript",
   "title": "Pop-ups with zero JavaScript",
