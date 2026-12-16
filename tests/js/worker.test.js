@@ -19,7 +19,7 @@ function clipShot(id, extra) {
       keyframe_gen: { mode: "txt2img", model: "img.ckpt", endpoint: "/sdapi/v1/txt2img", params: { steps: 8 } },
       ref_sources: [],
     },
-    gen: { model: "wan_5b.ckpt", endpoint: "/sdapi/v1/img2img", params: { steps: 20, num_frames: 17, width: 480, height: 832 },
+    gen: { model: "wan_5b.ckpt", endpoint: "/sdapi/v1/img2img", params: { steps: 20, num_frames: 17, width: 448, height: 832 },
       fps: 24, seconds_per_frame: 12 },
   }, extra || {});
 }
@@ -47,7 +47,7 @@ test("a pending clip becomes done with a keyframe and a frame pack in the clips 
   const pack = JSON.parse(env.gh.releases.get("555").get(shot.result.clip.name).toString("utf8"));
   assert.equal(pack.frames.length, 17);
   assert.equal(pack.format, "jpeg");
-  assert.deepEqual([pack.width, pack.height], [480, 832]);
+  assert.deepEqual([pack.width, pack.height], [448, 832]);
   assert.ok(Buffer.from(pack.frames[0], "base64").subarray(0, 3).equals(JPEG_MAGIC));
   const video = env.dt.calls.find((c) => c.body.num_frames);
   assert.equal(video.body.model, "wan_5b.ckpt");
@@ -91,7 +91,7 @@ test("edit keyframes use the repo reference, fitted to the generation size", asy
   const first = env.dt.calls[0];
   assert.equal(first.path, "/sdapi/v1/img2img");
   assert.equal(first.body.strength, 0.6);
-  assert.match(Buffer.from(first.body.init_images[0], "base64").toString("latin1"), /fit-480x832/);
+  assert.match(Buffer.from(first.body.init_images[0], "base64").toString("latin1"), /fit-448x832/);
   assert.equal(env.gh.json(`jobs/${JOB}/shots/s03.json`).status, "done");
 });
 
@@ -142,7 +142,7 @@ test("a conflicting push from the cloud is re-read and merged, not overwritten",
 });
 
 test("the 25-minute budget stops claiming new shots", async () => {
-  const shots = ["s01", "s02", "s03", "s04"].map((id) => clipShot(id, { gen: Object.assign({}, clipShot(id).gen, { params: { steps: 20, num_frames: 81, width: 480, height: 832 } }) }));
+  const shots = ["s01", "s02", "s03", "s04"].map((id) => clipShot(id, { gen: Object.assign({}, clipShot(id).gen, { params: { steps: 20, num_frames: 81, width: 448, height: 832 } }) }));
   const env = setup(shots);
   env.dt.secondsPerFrame = 12; // 81 frames = ~16 min per clip
   await worker.main(env.io);
@@ -161,4 +161,10 @@ test("the token never lands in a repo file or a log line", async () => {
   await worker.main(env.io);
   for (const [name, f] of env.gh.files) assert.ok(!String(f.text).includes("TEST-TOKEN-123"), name);
   for (const line of env.logs.concat(env.gh.log)) assert.ok(!line.includes("TEST-TOKEN-123"));
+});
+
+test("generation sizes are rounded to multiples of 64 (Draw Things answers 422 otherwise)", () => {
+  const { genSize } = require("../../ipad/studio-worker.js");
+  assert.deepEqual(genSize({ plan: {}, gen: { params: { width: 480, height: 830 } } }), { width: 512, height: 832 });
+  assert.deepEqual(genSize({ plan: {} }), { width: 448, height: 832 });
 });

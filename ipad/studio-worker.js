@@ -218,9 +218,12 @@ function isVideo(io, data) {
 function genSize(shot) {
   const params = (shot.gen && shot.gen.params) || {};
   const kparams = (shot.plan.keyframe_gen && shot.plan.keyframe_gen.params) || {};
+  // Draw Things works in multiples of 64; any other size is rounded by the app and then the
+  // init image no longer matches width x height exactly, which img2img answers with 422.
+  const r64 = (n) => Math.max(64, Math.round(n / 64) * 64);
   return {
-    width: Number(params.width || kparams.width || 480),
-    height: Number(params.height || kparams.height || 832),
+    width: r64(Number(params.width || kparams.width || 448)),
+    height: r64(Number(params.height || kparams.height || 832)),
   };
 }
 
@@ -382,7 +385,7 @@ class Worker {
       seed: shot.seed,
       width: size.width,
       height: size.height,
-      init_images: [keyB64],
+      init_images: [fitImage(this.io, this.io.Data.fromBase64String(keyB64), size.width, size.height).toBase64String()],
     });
     if (gen.model) body.model = gen.model;
     const images = await this.dt.call(gen.endpoint || "/sdapi/v1/img2img", body);

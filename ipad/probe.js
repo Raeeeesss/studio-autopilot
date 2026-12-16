@@ -18,7 +18,7 @@
 const PROBE = {
   drawThings: "http://127.0.0.1:7860", // localhost only
   grpcPort: 7859,
-  size: { width: 480, height: 832 },
+  size: { width: 448, height: 832 }, // multiples of 64: Draw Things rounds other sizes, and img2img answers 422 when init_images do not match width/height exactly
   testFrames: 17,
   image: { model: "", steps: 8 },
   edit: { model: "", steps: 8, strength: 0.6 },
@@ -37,6 +37,7 @@ function iso(date) {
 function makeIO(g) {
   return {
     Request: g.Request, Data: g.Data, Keychain: g.Keychain, Alert: g.Alert, Device: g.Device,
+    Image: g.Image, DrawContext: g.DrawContext, Size: g.Size, Rect: g.Rect,
     now: () => new Date(), log: (m) => console.log(m), interactive: typeof g.config !== "undefined" && g.config.runsInApp,
   };
 }
@@ -75,6 +76,23 @@ async function tolerantCall(io, endpoint, body) {
     dropped.push(key);
   }
   return { ok: false, res: { status: 422 }, body: current, dropped };
+}
+
+// Draw Things' img2img answers 422 unless init_images are exactly width x height: scale to cover, centre crop.
+function fitB64(io, b64, width, height) {
+  if (!io.Image || !io.DrawContext || !io.Size || !io.Rect) return b64;
+  const img = io.Image.fromData(io.Data.fromBase64String(b64));
+  if (!img) return b64;
+  if (img.size.width === width && img.size.height === height) return b64;
+  const scale = Math.max(width / img.size.width, height / img.size.height);
+  const w = img.size.width * scale;
+  const h = img.size.height * scale;
+  const ctx = new io.DrawContext();
+  ctx.size = new io.Size(width, height);
+  ctx.opaque = true;
+  ctx.respectScreenScale = false;
+  ctx.drawImageInRect(img, new io.Rect((width - w) / 2, (height - h) / 2, w, h));
+  return io.Data.fromPNG(ctx.getImage()).toBase64String();
 }
 
 function isVideo(io, b64) {
@@ -132,7 +150,8 @@ async function probeEdit(io, keyframe) {
   const body = withModel({
     prompt: "the same tea tumbler, now with steam rising, soft morning light",
     negative_prompt: "text, watermark", seed: 99, steps: PROBE.edit.steps, strength: PROBE.edit.strength,
-    width: PROBE.size.width, height: PROBE.size.height, init_images: [keyframe],
+    width: PROBE.size.width, height: PROBE.size.height,
+    init_images: [fitB64(io, keyframe, PROBE.size.width, PROBE.size.height)],
   }, PROBE.edit.model);
   const call = await tolerantCall(io, "/sdapi/v1/img2img", body);
   if (!call.ok) return { ok: false, status: call.res.status, error: call.res.error || "" };
@@ -147,7 +166,8 @@ async function probeVideo(io, spec, keyframe) {
     prompt: "steam rises slowly from the tea tumbler; camera: fixed camera",
     negative_prompt: "static, still image, frozen, text, watermark",
     seed: 4321, steps: spec.steps, width: PROBE.size.width, height: PROBE.size.height,
-    num_frames: PROBE.testFrames, fps: spec.fps, shift: 5, tea_cache: true, init_images: [keyframe],
+    num_frames: PROBE.testFrames, fps: spec.fps, shift: 5, tea_cache: true,
+    init_images: [fitB64(io, keyframe, PROBE.size.width, PROBE.size.height)],
   }, spec.model);
   const call = await tolerantCall(io, "/sdapi/v1/img2img", body);
   if (!call.ok) {
@@ -340,7 +360,7 @@ async function main(io) {
 // Scriptable's globals are not guaranteed to be properties of globalThis, so pass them explicitly.
 if (typeof Script !== "undefined" && typeof Keychain !== "undefined") {
   const scriptableGlobals = {
-    Request, Data, Keychain, Alert, Device,
+    Request, Data, Keychain, Alert, Device, Image, DrawContext, Size, Rect,
     config: typeof config !== "undefined" ? config : undefined,
   };
   main(makeIO(scriptableGlobals))
