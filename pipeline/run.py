@@ -250,7 +250,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     offline = bool(args.offline)
     if not offline and not read_secret(TOKEN_ENV):
-        print(f"NOTE: {TOKEN_ENV} is not set: GitHub steps (shots for the iPad, renders, publishing) wait")
+        print(f"NOTE: {TOKEN_ENV} is not set: GitHub steps (shots for the iPad, renders, publishing) wait. "
+              "LLM tasks still run: keep going with --next-llm-task.")
     try:
         with Lock(paths.local / "run.lock", clock):
             return _dispatch(args, paths, clock, offline)
@@ -325,13 +326,48 @@ def _dispatch(args: argparse.Namespace, paths: Paths, clock: Clock, offline: boo
 
     started = time.monotonic()
     events = run_pass(p)
+    waiting = [pending(j) for j in load_all(paths) if pending(j)]
+    if args.begin:
+        write_run_report(paths, clock, offline, events, waiting)
     git_end(git, "autopilot: hourly run" if args.begin else "autopilot: heavy pass")
     print(f"pass done in {time.monotonic() - started:.0f} s")
     for line in events:
         print(f"  {line}")
     print("\n".join(summary_lines(paths)))
-    print("Next: python -m pipeline.run --next-llm-task")
+    print_next_step(waiting, offline)
     return 0
+
+
+def print_next_step(waiting: list[dict], offline: bool) -> None:
+    """Hourly runs stopped right after --begin while a task was waiting: say plainly that they must go on."""
+    if waiting:
+        kinds = ", ".join(str(t.get("kind")) for t in waiting)
+        print(f"ACTION REQUIRED: {len(waiting)} LLM task(s) waiting ({kinds}).")
+        print("Run `python -m pipeline.run --next-llm-task` NOW and do every task until it prints NO_TASK.")
+        print("NOTE / late-email / missing-token lines above are NOT a reason to stop: LLM tasks need no token.")
+    else:
+        print("Next: python -m pipeline.run --next-llm-task")
+
+
+def write_run_report(paths: Paths, clock: Clock, offline: bool, events: list[str], waiting: list[dict]) -> None:
+    """runs/last_begin.md: what the last hourly --begin saw (token presence only, never its value)."""
+    token = "offline" if offline else ("set" if read_secret(TOKEN_ENV) else "MISSING")
+    lines = [
+        f"# Last cloud --begin: {clock.now().isoformat(timespec='seconds')}",
+        "",
+        f"- {TOKEN_ENV}: {token}",
+        f"- tasks waiting for the LLM: {', '.join(str(t.get('id')) for t in waiting) or 'none'}",
+        "",
+        "## Events",
+        *[f"- {e}" for e in events[-20:]],
+        "",
+        "## Jobs",
+        *[f"- {line}" for line in summary_lines(paths)],
+        "",
+    ]
+    out = paths.root / "runs" / "last_begin.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
