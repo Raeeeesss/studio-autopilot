@@ -335,8 +335,27 @@ async function main(io) {
   return caps;
 }
 
-if (typeof module !== "undefined" && module.exports) {
+// Scriptable also defines `module.exports` (for importModule), so detect Scriptable FIRST by its own
+// `Script` global; otherwise the probe would only export and silently do nothing on the iPad.
+// Scriptable's globals are not guaranteed to be properties of globalThis, so pass them explicitly.
+if (typeof Script !== "undefined" && typeof Keychain !== "undefined") {
+  const scriptableGlobals = {
+    Request, Data, Keychain, Alert, Device,
+    config: typeof config !== "undefined" ? config : undefined,
+  };
+  main(makeIO(scriptableGlobals))
+    .catch(async (err) => {
+      const msg = String(err && err.message ? err.message : err);
+      console.error(`probe failed: ${msg}`);
+      if (msg !== "cancelled") {
+        const a = new Alert();
+        a.title = "Probe problem";
+        a.message = msg;
+        a.addAction("OK");
+        await a.present();
+      }
+    })
+    .then(() => Script.complete());
+} else if (typeof module !== "undefined" && module.exports) {
   module.exports = { main, runProbe, pickTiers, makeIO, PROBE, distinctFrames };
-} else {
-  main(makeIO(globalThis)).then(() => Script.complete());
 }

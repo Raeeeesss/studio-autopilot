@@ -510,14 +510,19 @@ async function main(io) {
   }
 }
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { main, makeIO, Worker, GitHub, DrawThings, DrawThingsDown, CFG, costMs, genSize };
-} else {
-  // Scriptable
-  main(makeIO(globalThis)).then((result) => {
-    if (typeof Script !== "undefined") {
+// Scriptable also defines `module.exports` (for importModule), so detect Scriptable FIRST by its own
+// `Script` global; otherwise the worker would only export and silently do nothing on the iPad.
+// Scriptable's globals are not guaranteed to be properties of globalThis, so pass them explicitly.
+if (typeof Script !== "undefined" && typeof Keychain !== "undefined") {
+  const scriptableGlobals = { Request, Data, Image, DrawContext, Size, Rect, Keychain, Timer };
+  main(makeIO(scriptableGlobals))
+    .then((result) => {
       Script.setShortcutOutput(result);
-      Script.complete();
-    }
-  });
+    })
+    .catch((err) => {
+      console.error(`studio-worker failed: ${String(err && err.message ? err.message : err)}`);
+    })
+    .then(() => Script.complete());
+} else if (typeof module !== "undefined" && module.exports) {
+  module.exports = { main, makeIO, Worker, GitHub, DrawThings, DrawThingsDown, CFG, costMs, genSize };
 }
