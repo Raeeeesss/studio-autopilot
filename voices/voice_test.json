@@ -1,5 +1,5 @@
 {
-  "status": "emailing",
+  "status": "sent",
   "tag": "2026-12-14",
   "release": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14",
   "characters": [
@@ -192,5 +192,6 @@
       "file": "voice-A8.m4a",
       "asset": "https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14/voice-A8.m4a"
     }
-  ]
+  ],
+  "sent_at": "2026-12-16T21:28:37Z"
 }

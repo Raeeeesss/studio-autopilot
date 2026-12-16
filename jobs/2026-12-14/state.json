@@ -68,19 +68,7 @@
     }
   },
   "llm": {
-    "pending": {
-      "id": "2026-12-14-email-6a6048",
-      "kind": "email",
-      "params": {
-        "purpose": "voice_test",
-        "subject": "[Rocduert Autopilot] voice test — please pick Malayalam voices",
-        "body": "Voice test for the Malayalam dialogue episodes (Part 3 lines). All voices are free and allowed for\ncommercial use (licences in voices/catalog.json). Please listen on your phone speaker:\n  https://github.com/Raeeeesss/studio-autopilot/blob/main/media/voice-test-2026-12-14\n\nLines used:\n  ഓരോ മിനിറ്റും കാശാണ്. ആദ്യം Android-ൽ നോക്കാം.\n  അവൻ എഴുന്നേറ്റോ? ആ PSC പുസ്തകം തുറന്നോ?\n  അവൻ ജോലി ചെയ്യുകയാണ്, കളിക്കുകയല്ല.\n  ഇപ്പോ കാണാം. Pay button മുകളിൽ.\n\nSamples:\n  G1: Gemini voice 'Kore' (firm) — most natural, online — voice-G1.m4a\n  G2: Gemini voice 'Charon' (informative) — most natural, online — voice-G2.m4a\n  G3: Gemini voice 'Aoede' (breezy) — most natural, online — voice-G3.m4a\n  G4: Gemini voice 'Puck' (upbeat) — most natural, online — voice-G4.m4a\n  G5: Gemini voice 'Sulafat' (warm) — most natural, online — voice-G5.m4a\n  G6: Gemini voice 'Orus' (firm) — most natural, online — voice-G6.m4a\n  G7: Gemini voice 'Gacrux' (mature) — most natural, online — voice-G7.m4a\n  G8: Gemini voice 'Algenib' (gravelly) — most natural, online — voice-G8.m4a\n  A1: IMaSC voice 1 (natural speed) — voice-A1.m4a\n  A2: IMaSC voice 2 (natural speed) — voice-A2.m4a\n  A3: IMaSC voice 3 (natural speed) — voice-A3.m4a\n  A4: IMaSC voice 4 (natural speed) — voice-A4.m4a\n  A5: IMaSC voice 5 (natural speed) — voice-A5.m4a\n  A6: IMaSC voice 6 (natural speed) — voice-A6.m4a\n  A7: IMaSC voice 7 (natural speed) — voice-A7.m4a\n  A8: IMaSC voice 8 (natural speed) — voice-A8.m4a\n\nReply with ONE line giving a sample id per character, for example:\n  VOICES Arjun=G1 Raghavan=G2 Sreedevi=G3 Fathima=G4 Narrator=G5\nor, if none is good enough:\n  VOICES NONE\n\nUntil you approve voices, dialogue (story) episodes wait; skill, product and brand videos continue.",
-        "key": "voice-test-2026-12-14"
-      },
-      "issued_at": "2026-12-16T21:28:20Z",
-      "attempts": 0,
-      "output": "jobs/2026-12-14/llm/email.json"
-    },
+    "pending": null,
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
@@ -126,6 +114,11 @@
         "id": "2026-12-14-email-ecbe53",
         "kind": "email",
         "at": "2026-12-16T21:27:42Z"
+      },
+      {
+        "id": "2026-12-14-email-6a6048",
+        "kind": "email",
+        "at": "2026-12-16T21:28:37Z"
       }
     ]
   },
@@ -330,6 +323,12 @@
       "event": "llm_task",
       "kind": "email",
       "id": "2026-12-14-email-6a6048"
+    },
+    {
+      "at": "2026-12-16T21:28:37Z",
+      "event": "llm_done",
+      "kind": "email",
+      "id": "2026-12-14-email-6a6048"
     }
   ],
   "learnings_applied": [
@@ -369,13 +368,21 @@
       "to": "raeeeesss0@gmail.com",
       "at": "2026-12-16T21:27:42Z",
       "thread_id": "1a280c0e6a598e9d"
+    },
+    {
+      "purpose": "voice_test",
+      "subject": "[Rocduert Autopilot] voice test — please pick Malayalam voices",
+      "to": "raeeeesss0@gmail.com",
+      "at": "2026-12-16T21:28:37Z",
+      "thread_id": "1a280c1c802bbd87"
     }
   ],
   "notices": {
     "series-waiting-2026-w51": "2026-12-13T17:11:43Z",
     "probe-needed": "2026-12-13T17:14:46Z",
     "late-blocked-afb741c100": "2026-12-14T16:12:28Z",
-    "late-2026-12-16T23": "2026-12-16T21:27:42Z"
+    "late-2026-12-16T23": "2026-12-16T21:27:42Z",
+    "voice-test-2026-12-14": "2026-12-16T21:28:37Z"
   },
   "topic_text": "The HTML popover attribute: pop-ups, menus and tooltips with zero JavaScript",
   "title": "Pop-ups with zero JavaScript",
