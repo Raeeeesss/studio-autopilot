@@ -4,8 +4,8 @@
   "kind": "ref",
   "order": 1,
   "owner": "ipad",
-  "status": "running",
-  "attempts": 5,
+  "status": "pending",
+  "attempts": 6,
   "qa_fails": 0,
   "seed": 1049708756,
   "seed_history": [],
@@ -40,8 +40,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": "2026-12-17T04:37:07Z",
-  "heartbeat_at": "2026-12-17T04:37:07Z",
+  "running_since": null,
+  "heartbeat_at": null,
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -74,10 +74,16 @@
       "by": "ipad",
       "event": "failed",
       "error": "upload of ref-anjali-1049708756-a4-key.png failed: HTTP 404"
+    },
+    {
+      "at": "2026-12-17T04:39:20Z",
+      "by": "ipad",
+      "event": "failed",
+      "error": "upload of ref-anjali-1049708756-a5-key.png failed: HTTP 404"
     }
   ],
-  "rev": 12,
+  "rev": 13,
   "updated_by": "ipad",
-  "updated_at": "2026-12-17T04:37:07Z",
+  "updated_at": "2026-12-17T04:39:19Z",
   "priority": 0
 }
