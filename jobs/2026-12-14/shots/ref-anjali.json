@@ -4,7 +4,7 @@
   "kind": "ref",
   "order": 1,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 3,
   "qa_fails": 0,
   "seed": 1049708756,
@@ -40,8 +40,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
+  "running_since": "2026-12-17T00:37:06Z",
+  "heartbeat_at": "2026-12-17T00:37:06Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -64,8 +64,8 @@
       "error": "upload of ref-anjali-1049708756-a2-key.png failed: HTTP 404"
     }
   ],
-  "rev": 7,
+  "rev": 8,
   "updated_by": "ipad",
-  "updated_at": "2026-12-16T23:39:55Z",
+  "updated_at": "2026-12-17T00:37:06Z",
   "priority": 0
 }
