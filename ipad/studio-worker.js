@@ -3,7 +3,7 @@
 // Every hour a Shortcuts automation opens Draw Things, waits 10 s and runs this script (ipad/SHORTCUTS_SETUP.md).
 // It reads ipad/queue.json from the private GitHub repo, claims pending shots (status "running"), makes the
 // keyframe and the real-motion clip with Draw Things on 127.0.0.1:7860, uploads both to the job's draft
-// Release, and marks the shot "done". Budget: 25 minutes per run. Draw Things is called on localhost ONLY.
+// Release, and marks the shot "done". Budget: 50 minutes per run. It updates itself from the repo after each run. Draw Things is called on localhost ONLY.
 //
 // Secrets: the fine-grained GitHub token (this repo only, Contents read/write) lives in the Scriptable
 // Keychain under "autopilot_github_token". It is never written to a file, a log or the repo.
@@ -17,6 +17,7 @@ const CFG = {
   budgetMs: 50 * 60 * 1000, // one hourly wake: start nothing whose estimate would run past ~50 min (probe: ~26 s/frame)
   heartbeatMs: 10 * 60 * 1000,
   worker: "ipad-drawthings",
+  build: "2026-12-17a", // shown in ipad/status.json so the cloud can see which worker version ran
   minFrames: 5,
 };
 
@@ -302,7 +303,7 @@ class Worker {
   async status(state, extra) {
     const now = iso(this.io.now());
     await this.gh.update("ipad/status.json", (old) => {
-      const next = Object.assign({}, old || {}, { state, last_run: now, worker: CFG.worker }, extra || {});
+      const next = Object.assign({}, old || {}, { state, last_run: now, worker: CFG.worker, build: CFG.build }, extra || {});
       if (this.reachedDrawThings && state !== "drawthings_down") next.last_ok = now;
       return next;
     }, `ipad: ${state}`);
@@ -538,10 +539,53 @@ async function main(io) {
 // Scriptable also defines `module.exports` (for importModule), so detect Scriptable FIRST by its own
 // `Script` global; otherwise the worker would only export and silently do nothing on the iPad.
 // Scriptable's globals are not guaranteed to be properties of globalThis, so pass them explicitly.
+// Self-update: after each run, fetch the latest studio-worker.js and probe.js from the repo and overwrite the
+// Scriptable scripts if they changed (takes effect on the next hourly wake). Same download as autopilot-setup,
+// api.github.com only; a file is written only if it downloaded fully and looks like an autopilot script.
+async function selfUpdate() {
+  const token = Keychain.get("autopilot_github_token");
+  const repo = Keychain.get("autopilot_repo");
+  const branch = Keychain.contains("autopilot_branch") ? Keychain.get("autopilot_branch") : "main";
+  const here = module.filename;
+  const dir = here.substring(0, here.lastIndexOf("/"));
+  const fm = here.indexOf("Mobile Documents") >= 0 ? FileManager.iCloud() : FileManager.local();
+  const updated = [];
+  for (const f of [{ path: "ipad/studio-worker.js", script: "studio-worker" }, { path: "ipad/probe.js", script: "probe" }]) {
+    const req = new Request(`https://api.github.com/repos/${repo}/contents/${f.path}?ref=${encodeURIComponent(branch)}`);
+    req.headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github.raw+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "studio-autopilot-ipad-selfupdate",
+    };
+    req.timeoutInterval = 60;
+    const text = await req.loadString();
+    const status = req.response ? req.response.statusCode : 0;
+    if (status !== 200 || !text || text.indexOf("Studio Autopilot") < 0 || text.length < 2000) continue;
+    const target = fm.joinPath(dir, `${f.script}.js`);
+    let current = "";
+    if (fm.fileExists(target)) {
+      if (fm.isFileStoredIniCloud(target) && !fm.isFileDownloaded(target)) await fm.downloadFileFromiCloud(target);
+      current = fm.readString(target) || "";
+    }
+    if (current !== text) {
+      fm.writeString(target, text);
+      updated.push(f.script);
+    }
+  }
+  return updated;
+}
+
 if (typeof Script !== "undefined" && typeof Keychain !== "undefined") {
   const scriptableGlobals = { Request, Data, Image, DrawContext, Size, Rect, Keychain, Timer };
   main(makeIO(scriptableGlobals))
-    .then((result) => {
+    .then(async (result) => {
+      try {
+        const updated = await selfUpdate();
+        if (updated.length) console.log(`self-update: new ${updated.join(", ")} for the next run`);
+      } catch (e) {
+        console.log(`self-update skipped: ${String(e && e.message ? e.message : e)}`);
+      }
       Script.setShortcutOutput(result);
     })
     .catch((err) => {
