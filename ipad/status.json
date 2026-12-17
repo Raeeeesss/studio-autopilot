@@ -1,12 +1,12 @@
 {
   "state": "ok",
-  "last_run": "2026-12-16T23:43:05Z",
+  "last_run": "2026-12-17T00:41:47Z",
   "worker": "ipad-drawthings",
   "done": [],
   "failed": [
-    "ref-nikhil: upload of ref-nikhil-1145379284-a2-key.png failed: HTTP 404",
-    "ref-anjali: upload of ref-anjali-1049708756-a2-key.png failed: HTTP 404",
-    "s25: upload of s25-2042434792-a2-key.png failed: HTTP 404"
+    "ref-nikhil: upload of ref-nikhil-1145379284-a3-key.png failed: HTTP 404",
+    "ref-anjali: upload of ref-anjali-1049708756-a3-key.png failed: HTTP 404",
+    "s25: upload of s25-2042434792-a3-key.png failed: HTTP 404"
   ],
-  "last_ok": "2026-12-16T23:43:05Z"
+  "last_ok": "2026-12-17T00:41:47Z"
 }
