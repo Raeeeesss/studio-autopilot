@@ -1,55 +1,182 @@
-# Studio Autopilot
+Studio Autopilot
 
-Makes one short Rocduert video every day, by itself, for free. You only read one email and answer
-**APPROVE**, **REGEN** or **REJECT**.
+AI-powered video production automation — from planning to publishing.
 
-- **Cloud brain:** a Claude scheduled task that runs every hour. It plans the video, writes the script, makes the
-  voice, edits, checks quality, emails you, and posts after you approve.
-- **iPad muscle:** Draw Things makes the pictures and the moving clips on the iPad itself (no paid GPU).
-  A Scriptable script, started every hour by Shortcuts, picks up work and uploads the results.
-- They talk only through this GitHub repo: small JSON files in git, pictures and clips as Release files.
+Studio Autopilot is a video production automation system built to streamline the creation of short-form videos using cloud orchestration, on-device AI media generation, automated quality checks, and human-approved publishing.
 
-Owner setup (iPad, give it to Claude there): **[TAB_SETUP.md](TAB_SETUP.md)**. Everything else: **[SETUP.md](SETUP.md)**.
-Look: realistic live-action video only; voice: Gemini's free Malayalam voices (DECISIONS D-LOOK-1, D-VOICE-4).
+The project combines cloud-based processing with an iPad-powered generation workflow to reduce the need for expensive GPU infrastructure.
 
-## A normal day
-1. After 21:30 IST a new job is made for the next day (type from the weekly rhythm in `topics.json`).
-2. The cloud researches, writes the script and the shot list, and puts shots in `ipad/queue.json`.
-3. The iPad makes a keyframe for each shot, then a real moving clip from it. Each clip is checked: a clip that
-   does not really move is made again (new seed, simpler motion, new angle).
-4. The cloud makes the voice, edits the reel (45-60 s) and the full cut, runs QA, and emails you the video
-   link, the title, description, hashtags and the QA report.
-5. You reply **APPROVE** (post it), **REGEN what to change** (edit again) or **REJECT** (drop the day).
-6. After APPROVE the files are checked again (SHA-256) and posted through Metricool and Buffer.
+Overview
 
-If the iPad is off or slow, the deadline ladder speeds things up and re-plans to fewer, longer shots. If the video
-still cannot be ready by 22:00 IST, you get one honest "video will be late" email with an ETA. It never fills
-the gap with still pictures or zooms.
+Studio Autopilot coordinates the major stages of video production:
 
-## Folders
-| Folder | What is in it |
-|---|---|
-| `pipeline/` | the cloud brain (Python) |
-| `ipad/` | `studio-worker.js`, `probe.js`, iPad setup guides, `queue.json`, `status.json`, `capabilities.json` |
-| `jobs/<date>/` | one folder per day: script, shot list, one JSON per shot, state, QA, approval |
-| `playbook/` | `brand.json` (colours, fonts, end card), `learnings.md` (lessons from analytics) |
-| `series/` | the story series: bible, characters, episodes, reference pictures |
-| `voices/` | voice list and the voices you approved |
-| `assets/` | fonts, LUT, music and sound effects |
-| `scripts/` | cloud setup, voice download, asset maker |
-| `tests/` | Python tests and iPad script tests |
+* Content research and planning
+* Script and storyboard generation
+* AI image and video generation
+* Voice generation and audio processing
+* Video editing and assembly
+* Automated quality assurance
+* Human review and approval
+* Publishing workflow coordination
 
-## Commands (on the PC, in this folder)
-```
-python -m pipeline.run --begin          start of each hourly run: pull, make/start jobs, heavy work, push
-python -m pipeline.run                  one more pass (after the writing tasks)
-python -m pipeline.run --next-llm-task  the next writing task for Claude, as JSON (or NO_TASK)
-python -m pipeline.run --validate PATH  check and apply the answer Claude wrote to PATH
-python -m pipeline.run --simulate       9 failure scenarios with a fake iPad (about 15 minutes)
-python -m pipeline.run --dry-run        one whole job end to end, offline, with real ffmpeg and a real voice
-python -m pytest -q                     Python tests
-node --test "tests/js/*.test.js"        iPad script tests
-```
+The system is designed around an approval-first workflow, keeping the final publishing decision under human control.
 
-Rules, licences and the reasons behind choices: [DECISIONS.md](DECISIONS.md), [LICENSES.md](LICENSES.md).
-Rulebooks the brain must read every session: `VIDEO_PLAYBOOK.md`, `ROCDUERT_CONTEXT.md` (wins on conflict).
+Architecture
+
+Studio Autopilot uses two primary components.
+
+1. Cloud Orchestration
+
+The cloud component coordinates production tasks and manages the overall workflow.
+
+Responsibilities include:
+
+* Planning video production jobs
+* Generating scripts and shot lists
+* Managing job states and task queues
+* Processing generated media
+* Generating voiceovers
+* Assembling and checking final videos
+* Preparing videos for review and publishing
+
+2. iPad Media Worker
+
+The iPad component performs media generation locally using Draw Things.
+
+It uses Scriptable and iOS Shortcuts to:
+
+* Retrieve queued generation tasks
+* Generate image keyframes
+* Produce animated video clips
+* Report generation status
+* Upload generated media to the cloud workflow
+
+Communication Layer
+
+GitHub acts as the communication and state-sharing layer between the cloud and iPad components.
+
+Structured JSON files manage jobs, queues, shots, and execution status. Generated media is transferred through GitHub Releases.
+
+Workflow
+
+Content Research
+       |
+       v
+Script and Storyboard
+       |
+       v
+Shot Queue
+       |
+       v
+iPad AI Generation
+       |
+       v
+Media Upload
+       |
+       v
+Voice and Video Assembly
+       |
+       v
+Automated Quality Checks
+       |
+       v
+Human Review
+       |
+       v
+Approval and Publishing
+
+Human Approval System
+
+Studio Autopilot is designed to require human approval before publishing.
+
+The review workflow supports three actions:
+
+* APPROVE — Approve the generated video for publishing.
+* REGEN — Request changes and regenerate the content.
+* REJECT — Reject the current production job.
+
+This approach combines automated production with human oversight.
+
+Technology Stack
+
+Technology	Purpose
+Python	Cloud orchestration and media processing
+JavaScript	iPad worker automation
+FFmpeg	Video and audio processing
+GitHub	Workflow communication and media transfer
+Draw Things	On-device AI image and video generation
+Scriptable	iPad task execution
+iOS Shortcuts	Worker scheduling
+AI language models	Research, planning and script generation
+AI voice models	Narration generation
+
+Repository Structure
+
+studio-autopilot/
+├── assets/       # Fonts, audio and visual assets
+├── ipad/         # iPad worker and capability detection
+├── jobs/         # Production jobs and state
+├── pipeline/     # Python orchestration and processing
+├── playbook/     # Brand guidelines and learnings
+├── series/       # Story and character planning
+├── voices/       # Voice configuration
+├── scripts/      # Setup and utility scripts
+└── tests/        # Python and JavaScript tests
+
+Setup
+
+General setup instructions:
+
+* SETUP.md — Cloud and project setup.
+* TAB_SETUP.md — iPad worker setup.
+
+The iPad workflow requires Draw Things, Scriptable, and iOS Shortcuts.
+
+Running the Pipeline
+
+Run commands from the project directory.
+
+# Start a production run
+python -m pipeline.run --begin
+# Run another processing pass
+python -m pipeline.run
+# Retrieve the next LLM task
+python -m pipeline.run --next-llm-task
+# Validate an LLM task response
+python -m pipeline.run --validate PATH
+# Simulate failure scenarios
+python -m pipeline.run --simulate
+# Run an offline dry run
+python -m pipeline.run --dry-run
+
+Testing
+
+# Python tests
+python -m pytest -q
+# JavaScript worker tests
+node --test "tests/js/*.test.js"
+
+Development Status
+
+The core production architecture and workflow components have been implemented, and video generation development has begun.
+
+The project is currently undergoing integration, debugging, and end-to-end production verification. The iPad generation connection and media transfer workflow are among the areas being refined.
+
+The goal is to establish a reliable automated production pipeline while maintaining quality checks and human approval at the publishing stage.
+
+Technical Documentation
+
+* DECISIONS.md — Architecture decisions and technical rationale.
+* LICENSES.md — Third-party dependencies and asset licence inventory.
+* PROGRESS.md — Development progress.
+
+Licensing
+
+Third-party dependency and asset licence information is documented in LICENSES.md.
+
+A project-wide licence has not yet been declared. Reuse and redistribution rights for project code should not be assumed until an appropriate licence is established.
+
+⸻
+
+Studio Autopilot
+Built by Rocduert.
