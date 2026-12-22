@@ -91,12 +91,12 @@
   "model_used": null,
   "seconds_taken": null,
   "running_since": "2026-12-22T20:35:15Z",
-  "heartbeat_at": "2026-12-22T20:39:46Z",
+  "heartbeat_at": "2026-12-22T20:45:18Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [],
-  "rev": 3,
+  "rev": 4,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T20:39:45Z",
+  "updated_at": "2026-12-22T20:45:18Z",
   "priority": 1
 }
