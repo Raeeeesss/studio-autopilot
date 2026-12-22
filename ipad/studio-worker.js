@@ -17,7 +17,7 @@ const CFG = {
   budgetMs: 50 * 60 * 1000, // one hourly wake: start nothing whose estimate would run past ~50 min (probe: ~26 s/frame)
   heartbeatMs: 10 * 60 * 1000,
   worker: "ipad-drawthings",
-  build: "2026-12-22a", // shown in ipad/status.json so the cloud can see which worker version ran
+  build: "2026-12-22b", // shown in ipad/status.json so the cloud can see which worker version ran
   minFrames: 5,
 };
 
@@ -181,10 +181,19 @@ class GitHub {
   }
 
   async uploadAsset(releaseId, name, data, contentType) {
+    if (!releaseId) throw new Error(`upload of ${name} failed: no clips release id`);
+    let size = -1;
+    try {
+      if (data && typeof data.getBytes === "function") size = data.getBytes().length;
+    } catch (ignored) {
+      size = -1;
+    }
+    if (size === 0 || !data) throw new Error(`upload of ${name} failed: Draw Things gave an empty file`);
     for (let attempt = 0; attempt < 3; attempt++) {
       const label = attempt === 0 ? name : name.replace(/(\.[a-z0-9]+)$/i, `-${Date.now() % 100000}$1`);
       const req = this._req(`${CFG.uploads}/repos/${this.repo}/releases/${releaseId}/assets?name=${encodeURIComponent(label)}`, "POST");
       req.headers["Content-Type"] = contentType;
+      if (size > 0) req.headers["Content-Length"] = String(size);
       req.body = data;
       req.timeoutInterval = 600;
       let out = null;
@@ -195,7 +204,9 @@ class GitHub {
       }
       const status = req.response ? req.response.statusCode : 0;
       if (status === 201 && out && out.id) return { asset_id: out.id, name: out.name };
-      if (status !== 422) throw new Error(`upload of ${label} failed: HTTP ${status}`); // 422 = name taken
+      const why = out ? `${out.message || ""} ${JSON.stringify(out.errors || "")}`.slice(0, 160) : "no body";
+      const taken = status === 422 && /already_exists/.test(JSON.stringify(out || {}));
+      if (!taken) throw new Error(`upload of ${label} failed: HTTP ${status} (${why}; ${size} bytes, release ${releaseId})`);
     }
     throw new Error(`upload of ${name} failed: name already used`);
   }
