@@ -81,16 +81,22 @@
   "depends_on": [
     "ref-nikhil"
   ],
-  "result": null,
+  "result": {
+    "seed": 486971551,
+    "keyframe": {
+      "asset_id": 923568847,
+      "name": "s01-486971551-a0-key.png"
+    }
+  },
   "model_used": null,
   "seconds_taken": null,
   "running_since": "2026-12-22T19:36:54Z",
-  "heartbeat_at": "2026-12-22T19:36:54Z",
+  "heartbeat_at": "2026-12-22T19:42:03Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [],
-  "rev": 2,
+  "rev": 3,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T19:36:54Z",
+  "updated_at": "2026-12-22T19:42:02Z",
   "priority": 1
 }
