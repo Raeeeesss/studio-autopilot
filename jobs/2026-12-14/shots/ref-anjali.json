@@ -4,7 +4,7 @@
   "kind": "ref",
   "order": 1,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 8,
   "qa_fails": 0,
   "seed": 1049708756,
@@ -40,8 +40,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
+  "running_since": "2026-12-22T18:03:23Z",
+  "heartbeat_at": "2026-12-22T18:03:23Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -94,8 +94,8 @@
       "error": "upload of ref-anjali-1049708756-a7-key.png failed: name already used"
     }
   ],
-  "rev": 17,
+  "rev": 18,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T16:37:36Z",
+  "updated_at": "2026-12-22T18:03:23Z",
   "priority": 0
 }
