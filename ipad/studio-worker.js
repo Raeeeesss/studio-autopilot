@@ -17,7 +17,7 @@ const CFG = {
   budgetMs: 50 * 60 * 1000, // one hourly wake: start nothing whose estimate would run past ~50 min (probe: ~26 s/frame)
   heartbeatMs: 10 * 60 * 1000,
   worker: "ipad-drawthings",
-  build: "2026-12-22b", // shown in ipad/status.json so the cloud can see which worker version ran
+  build: "2026-12-22c", // shown in ipad/status.json so the cloud can see which worker version ran
   minFrames: 5,
 };
 
@@ -68,7 +68,7 @@ class GitHub {
   async json(method, path, body) {
     const req = this._req(`${CFG.api}${path}`, method);
     if (body !== undefined) {
-      req.headers["Content-Type"] = "application/json";
+      req.headers = Object.assign({}, req.headers, { "Content-Type": "application/json" }); // Scriptable ignores in-place header edits
       req.body = JSON.stringify(body);
     }
     let out;
@@ -192,8 +192,7 @@ class GitHub {
     for (let attempt = 0; attempt < 3; attempt++) {
       const label = attempt === 0 ? name : name.replace(/(\.[a-z0-9]+)$/i, `-${Date.now() % 100000}$1`);
       const req = this._req(`${CFG.uploads}/repos/${this.repo}/releases/${releaseId}/assets?name=${encodeURIComponent(label)}`, "POST");
-      req.headers["Content-Type"] = contentType;
-      if (size > 0) req.headers["Content-Length"] = String(size);
+      req.headers = Object.assign({}, req.headers, { "Content-Type": contentType }); // Scriptable ignores in-place header edits
       req.body = data;
       req.timeoutInterval = 600;
       let out = null;
