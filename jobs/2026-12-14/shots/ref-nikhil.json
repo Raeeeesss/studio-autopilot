@@ -4,7 +4,7 @@
   "kind": "ref",
   "order": 0,
   "owner": "ipad",
-  "status": "running",
+  "status": "done",
   "attempts": 10,
   "qa_fails": 0,
   "seed": 1145379284,
@@ -44,10 +44,10 @@
       "name": "ref-nikhil-1145379284-a10-key.png"
     }
   },
-  "model_used": null,
-  "seconds_taken": null,
+  "model_used": "flux_1_schnell_q8p.ckpt",
+  "seconds_taken": 94.8,
   "running_since": "2026-12-22T19:35:14Z",
-  "heartbeat_at": "2026-12-22T19:36:50Z",
+  "heartbeat_at": "2026-12-22T19:36:52Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -112,8 +112,8 @@
       "last_alive": "2026-12-22T17:35:15Z"
     }
   ],
-  "rev": 23,
+  "rev": 24,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T19:36:49Z",
+  "updated_at": "2026-12-22T19:36:51Z",
   "priority": 0
 }
