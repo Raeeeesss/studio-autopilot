@@ -4,7 +4,7 @@
   "kind": "ref",
   "order": 1,
   "owner": "ipad",
-  "status": "running",
+  "status": "done",
   "attempts": 9,
   "qa_fails": 0,
   "seed": 1049708756,
@@ -44,10 +44,10 @@
       "name": "ref-anjali-1049708756-a9-key.png"
     }
   },
-  "model_used": null,
-  "seconds_taken": null,
+  "model_used": "flux_1_schnell_q8p.ckpt",
+  "seconds_taken": 113.5,
   "running_since": "2026-12-22T18:35:15Z",
-  "heartbeat_at": "2026-12-22T18:37:09Z",
+  "heartbeat_at": "2026-12-22T18:37:11Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -106,8 +106,8 @@
       "error": "upload of ref-anjali-1049708756-a8-key.png failed: HTTP 422 (Validation Failed [{\"code\":\"custom\",\"message\":\"content_type can't be application/x-www-form-urlencoded\",\"field\":\"content_type\",\"resource\":\"ReleaseAsset\"}]; 478027 bytes, release 493179468)"
     }
   ],
-  "rev": 21,
+  "rev": 22,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T18:37:09Z",
+  "updated_at": "2026-12-22T18:37:11Z",
   "priority": 0
 }
