@@ -69,19 +69,16 @@
   },
   "llm": {
     "pending": {
-      "id": "2026-12-14-email-12bfbc",
-      "kind": "email",
+      "id": "2026-12-14-gmail_check-df9448",
+      "kind": "gmail_check",
       "params": {
-        "purpose": "late",
-        "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
-        "body": "Video will be late: iPad/Draw Things not working for 0.2 h, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed).\nETA: 2026-12-26 00:30 IST (earliest, if the iPad works from now on).\n\nNothing is faked: every shot stays a real generated motion clip. Work continues automatically and\ntomorrow's job waits until this one is delivered.\n\nCheck: iPad on charger + Wi-Fi, Draw Things open with the API Server started, Scriptable automation on.\nJob: 2026-12-14",
-        "key": "late-2026-12-25T19",
-        "eta": "2026-12-25T19:00:00Z",
-        "reason": "iPad/Draw Things not working for 0.2 h, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed)"
+        "mode": "voices",
+        "query": "subject:\"[Rocduert Autopilot] voice test\" newer_than:30d",
+        "since": "2026-12-16T21:28:37Z"
       },
-      "issued_at": "2026-12-22T16:16:00Z",
+      "issued_at": "2026-12-22T16:17:44Z",
       "attempts": 0,
-      "output": "jobs/2026-12-14/llm/email.json"
+      "output": "jobs/2026-12-14/llm/gmail_check.json"
     },
     "done": [
       {
@@ -178,6 +175,11 @@
         "id": "2026-12-14-gmail_check-c6f20f",
         "kind": "gmail_check",
         "at": "2026-12-22T13:12:46Z"
+      },
+      {
+        "id": "2026-12-14-email-12bfbc",
+        "kind": "email",
+        "at": "2026-12-22T16:17:44Z"
       }
     ]
   },
@@ -198,9 +200,9 @@
     ]
   },
   "late": {
-    "emailed_at": "2026-12-22T09:11:24Z",
-    "eta": "2026-12-25T11:00:00Z",
-    "reason": "iPad/Draw Things not working for 123.5 h, Draw Things API server is down, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed)",
+    "emailed_at": "2026-12-22T16:17:44Z",
+    "eta": "2026-12-25T19:00:00Z",
+    "reason": "iPad/Draw Things not working for 0.2 h, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed)",
     "pending_email": null,
     "missed": 1
   },
@@ -502,6 +504,18 @@
       "event": "llm_task",
       "kind": "email",
       "id": "2026-12-14-email-12bfbc"
+    },
+    {
+      "at": "2026-12-22T16:17:44Z",
+      "event": "llm_done",
+      "kind": "email",
+      "id": "2026-12-14-email-12bfbc"
+    },
+    {
+      "at": "2026-12-22T16:17:44Z",
+      "event": "llm_task",
+      "kind": "gmail_check",
+      "id": "2026-12-14-gmail_check-df9448"
     }
   ],
   "learnings_applied": [
@@ -576,6 +590,13 @@
       "to": "raeeeesss0@gmail.com",
       "at": "2026-12-22T09:11:24Z",
       "thread_id": "1a29d04fac8e8d36"
+    },
+    {
+      "purpose": "late",
+      "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
+      "to": "raeeeesss0@gmail.com",
+      "at": "2026-12-22T16:17:44Z",
+      "thread_id": "1a29e8b49f7f404c"
     }
   ],
   "notices": {
@@ -587,7 +608,8 @@
     "late-2026-12-18T12": "2026-12-16T22:11:14Z",
     "late-2026-12-18T15": "2026-12-17T01:12:31Z",
     "late-2026-12-18T18": "2026-12-17T04:12:20Z",
-    "late-2026-12-25T11": "2026-12-22T09:11:24Z"
+    "late-2026-12-25T11": "2026-12-22T09:11:24Z",
+    "late-2026-12-25T19": "2026-12-22T16:17:44Z"
   },
   "topic_text": "The HTML popover attribute: pop-ups, menus and tooltips with zero JavaScript",
   "title": "Pop-ups with zero JavaScript",
