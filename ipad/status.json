@@ -1,6 +1,6 @@
 {
-  "state": "drawthings_down",
-  "last_run": "2026-12-20T03:35:15Z",
+  "state": "error",
+  "last_run": "2026-12-22T16:06:17Z",
   "worker": "ipad-drawthings",
   "done": [],
   "failed": [
@@ -8,7 +8,7 @@
     "ref-anjali: upload of ref-anjali-1049708756-a6-key.png failed: HTTP 404",
     "s25: upload of s25-2042434792-a6-key.png failed: HTTP 404"
   ],
-  "last_ok": "2026-12-17T05:43:10Z",
+  "last_ok": "2026-12-22T16:06:17Z",
   "build": "2026-12-17a",
-  "error": "Draw Things API server is not answering on http://127.0.0.1:7860: Error: Could not connect to the server."
+  "error": "could not update jobs/2026-12-14/shots/ref-nikhil.json: it kept changing"
 }
