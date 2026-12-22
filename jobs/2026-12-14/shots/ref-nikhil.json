@@ -4,8 +4,8 @@
   "kind": "ref",
   "order": 0,
   "owner": "ipad",
-  "status": "running",
-  "attempts": 9,
+  "status": "pending",
+  "attempts": 10,
   "qa_fails": 0,
   "seed": 1145379284,
   "seed_history": [],
@@ -40,8 +40,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": "2026-12-22T17:35:15Z",
-  "heartbeat_at": "2026-12-22T17:35:15Z",
+  "running_since": null,
+  "heartbeat_at": null,
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -98,10 +98,16 @@
       "by": "cloud",
       "event": "crash_recovered",
       "last_alive": "2026-12-22T16:06:13Z"
+    },
+    {
+      "at": "2026-12-22T19:14:25Z",
+      "by": "cloud",
+      "event": "crash_recovered",
+      "last_alive": "2026-12-22T17:35:15Z"
     }
   ],
-  "rev": 20,
-  "updated_by": "ipad",
-  "updated_at": "2026-12-22T17:35:15Z",
+  "rev": 21,
+  "updated_by": "cloud",
+  "updated_at": "2026-12-22T19:14:25Z",
   "priority": 0
 }
