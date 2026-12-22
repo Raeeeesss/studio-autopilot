@@ -4,7 +4,7 @@
   "kind": "clip",
   "order": 3,
   "owner": "ipad",
-  "status": "running",
+  "status": "done",
   "attempts": 0,
   "qa_fails": 0,
   "seed": 1654781975,
@@ -86,17 +86,23 @@
     "keyframe": {
       "asset_id": 923824792,
       "name": "s02-1654781975-a0-key.png"
+    },
+    "clip": {
+      "asset_id": 923919634,
+      "name": "s02-1654781975-a0.json",
+      "frames": 49,
+      "fps": 16
     }
   },
-  "model_used": null,
-  "seconds_taken": null,
+  "model_used": "wan_v2.2_5b_ti2v_q8p.ckpt",
+  "seconds_taken": 1558.2,
   "running_since": "2026-12-22T20:35:15Z",
-  "heartbeat_at": "2026-12-22T20:55:18Z",
+  "heartbeat_at": "2026-12-22T21:01:16Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [],
-  "rev": 5,
+  "rev": 6,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T20:55:18Z",
+  "updated_at": "2026-12-22T21:01:16Z",
   "priority": 1
 }
