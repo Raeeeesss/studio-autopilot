@@ -37,11 +37,17 @@
   "gen": {},
   "escalation": "normal",
   "depends_on": [],
-  "result": null,
+  "result": {
+    "seed": 1049708756,
+    "keyframe": {
+      "asset_id": 923275192,
+      "name": "ref-anjali-1049708756-a9-key.png"
+    }
+  },
   "model_used": null,
   "seconds_taken": null,
   "running_since": "2026-12-22T18:35:15Z",
-  "heartbeat_at": "2026-12-22T18:35:15Z",
+  "heartbeat_at": "2026-12-22T18:37:09Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -100,8 +106,8 @@
       "error": "upload of ref-anjali-1049708756-a8-key.png failed: HTTP 422 (Validation Failed [{\"code\":\"custom\",\"message\":\"content_type can't be application/x-www-form-urlencoded\",\"field\":\"content_type\",\"resource\":\"ReleaseAsset\"}]; 478027 bytes, release 493179468)"
     }
   ],
-  "rev": 20,
+  "rev": 21,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T18:35:15Z",
+  "updated_at": "2026-12-22T18:37:09Z",
   "priority": 0
 }
