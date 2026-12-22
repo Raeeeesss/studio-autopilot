@@ -4,7 +4,7 @@
   "kind": "clip",
   "order": 16,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 0,
   "qa_fails": 0,
   "seed": 947824679,
@@ -13,7 +13,7 @@
   "plan": {
     "id": "s15",
     "beat_id": "b06",
-    "duration_edit_s": 2.0,
+    "duration_edit_s": 2,
     "gen_frames": 49,
     "tier": "hero",
     "keyframe": {
@@ -91,13 +91,13 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
-  "worker": null,
+  "running_since": "2026-12-22T21:01:31Z",
+  "heartbeat_at": "2026-12-22T21:01:31Z",
+  "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [],
-  "rev": 1,
-  "updated_by": "cloud",
-  "updated_at": "2026-12-16T21:27:22Z",
+  "rev": 2,
+  "updated_by": "ipad",
+  "updated_at": "2026-12-22T21:01:31Z",
   "priority": 3
 }
