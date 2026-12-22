@@ -100,12 +100,12 @@
   "model_used": null,
   "seconds_taken": null,
   "running_since": "2026-12-22T18:37:23Z",
-  "heartbeat_at": "2026-12-22T18:42:38Z",
+  "heartbeat_at": "2026-12-22T18:47:25Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [],
-  "rev": 3,
+  "rev": 4,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T18:42:37Z",
+  "updated_at": "2026-12-22T18:47:25Z",
   "priority": 3
 }
