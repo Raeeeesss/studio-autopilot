@@ -17,7 +17,7 @@ const CFG = {
   budgetMs: 50 * 60 * 1000, // one hourly wake: start nothing whose estimate would run past ~50 min (probe: ~26 s/frame)
   heartbeatMs: 10 * 60 * 1000,
   worker: "ipad-drawthings",
-  build: "2026-12-17a", // shown in ipad/status.json so the cloud can see which worker version ran
+  build: "2026-12-22a", // shown in ipad/status.json so the cloud can see which worker version ran
   minFrames: 5,
 };
 
@@ -48,6 +48,7 @@ class GitHub {
     this.token = token;
     this.repo = repo;
     this.branch = branch;
+    this.written = {}; // path -> {sha, text} of our own last successful write (GitHub may serve a stale GET)
   }
 
   _req(url, method, accept) {
@@ -59,6 +60,7 @@ class GitHub {
       Accept: accept || "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "studio-autopilot-ipad",
+      "Cache-Control": "no-cache", // iOS caches GETs: a stale file sha makes every write conflict
     };
     return req;
   }
@@ -86,7 +88,7 @@ class GitHub {
   // A JSON file from the repo: {data, sha} or null when it does not exist.
   async getFile(path) {
     try {
-      const out = await this.json("GET", `/repos/${this.repo}/contents/${path}?ref=${this.branch}`);
+      const out = await this.json("GET", `/repos/${this.repo}/contents/${path}?ref=${this.branch}&t=${Date.now()}`);
       const text = this.io.Data.fromBase64String(String(out.content || "").replace(/\n/g, "")).toRawString();
       return { data: JSON.parse(text), sha: out.sha };
     } catch (err) {
@@ -99,13 +101,31 @@ class GitHub {
     const content = this.io.Data.fromString(JSON.stringify(data, null, 2) + "\n").toBase64String();
     const body = { message, content, branch: this.branch };
     if (sha) body.sha = sha;
-    return this.json("PUT", `/repos/${this.repo}/contents/${path}`, body);
+    const out = await this.json("PUT", `/repos/${this.repo}/contents/${path}`, body);
+    if (out && out.content && out.content.sha) this.written[path] = { sha: out.content.sha, data: JSON.parse(JSON.stringify(data)) };
+    return out;
+  }
+
+  async pause(ms) {
+    if (!this.io.Timer) return;
+    await new Promise((resolve) => {
+      const t = new this.io.Timer();
+      t.timeInterval = ms;
+      t.repeats = false;
+      t.schedule(resolve);
+    });
   }
 
   // Read-modify-write with the file's sha: a conflict (the cloud pushed meanwhile) re-reads and re-applies.
+  // On a conflict it first retries from our own last write of the file (GitHub's GET can lag a few seconds
+  // behind a PUT), then re-reads after a growing pause.
   async update(path, mutate, message) {
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const file = await this.getFile(path);
+    let useOwn = false;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (attempt >= 2) await this.pause(Math.min(2000 * (attempt - 1), 10000));
+      const own = this.written[path];
+      const file = useOwn && own ? { data: JSON.parse(JSON.stringify(own.data)), sha: own.sha } : await this.getFile(path);
+      useOwn = !useOwn && !!own;
       const data = file ? file.data : null;
       const next = mutate(data);
       if (next === null || next === undefined) return null;
