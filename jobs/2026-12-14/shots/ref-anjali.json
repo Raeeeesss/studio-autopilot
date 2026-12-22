@@ -4,7 +4,7 @@
   "kind": "ref",
   "order": 1,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 9,
   "qa_fails": 0,
   "seed": 1049708756,
@@ -40,8 +40,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
+  "running_since": "2026-12-22T18:35:15Z",
+  "heartbeat_at": "2026-12-22T18:35:15Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -100,8 +100,8 @@
       "error": "upload of ref-anjali-1049708756-a8-key.png failed: HTTP 422 (Validation Failed [{\"code\":\"custom\",\"message\":\"content_type can't be application/x-www-form-urlencoded\",\"field\":\"content_type\",\"resource\":\"ReleaseAsset\"}]; 478027 bytes, release 493179468)"
     }
   ],
-  "rev": 19,
+  "rev": 20,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T18:05:10Z",
+  "updated_at": "2026-12-22T18:35:15Z",
   "priority": 0
 }
