@@ -4,7 +4,7 @@
   "kind": "clip",
   "order": 26,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 7,
   "qa_fails": 0,
   "seed": 2042434792,
@@ -69,8 +69,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
+  "running_since": "2026-12-22T16:38:07Z",
+  "heartbeat_at": "2026-12-22T16:38:07Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -117,8 +117,8 @@
       "error": "upload of s25-2042434792-a6-key.png failed: HTTP 404"
     }
   ],
-  "rev": 15,
+  "rev": 16,
   "updated_by": "ipad",
-  "updated_at": "2026-12-17T05:43:07Z",
+  "updated_at": "2026-12-22T16:38:07Z",
   "priority": 3
 }
