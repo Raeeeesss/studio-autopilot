@@ -1,13 +1,12 @@
 {
   "state": "ok",
-  "last_run": "2026-12-22T21:30:09Z",
+  "last_run": "2026-12-22T22:20:42Z",
   "worker": "ipad-drawthings",
   "done": [
-    "s02",
-    "s15"
+    "s03"
   ],
   "failed": [],
-  "last_ok": "2026-12-22T21:30:09Z",
+  "last_ok": "2026-12-22T22:20:42Z",
   "build": "2026-12-22c",
   "error": "could not update jobs/2026-12-14/shots/ref-nikhil.json: it kept changing"
 }
