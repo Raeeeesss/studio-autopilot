@@ -4,7 +4,7 @@
   "kind": "clip",
   "order": 26,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 8,
   "qa_fails": 0,
   "seed": 2042434792,
@@ -69,8 +69,8 @@
   "result": null,
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
+  "running_since": "2026-12-22T18:05:39Z",
+  "heartbeat_at": "2026-12-22T18:05:39Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -123,8 +123,8 @@
       "error": "upload of s25-2042434792-a7-key.png failed: name already used"
     }
   ],
-  "rev": 17,
+  "rev": 18,
   "updated_by": "ipad",
-  "updated_at": "2026-12-22T16:40:41Z",
+  "updated_at": "2026-12-22T18:05:39Z",
   "priority": 3
 }
