@@ -1,13 +1,13 @@
 {
   "state": "ok",
-  "last_run": "2026-12-22T16:40:44Z",
+  "last_run": "2026-12-22T18:07:34Z",
   "worker": "ipad-drawthings",
   "done": [],
   "failed": [
-    "ref-anjali: upload of ref-anjali-1049708756-a7-key.png failed: name already used",
-    "s25: upload of s25-2042434792-a7-key.png failed: name already used"
+    "ref-anjali: upload of ref-anjali-1049708756-a8-key.png failed: HTTP 422 (Validation Failed [{\"code\":\"custom\",\"message\":\"content_type",
+    "s25: upload of s25-2042434792-a8-key.png failed: HTTP 422 (Validation Failed [{\"code\":\"custom\",\"message\":\"content_type can't "
   ],
-  "last_ok": "2026-12-22T16:40:44Z",
-  "build": "2026-12-22a",
+  "last_ok": "2026-12-22T18:07:34Z",
+  "build": "2026-12-22b",
   "error": "could not update jobs/2026-12-14/shots/ref-nikhil.json: it kept changing"
 }
