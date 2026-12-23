@@ -68,7 +68,18 @@
     }
   },
   "llm": {
-    "pending": null,
+    "pending": {
+      "id": "2026-12-14-gmail_check-58140b",
+      "kind": "gmail_check",
+      "params": {
+        "mode": "voices",
+        "query": "subject:\"[Rocduert Autopilot] voice test\" newer_than:30d",
+        "since": "2026-12-16T21:28:37Z"
+      },
+      "issued_at": "2026-12-23T12:10:52Z",
+      "attempts": 0,
+      "output": "jobs/2026-12-14/llm/gmail_check.json"
+    },
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
@@ -601,6 +612,12 @@
       "event": "llm_done",
       "kind": "email",
       "id": "2026-12-14-email-a4b1e0"
+    },
+    {
+      "at": "2026-12-23T12:10:52Z",
+      "event": "llm_task",
+      "kind": "gmail_check",
+      "id": "2026-12-14-gmail_check-58140b"
     }
   ],
   "learnings_applied": [
