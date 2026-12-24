@@ -1,12 +1,12 @@
-# Last cloud --begin: 2026-12-24T20:10:59+00:00
+# Last cloud --begin: 2026-12-24T21:10:53+00:00
 
 - AUTOPILOT_GITHUB_TOKEN: set
-- tasks waiting for the LLM: 2026-12-14-gmail_check-94ceb9
+- tasks waiting for the LLM: none
 
 ## Events
 
 ## Jobs
-- 2026-12-14 WAIT_IPAD         type=skill    task=gmail_check shots={'done': 8, 'pending': 19}
+- 2026-12-14 WAIT_IPAD         type=skill    task=- shots={'done': 8, 'pending': 19}
 - 2026-12-15 QUEUED            type=-        task=-
 - 2026-12-16 QUEUED            type=-        task=-
 - 2026-12-17 QUEUED            type=-        task=-
