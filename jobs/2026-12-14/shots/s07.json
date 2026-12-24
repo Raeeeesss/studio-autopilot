@@ -100,9 +100,27 @@
   "heartbeat_at": "2026-12-24T12:01:58Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
-  "history": [],
-  "rev": 11,
-  "updated_by": "ipad",
-  "updated_at": "2026-12-24T12:01:58Z",
-  "priority": 3
+  "history": [
+    {
+      "at": "2026-12-24T12:10:46Z",
+      "by": "cloud",
+      "event": "motion_ok",
+      "mean_diff": 1.957,
+      "still_fraction": 0.0,
+      "freeze_spans": [],
+      "duration": 3.375
+    }
+  ],
+  "rev": 12,
+  "updated_by": "cloud",
+  "updated_at": "2026-12-24T12:10:46Z",
+  "priority": 3,
+  "motion_ok": true,
+  "motion": {
+    "mean_diff": 1.957,
+    "still_fraction": 0.0,
+    "freeze_spans": [],
+    "duration": 3.375,
+    "fps": 24.0
+  }
 }
