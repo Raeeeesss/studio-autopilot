@@ -5,7 +5,9 @@
     "branch": "main"
   },
   "_pause_help": "true = make no new daily jobs (jobs already started still finish). Use it for holidays.",
-  "pause_new_jobs": false,
+  "pause_new_jobs": true,
+  "_pause_ipad_help": "true = give the iPad no shots at all (its hourly wakes find nothing to do). false = carry on.",
+  "pause_ipad": true,
   "rotation": {
     "_help": "Types per weekday (first one that is allowed wins). Never the same type two days in a row; a product line at most once in 7 days.",
     "weekly_rhythm": {

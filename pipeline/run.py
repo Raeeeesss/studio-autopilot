@@ -153,7 +153,7 @@ def run_pass(p: Pass) -> list[str]:
         flush_outbox(p, current)
         if dumps(current.state) != before:
             current.save()
-    write_json(ctx.paths.root / "ipad" / "queue.json", ipad_queue(load_all(ctx.paths)))
+    write_json(ctx.paths.root / "ipad" / "queue.json", ipad_queue([] if ctx.settings.get("pause_ipad", default=False) else load_all(ctx.paths)))
     if p.heavy and p.svc.releases is not None and p.time_left() > 60:
         p.events += prune.prune(ctx.paths, p.svc.releases, ctx.clock)
     return p.events
