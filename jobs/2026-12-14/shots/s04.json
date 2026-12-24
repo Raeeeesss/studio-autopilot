@@ -4,7 +4,7 @@
   "kind": "clip",
   "order": 5,
   "owner": "ipad",
-  "status": "pending",
+  "status": "running",
   "attempts": 1,
   "qa_fails": 0,
   "seed": 1333573525,
@@ -99,8 +99,8 @@
   },
   "model_used": null,
   "seconds_taken": null,
-  "running_since": null,
-  "heartbeat_at": null,
+  "running_since": "2026-12-24T10:41:44Z",
+  "heartbeat_at": "2026-12-24T10:41:44Z",
   "worker": "ipad-drawthings",
   "qa_notes": [],
   "history": [
@@ -111,8 +111,8 @@
       "last_alive": "2026-12-22T22:45:17Z"
     }
   ],
-  "rev": 5,
-  "updated_by": "cloud",
-  "updated_at": "2026-12-23T00:10:43Z",
+  "rev": 6,
+  "updated_by": "ipad",
+  "updated_at": "2026-12-24T10:41:44Z",
   "priority": 3
 }
