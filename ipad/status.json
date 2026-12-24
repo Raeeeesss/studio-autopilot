@@ -1,12 +1,12 @@
 {
-  "state": "ok",
-  "last_run": "2026-12-24T12:02:00Z",
+  "state": "drawthings_down",
+  "last_run": "2026-12-24T16:35:15Z",
   "worker": "ipad-drawthings",
   "done": [
     "s07"
   ],
   "failed": [],
   "last_ok": "2026-12-24T12:02:00Z",
-  "build": "2026-12-22c",
-  "error": "could not update jobs/2026-12-14/shots/ref-nikhil.json: it kept changing"
+  "build": "2026-12-24a",
+  "error": "Draw Things API server is not answering on http://127.0.0.1:7860: Error: Could not connect to the server."
 }
