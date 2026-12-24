@@ -17,7 +17,7 @@ const CFG = {
   budgetMs: 50 * 60 * 1000, // one hourly wake: start nothing whose estimate would run past ~50 min (probe: ~26 s/frame)
   heartbeatMs: 10 * 60 * 1000,
   worker: "ipad-drawthings",
-  build: "2026-12-22c", // shown in ipad/status.json so the cloud can see which worker version ran
+  build: "2026-12-24a", // shown in ipad/status.json so the cloud can see which worker version ran
   minFrames: 5,
 };
 
@@ -298,6 +298,17 @@ function shotPath(job, id) {
   return `jobs/${job}/shots/${id}.json`;
 }
 
+// How long this run may keep claiming shots. Night runs share the hour with the next automatic wake, so they get
+// ~50 min. Nothing wakes the iPad between noon and 10:05 PM IST, so a run started by hand then keeps going until
+// 9:50 PM and one tap is enough for the whole afternoon.
+function runBudgetMs(started) {
+  const ist = new Date(started + 5.5 * 3600 * 1000);
+  const minute = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const end = 21 * 60 + 50;
+  if (minute < 12 * 60 || minute >= end) return CFG.budgetMs;
+  return Math.max(CFG.budgetMs, (end - minute) * 60 * 1000);
+}
+
 function costMs(shot) {
   // The cloud's own estimate is in shot.estimate_s when present; otherwise frames x seconds/frame.
   if (shot.estimate_s) return Number(shot.estimate_s) * 1000;
@@ -314,6 +325,7 @@ class Worker {
     this.gh = gh;
     this.dt = dt;
     this.started = io.now().getTime();
+    this.budgetMs = runBudgetMs(this.started);
     this.done = [];
     this.failed = [];
     this.reachedDrawThings = false;
@@ -512,7 +524,7 @@ class Worker {
     }
     for (const entry of jobs) {
       for (const id of entry.shots || []) {
-        if (this.elapsed() > CFG.budgetMs) break;
+        if (this.elapsed() > this.budgetMs) break;
         const file = await this.gh.getFile(shotPath(entry.job, id));
         if (!file) continue;
         const shot = file.data;
@@ -523,7 +535,7 @@ class Worker {
           if (!d || d.data.status !== "done") ready = false;
         }
         if (!ready) continue;
-        if (this.done.length + this.failed.length > 0 && this.elapsed() + costMs(shot) > CFG.budgetMs) continue;
+        if (this.done.length + this.failed.length > 0 && this.elapsed() + costMs(shot) > this.budgetMs) continue;
         const claimed = await this.claim(entry.job, id);
         if (!claimed) continue;
         try {
@@ -623,5 +635,5 @@ if (typeof Script !== "undefined" && typeof Keychain !== "undefined") {
     })
     .then(() => Script.complete());
 } else if (typeof module !== "undefined" && module.exports) {
-  module.exports = { main, makeIO, Worker, GitHub, DrawThings, DrawThingsDown, CFG, costMs, genSize };
+  module.exports = { main, makeIO, Worker, GitHub, DrawThings, DrawThingsDown, CFG, costMs, genSize, runBudgetMs };
 }

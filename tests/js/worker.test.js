@@ -150,6 +150,15 @@ test("the 50-minute budget stops claiming new shots", async () => {
   assert.deepEqual(done, ["done", "done", "pending", "pending"]); // 2 x ~16 min fit, a third would pass 50 min
 });
 
+test("a daytime run (IST) lasts until 9:50 PM, a night run 50 minutes", () => {
+  const at = (s) => worker.runBudgetMs(new Date(s).getTime()) / 60000;
+  assert.equal(at("2026-12-24T17:50:00+05:30"), 240);
+  assert.equal(at("2026-12-24T22:05:00+05:30"), 50);
+  assert.equal(at("2026-12-25T03:05:00+05:30"), 50);
+  assert.equal(at("2026-12-25T09:05:00+05:30"), 50);
+  assert.equal(at("2026-12-24T21:30:00+05:30"), 50);
+});
+
 test("missing Keychain entries stop the worker before any network call", async () => {
   const env = setup([clipShot("s01")], { keychain: {} });
   assert.equal(await worker.main(env.io), "setup_needed");
