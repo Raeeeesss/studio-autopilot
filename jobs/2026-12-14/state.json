@@ -68,7 +68,21 @@
     }
   },
   "llm": {
-    "pending": null,
+    "pending": {
+      "id": "2026-12-14-email-aee5f2",
+      "kind": "email",
+      "params": {
+        "purpose": "late",
+        "subject": "[Rocduert Autopilot] 2026-12-14 — video will be late",
+        "body": "Video will be late: iPad/Draw Things not working for 13.1 h, Draw Things API server is down, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed).\nETA: 2026-12-27 16:30 IST (earliest, if the iPad works from now on).\n\nNothing is faked: every shot stays a real generated motion clip. Work continues automatically and\ntomorrow's job waits until this one is delivered.\n\nCheck: iPad on charger + Wi-Fi, Draw Things open with the API Server started, Scriptable automation on.\nJob: 2026-12-14",
+        "key": "late-2026-12-27T11",
+        "eta": "2026-12-27T11:00:00Z",
+        "reason": "iPad/Draw Things not working for 13.1 h, Draw Things API server is down, still behind 4 h before the deadline; Modal fallback unavailable (credit not confirmed)"
+      },
+      "issued_at": "2026-12-25T01:10:45Z",
+      "attempts": 0,
+      "output": "jobs/2026-12-14/llm/email.json"
+    },
     "done": [
       {
         "id": "2026-12-14-playbook_ack-c680bd",
@@ -805,6 +819,12 @@
       "event": "llm_done",
       "kind": "gmail_check",
       "id": "2026-12-14-gmail_check-94ceb9"
+    },
+    {
+      "at": "2026-12-25T01:10:45Z",
+      "event": "llm_task",
+      "kind": "email",
+      "id": "2026-12-14-email-aee5f2"
     }
   ],
   "learnings_applied": [
